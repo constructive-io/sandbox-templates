@@ -115,11 +115,37 @@ export async function signIn(input: { email: string; password: string; rememberM
 
 const SIGN_UP = `mutation SignUp($input: SignUpInput!) { signUp(input: $input) { clientMutationId } }`;
 
-export async function signUp(input: { email: string; password: string }): Promise<AuthResult> {
+export async function signUp(input: { email: string; password: string; inviteToken?: string }): Promise<AuthResult> {
 	const result = await authRequest(SIGN_UP, { input });
 	if (!result.ok) return failed(result.errors, 'Sign-up failed.');
 	TokenManager.clear();
 	return { ok: true };
+}
+
+const SUBMIT_APP_INVITE_CODE = `mutation SubmitAppInviteCode($input: SubmitAppInviteCodeInput!) {
+	submitAppInviteCode(input: $input) { result }
+}`;
+const SUBMIT_ORG_INVITE_CODE = `mutation SubmitOrgInviteCode($input: SubmitOrgInviteCodeInput!) {
+	submitOrgInviteCode(input: $input) { result }
+}`;
+
+async function submitInviteCode(query: string, token: string): Promise<AuthResult> {
+	const result = await authRequest<{ submitAppInviteCode?: { result: boolean | null } | null; submitOrgInviteCode?: { result: boolean | null } | null }>(
+		query,
+		{ input: { token } },
+		true,
+	);
+	if (!result.ok) return failed(result.errors, 'Invite could not be accepted.');
+	const accepted = result.data.submitAppInviteCode?.result ?? result.data.submitOrgInviteCode?.result;
+	return accepted ? { ok: true } : { ok: false, message: 'This invitation is invalid or has expired.' };
+}
+
+export function submitAppInviteCode(token: string): Promise<AuthResult> {
+	return submitInviteCode(SUBMIT_APP_INVITE_CODE, token);
+}
+
+export function submitOrgInviteCode(token: string): Promise<AuthResult> {
+	return submitInviteCode(SUBMIT_ORG_INVITE_CODE, token);
 }
 
 const VERIFY_EMAIL = `mutation VerifyEmail($input: VerifyEmailInput!) { verifyEmail(input: $input) { result } }`;
