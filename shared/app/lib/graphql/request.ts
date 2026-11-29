@@ -58,7 +58,8 @@ export async function graphqlRequest<T>(
 		// A rejected token ends the session; the guard then sends the user to sign in. A 403 never does:
 		// the database is unavailable, and signing in again would not help.
 		const rejected = httpStatus !== 403 && failureKind(errors) === 'signed-out';
-		if (rejected && options.auth !== false && TokenManager.read().token) TokenManager.clear();
+		// Only the token this request sent: another user may have signed in while it was out.
+		if (rejected && stored && TokenManager.read().token?.accessToken === stored.accessToken) TokenManager.clear();
 		return { ok: false, data: null, errors };
 	}
 	return { ok: true, data: (body?.data ?? null) as T, errors: undefined };

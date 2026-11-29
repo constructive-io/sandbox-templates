@@ -75,4 +75,16 @@ describe('graphqlRequest refused by the server', () => {
 		await graphqlRequest('http://api.test/graphql', '{ __typename }');
 		assert.equal(storage.getItem(TOKEN_STORAGE_KEY), null);
 	});
+
+	it('keeps the session of a user who signed in while a request with the old token was out', async () => {
+		signIn('2999-01-01T00:00:00Z');
+		mock.method(globalThis, 'fetch', async () => {
+			TokenManager.write({ id: 't2', userId: 'u2', accessToken: 'other', accessTokenExpiresAt: '2999-01-01T00:00:00Z' }, true);
+			return new Response('', { status: 401, statusText: 'Unauthorized' });
+		});
+
+		await graphqlRequest('http://api.test/graphql', '{ __typename }');
+
+		assert.equal(TokenManager.read().token?.accessToken, 'other');
+	});
 });
