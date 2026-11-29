@@ -50,8 +50,45 @@ it('generates storage-backed controls from database file metadata, not URL names
 		const resource = readFileSync(join(root, 'src/resources/contacts.ts'), 'utf8');
 		assert.match(resource, /photo: \{[^}]*input: 'image'[^}]*file: fileField\(\{[^}]*filesType: 'AppFile'[^}]*bucketKey: 'portraits'[^}]*isPublic: false/s);
 		assert.match(resource, /photo: \{[^}]*readOnlyOnEdit: true/s);
+		assert.match(resource, /columns: \[[^\]]*'photo'/, 'an image shows in the list');
+		assert.doesNotMatch(resource, /columns: \[[^\]]*'invitation'/, 'a file stays on the record page');
 		assert.match(resource, /invitation: \{[^}]*input: 'file'[^}]*file: fileField\(\{[^}]*isPublic: true/s);
 		assert.match(resource, /websiteUrl: \{[^}]*input: 'url'[^}]*\}/s);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+it("takes a file's storage owner from the record's scope key in _meta, with no AppSpec hint", () => {
+	const meta = tables();
+	const contacts = meta.find((table) => table.name === 'Contact')!;
+	contacts.scope = { keyColumn: 'entityId' };
+	contacts.fields!.push(
+		{ name: 'entityId', isNotNull: true, hasDefault: false, type: { pgType: 'uuid', gqlType: 'UUID', isArray: false } },
+		{
+			name: 'photo',
+			type: { pgType: 'image', gqlType: 'JSON', isArray: false },
+			file: { kind: 'image', isMultiple: false, filesType: 'OrgFile', bucketKey: null, isPublic: null },
+		},
+	);
+	const deals = meta.find((table) => table.name === 'Deal')!;
+	deals.scope = { keyColumn: 'teamId' };
+	deals.fields!.push(
+		{ name: 'teamId', isNotNull: true, hasDefault: true, type: { pgType: 'uuid', gqlType: 'UUID', isArray: false } },
+		{
+			name: 'contract',
+			type: { pgType: 'upload', gqlType: 'JSON', isArray: false },
+			file: { kind: 'upload', isMultiple: false, filesType: 'TeamFile', bucketKey: null, isPublic: null },
+		},
+	);
+	const root = mkdtempSync(join(tmpdir(), 'gen-owner-'));
+	try {
+		generate(root, meta);
+		const owner = (resource: string) => readFileSync(join(root, `src/resources/${resource}.ts`), 'utf8').match(/ownerId: (\(\{ record, values \}\) => [^,\n}]*)/)?.[1]?.trim();
+		// A create fills the key with the signed-in user, so the file gets the same owner.
+		assert.equal(owner('contacts'), "({ record, values }) => record?.['entityId'] ?? values['entityId'] ?? currentUserId()");
+		// The database fills this key; until a record has one, the app picks the owner.
+		assert.equal(owner('deals'), "({ record, values }) => record?.['teamId'] ?? values['teamId']");
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}

@@ -47,8 +47,16 @@ function file(path: string, subject: FileSubject, body: string): EmittedFile {
 	return { path, subject, content: `${GENERATED_HEADER}\n${body.trimEnd()}\n` };
 }
 
+/** The owner of a file the field uploads: the record's entity key (a `$scope:` hint, else `_meta`'s scope key), or what a create fills it with. */
+function fileOwner(ir: ResourceIR) {
+	const hinted = Object.keys(ir.scopeKeys);
+	const key = hinted.length === 1 ? hinted[0]! : ir.scopeKey;
+	if (!key) return undefined;
+	const fill = ir.scopeKeys[key] ? `activeScope.id(${quote(ir.scopeKeys[key]!)})` : ir.userKeys.includes(key) ? 'currentUserId()' : undefined;
+	return code(`({ record, values }) => record?.[${quote(key)}] ?? values[${quote(key)}]${fill ? ` ?? ${fill}` : ''}`);
+}
+
 function fieldConfig(field: FieldIR, ir: ResourceIR, relationLabels: ReadonlyMap<string, string>): Record<string, unknown> {
-	const scopeFields = Object.entries(ir.scopeKeys);
 	return {
 		name: field.name,
 		label: field.label,
@@ -70,7 +78,7 @@ function fieldConfig(field: FieldIR, ir: ResourceIR, relationLabels: ReadonlyMap
 			bucketKey: field.file.bucketKey ?? undefined,
 			isPublic: field.file.isPublic ?? undefined,
 			readOnly: field.readOnly || undefined,
-			ownerId: scopeFields.length === 1 ? code(`({ record, values }) => record?.[${quote(scopeFields[0]![0])}] ?? values[${quote(scopeFields[0]![0])}] ?? activeScope.id(${quote(scopeFields[0]![1])})`) : undefined,
+			ownerId: fileOwner(ir),
 		})})`),
 		createDefault: !ir.operations.create || field.hidden || field.readOnly
 			? undefined

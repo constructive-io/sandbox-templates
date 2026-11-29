@@ -68,6 +68,7 @@ export type MetaTable = {
 	} | null;
 	constraints?: {
 		primaryKey?: { name: string; fields: MetaRef[] } | null;
+		unique?: Array<{ name: string; fields: MetaRef[] }> | null;
 		foreignKey?: Array<{ name: string; fields: MetaRef[]; refTable: MetaRef; refFields?: MetaRef[] }> | null;
 	} | null;
 	storage?: { isFilesTable: boolean; isBucketsTable: boolean } | null;
@@ -99,6 +100,7 @@ export type { FieldInput };
 export type FieldFormat =
 	| 'text'
 	| 'number'
+	| 'digits'
 	| 'currency'
 	| 'percent'
 	| 'date'
@@ -197,6 +199,8 @@ export type ResourceIR = {
 	 * `{ entityId: 'org' }` for a record of the selected organization.
 	 */
 	scopeKeys: Record<string, string>;
+	/** The key that names the entity a record belongs to, from `_meta` `scope.keyColumn`. */
+	scopeKey?: string;
 	/** Writable on create only: left out of updates. */
 	createOnly: string[];
 	/**
@@ -335,7 +339,8 @@ const FORMAT_BY_INPUT: Partial<Record<FieldInput, FieldFormat>> = {
 	select: 'badge',
 	currency: 'currency',
 	number: 'number',
-	integer: 'number',
+	// An integer column holds years, codes and ids as often as quantities: "2013", not "2,013".
+	integer: 'digits',
 	boolean: 'boolean',
 	date: 'date',
 	datetime: 'datetime',
@@ -474,7 +479,23 @@ export function buildMetaModel(tables: MetaTable[]): MetaModel {
 	}
 
 	for (const ir of resources) finishLayout(ir);
+	for (const [info, ir] of irByInfo) ir.inNav = !isLinkTable(info.meta, ir);
 	return { resources, junctions, skipped };
+}
+
+/**
+ * A table whose rows join records of other tables: every field it shows is a link, or a unique
+ * constraint allows one row per combination of linked records (a contact's role at a company).
+ * It keeps its pages, and the records it joins list its rows, but it is not a screen in the sidebar.
+ */
+function isLinkTable(meta: MetaTable, ir: ResourceIR): boolean {
+	const own = ir.fields.filter((field) => !field.hidden && !field.readOnly && !field.relation?.many);
+	const links = new Set(own.filter((field) => field.relation).map((field) => field.name));
+	if (links.size < 2) return false;
+	if (own.every((field) => links.has(field.name))) return true;
+	return (meta.constraints?.unique ?? []).some(
+		(unique) => unique.fields.length >= 2 && unique.fields.every((key) => links.has(key.name)),
+	);
 }
 
 function buildResource(info: TableInfo): ResourceIR {
@@ -581,6 +602,9 @@ function buildResource(info: TableInfo): ResourceIR {
 		label: humanize(info.queryAll),
 		singular: humanize(info.typeName),
 		primaryKey: info.primaryKey as string,
+		...(info.meta.scope?.keyColumn && info.meta.fields?.some((field) => field.name === info.meta.scope?.keyColumn)
+			? { scopeKey: info.meta.scope.keyColumn }
+			: {}),
 		titleField: '',
 		fields,
 		columns: [],
@@ -704,6 +728,13 @@ export function finishLayout(ir: ResourceIR, keep: { titleField?: boolean; colum
 		);
 		const columns = [ir.titleField, ...rest.map((field) => field.name)].slice(0, MAX_COLUMNS);
 		ir.columns = composite || visible.some((field) => field.name === ir.titleField) ? columns : columns.slice(1);
+	}
+
+	// Also when the AppSpec lists the columns.
+	const image = visible.find((field) => field.input === 'image' && field.selectable);
+	if (image && !ir.columns.includes(image.name)) {
+		const at = ir.columns[0] === ir.titleField || ir.columns[0] === ir.compositeTitle?.name ? 1 : 0;
+		ir.columns = [...ir.columns.slice(0, at), image.name, ...ir.columns.slice(at)];
 	}
 
 	if (!keep.formFields) {

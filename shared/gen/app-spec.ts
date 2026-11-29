@@ -146,6 +146,7 @@ export function applySpec(model: MetaModel, spec?: AppSpec, options: ApplySpecOp
 	}
 
 	const keep = new Map<ResourceIR, { titleField?: boolean; columns?: boolean; formFields?: boolean }>();
+	const hiddenBySpec = new Set<ResourceIR>();
 	for (const [key, ui] of Object.entries(spec?.ui?.resources ?? {})) {
 		const ir = findResource(key);
 		if (!ir) {
@@ -162,6 +163,7 @@ export function applySpec(model: MetaModel, spec?: AppSpec, options: ApplySpecOp
 		if (ui.singular) ir.singular = ui.singular;
 		if (ui.icon) ir.icon = ui.icon;
 		if (ui.hidden !== undefined) ir.inNav = !ui.hidden;
+		if (ui.hidden) hiddenBySpec.add(ir);
 		if (ui.titleField) {
 			const field = findField(ir, ui.titleField);
 			if (field) {
@@ -210,7 +212,7 @@ export function applySpec(model: MetaModel, spec?: AppSpec, options: ApplySpecOp
 	for (const key of spec?.ui?.nav ?? []) {
 		const ir = findResource(key);
 		if (!ir) gap('ui.nav', key, `ui.nav names unknown resource "${key}".`);
-		else if (!ordered.includes(ir) && ir.inNav) ordered.push(ir);
+		else if (!ordered.includes(ir) && !hiddenBySpec.has(ir)) ordered.push(ir);
 	}
 	for (const ir of navResources) if (!ordered.includes(ir)) ordered.push(ir);
 	const registry = [...ordered, ...resources.filter((ir) => !ordered.includes(ir))];
