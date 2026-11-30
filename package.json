@@ -8,7 +8,7 @@
 		"compose": "node --experimental-strip-types scripts/compose.ts"
 	},
 	"devDependencies": {
-		"@constructive-io/data": "0.11.0",
+		"@constructive-io/data": "0.11.1",
 		"@types/node": "^24.10.1",
 		"ajv": "8.17.1",
 		"typescript": "^5.9.3"
