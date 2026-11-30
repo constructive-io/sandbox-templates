@@ -392,6 +392,37 @@ describe('junction tables', () => {
 		assert.deepEqual(junctions, [{ table: 'Enrollment', between: ['students', 'courses'] }]);
 	});
 
+	it('leaves a link table out of the sidebar by its structure, and keeps its pages', () => {
+		const optional = (name: string) => column(name, 'String', 'text', { isNotNull: false });
+		const pairUnique = (tables: MetaTable[]) => {
+			const link = tables.find((table) => table.name === 'Enrollment')!;
+			link.constraints = { unique: [{ name: 'enrollments_pair_key', fields: [{ name: 'studentId' }, { name: 'courseId' }] }] };
+			return tables;
+		};
+		const inNav = (tables: MetaTable[]) => resource(buildMetaModel(tables).resources, 'enrollments').inNav;
+
+		// One row per pair of records: it only joins them, whatever else it holds.
+		const model = buildMetaModel(pairUnique(enrollments([optional('grade')])));
+		assert.deepEqual(model.junctions, [], 'the grade needs a form');
+		assert.equal(resource(model.resources, 'enrollments').inNav, false);
+		assert.equal(resource(model.resources, 'students').inNav, true);
+		assert.deepEqual(applySpec(model).nav, ['students', 'courses']);
+
+		// Rows that hold only links, here a third, optional one.
+		const mentored = enrollments([column('mentorId', 'UUID', 'uuid', { isForeignKey: true, isNotNull: false })]);
+		mentored[2].relations?.belongsTo?.push({ fieldName: 'mentor', keys: [{ name: 'mentorId' }], references: { name: 'Student' } });
+		assert.equal(inNav(mentored), false);
+
+		// Many rows per pair with a value of their own (a loan of a book to a member), whatever the value is called.
+		assert.equal(inNav(enrollments([optional('role')])), true);
+
+		const navWith = (ui: AppSpec['ui']) =>
+			applySpec(buildMetaModel(pairUnique(enrollments([optional('grade')]))), { version: 1, name: 'School', backend: { kind: 'custom', entities: [] }, ui }).nav;
+		assert.ok(navWith({ nav: ['enrollments'] }).includes('enrollments'), 'the spec lists it');
+		assert.ok(navWith({ resources: { enrollments: { hidden: false } } }).includes('enrollments'), 'the spec shows it');
+		assert.ok(!navWith({ nav: ['enrollments'], resources: { enrollments: { hidden: true } } }).includes('enrollments'), 'the spec hides it');
+	});
+
 	it('keeps a named junction that needs its own value as an entity', () => {
 		const tables = loadTables();
 		const contactTag = tables.find((t) => t.name === 'ContactTag') as MetaTable;
@@ -405,7 +436,7 @@ describe('junction tables', () => {
 		assert.equal(junctions.length, 0);
 		const ir = resource(resources, 'contact-tags');
 		assert.equal(field(ir, 'contactId').input, 'relation');
-		assert.equal(ir.inNav, true);
+		assert.equal(ir.inNav, false, 'one row per contact and tag: its rows are edited from either side');
 		assert.equal(ir.titleField, 'contactId', 'no text column: titled by its first relation');
 
 		// An optional note is empty on most rows; the required relation names every row.
@@ -415,6 +446,60 @@ describe('junction tables', () => {
 });
 
 describe('fields', () => {
+	it('shows integers as plain digits whatever the column is called, and keeps decimals and money grouped', () => {
+		const items: MetaTable = {
+			name: 'Item',
+			query: { all: 'items', create: 'createItem' },
+			inflection: { tableType: 'Item' },
+			fields: [
+				column('id', 'UUID', 'uuid', { hasDefault: true, isPrimaryKey: true }),
+				column('label', 'String', 'text'),
+				column('publishedYear', 'Int', 'int4'),
+				column('quantity', 'Int', 'int4'),
+				column('serial', 'BigInt', 'int8'),
+				column('weight', 'Float', 'float8'),
+				column('measure', 'BigFloat', 'numeric'),
+				column('price', 'Float', 'money'),
+			],
+		};
+		const ir = resource(buildMetaModel([items]).resources, 'items');
+		for (const name of ['publishedYear', 'quantity', 'serial']) assert.equal(field(ir, name).format, 'digits', name);
+		assert.equal(field(ir, 'weight').format, 'number');
+		assert.equal(field(ir, 'measure').format, 'number');
+		assert.equal(field(ir, 'price').format, 'currency');
+	});
+
+	it("puts a record's first image next to its title in every list, unless the AppSpec hides it", () => {
+		const image = (name: string): MetaField => ({
+			name,
+			isNotNull: false,
+			type: { gqlType: 'JSON', isArray: false, pgType: 'image' },
+			file: { kind: 'image', isMultiple: false, filesType: null, bucketKey: null, isPublic: null },
+		});
+		const tools: MetaTable = {
+			name: 'Tool',
+			query: { all: 'tools', create: 'createTool', update: 'updateTool' },
+			inflection: { tableType: 'Tool' },
+			fields: [
+				column('id', 'UUID', 'uuid', { hasDefault: true, isPrimaryKey: true }),
+				column('label', 'String', 'text'),
+				column('area', 'String', 'text'),
+				image('photo'),
+				image('diagram'),
+			],
+		};
+		const spec = (fields: Record<string, { hidden?: boolean }> = {}): AppSpec => ({
+			version: 1,
+			name: 'Shop',
+			backend: { kind: 'custom', entities: [] },
+			ui: { resources: { tools: { columns: ['label', 'area'], fields } } },
+		});
+		const columns = (appSpec?: AppSpec) => resource(applySpec(buildMetaModel([structuredClone(tools)]), appSpec).resources, 'tools').columns;
+		assert.deepEqual(columns(), ['label', 'photo', 'area']);
+		assert.deepEqual(columns(spec()), ['label', 'photo', 'area'], 'the AppSpec lists its columns');
+		assert.deepEqual(columns(spec({ photo: { hidden: true } })), ['label', 'diagram', 'area'], 'the AppSpec hides the first image');
+	});
+
 	it('maps enums to select options with labels and tones', () => {
 		const deals = resource(buildMetaModel(loadTables()).resources, 'deals');
 		const stage = field(deals, 'stage');
