@@ -1,8 +1,9 @@
 # The composed app is its own pnpm root: these settings apply to its install.
 minimumReleaseAge: 2880
-# Our own packages reach npm only through the npm-publish approval gate.
+# The data runtime ships with each template release, through the npm-publish approval gate. Only it: the
+# rest of the scope depends on packages that the same release publishes outside it.
 minimumReleaseAgeExclude:
-  - '@constructive-io/*'
+  - '@constructive-io/data'
 
 overrides:
   graphql: 16.13.0
