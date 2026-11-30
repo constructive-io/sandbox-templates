@@ -1,1 +1,4 @@
 minimumReleaseAge: 2880
+# Our own packages reach npm only through the npm-publish approval gate.
+minimumReleaseAgeExclude:
+  - '@constructive-io/*'
