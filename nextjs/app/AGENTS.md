@@ -208,11 +208,13 @@ pnpm dlx shadcn@4.13.1 search @constructive --query "<what you need>"
 - `pnpm lint:types`: type-check. Run it after every change.
 - `pnpm dev`: dev server on `$PORT`.
 - `pnpm build`: the static export in `out/`, what Deploy publishes. A route with a dynamic segment or server code fails here.
+- Bind the database before `pnpm codegen` or `pnpm build`. Test setup writes an ignored fixture endpoint file explicitly.
 - Next.js 16 differs from older versions: read the guide in `node_modules/next/dist/docs/` before using an API you are unsure of.
 
 ## Keep
 
 - The token storage keys in `src/lib/auth/token-manager.ts`: the desktop signs the owner in through them.
 - The `data-app-error` attribute on the error states (`src/components/app-error.tsx`, `src/app/not-found.tsx`): the desktop's render check fails a page that shows one.
-- Endpoints come from the bundled `.constructive/endpoints/<env>.json` file, written when the desktop binds the database. Don't hard-code URLs.
+- Endpoint files are environment-named (`local`, `staging`, `prod`).
+- `CONSTRUCTIVE_ENV=prod` selects `.constructive/endpoints/prod.json`. The desktop writes the file when it binds the database. Don't hard-code URLs.
 - The routes the database's emails link to, with the query parameters they read: `/verify-email` (`email_id`, `verification_token`), `/reset-password` (`role_id`, `reset_token`), `/register` (`invite_token`, `email`), `/forgot-password` and `/login`. Moving or deleting one breaks the link in that email.

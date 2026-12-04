@@ -32,6 +32,7 @@ jobs:
       BLOCKS_REF: 3e267e5185b7525f813ecf31b9583c131d5b2a99
       # Not REGISTRY_URL: shadcn reads that name as the base URL of its own registry.
       BLOCKS_REGISTRY_URL: http://127.0.0.1:4005/r/{name}.json
+      CONSTRUCTIVE_ENV: prod
     steps:
       - uses: actions/checkout@v4
 
@@ -72,6 +73,9 @@ jobs:
 
       - name: Compose nextjs/app
         run: node --experimental-strip-types scripts/compose.ts --template nextjs/app --out "$APP_DIR" --registry-url "$BLOCKS_REGISTRY_URL"
+
+      - name: Write the offline endpoint fixture
+        run: node --experimental-strip-types scripts/write-endpoints-fixture.ts "$APP_DIR"
 
       - name: Type-check the composed app (stub SDK, no tables)
         working-directory: ${{ env.APP_DIR }}

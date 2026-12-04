@@ -3,5 +3,6 @@ node_modules/
 out/
 *.tsbuildinfo
 .env
+.env*.local
 .DS_Store
 .constructive/endpoints/
