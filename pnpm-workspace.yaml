@@ -1,1 +1,5 @@
 minimumReleaseAge: 2880
+# The data runtime ships with each template release, through the npm-publish approval gate. Only it: the
+# rest of the scope depends on packages that the same release publishes outside it.
+minimumReleaseAgeExclude:
+  - '@constructive-io/data'

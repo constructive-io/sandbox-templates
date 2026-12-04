@@ -41,7 +41,7 @@ The screens come from the `scope-panels` and `workspace-switcher` blocks under `
 
 ## Add a custom page
 
-For a view the resources don't cover (a calendar, a report, a staffing board), add a route file and one sidebar entry. Never open or edit `src/components/app-shell.tsx`, the layouts (`src/app/**/layout.tsx`) or generated files, and don't open the kit, block or SDK sources to learn them: everything you need is below and in each item's docs. Placeholders: `<model>` is the ORM accessor from `src/resources/<resource>.ts` (`ormSource(db.<model>, …)`), `<resource>` its registry name, `<queryAll>` the plural key `findMany` returns, `<FIELD>` a field in CONSTANT_CASE.
+For a view the resources don't cover (a calendar, a report, a staffing board), add a route file and one sidebar entry. Never open or edit `src/components/app-shell.tsx`, the layouts (`src/app/**/layout.tsx`) or generated files, and don't open the kit, block or SDK sources to learn them: everything you need is below and in each item's docs. Placeholders: `<model>` is the ORM accessor from `src/resources/<resource>.ts` (`ormSource(db.<model>, …)`), `<resource>` its registry name, `<binding>` the name that file exports (`work-orders` exports `workOrders`), `<queryAll>` the plural key `findMany` returns, `<FIELD>` a field in CONSTANT_CASE.
 
 **1. The route** `src/app/(app)/<slug>/page.tsx`: everything under `(app)` is behind sign-in and inside the shell. The app is a static export (`output: 'export'`), so a route can't have a dynamic segment such as `[id]`, a route handler, or server-only code: put an id in the query string and read it with `useSearchParams()` inside `<Suspense>`, as `view/page.tsx` does.
 
@@ -52,12 +52,12 @@ import { useQuery } from '@tanstack/react-query';
 import { CalendarDaysIcon, InboxIcon } from 'lucide-react';
 
 import { db } from '@/lib/graphql/db';
-import { describeError } from '@/lib/graphql/errors';
+import { AppErrorState } from '@/components/app-error';
 import { DashboardGrid, StatTile } from '@/components/ui/dashboard-tiles';
 import { EmptyState, TableSurface, tableHeadClass, tableRowClass, ViewFrame } from '@/components/ui/workspace-kit';
 
 export default function UpcomingPage() {
-	const { data, isPending, error } = useQuery({
+	const { data, isPending, error, refetch } = useQuery({
 		// Under resource-kit's key for the resource, so creates and edits there refresh this view.
 		queryKey: ['resource-kit', '<resource>', 'upcoming'],
 		queryFn: () =>
@@ -73,26 +73,31 @@ export default function UpcomingPage() {
 	const rows = data?.<queryAll>.nodes ?? [];
 	return (
 		<ViewFrame icon={CalendarDaysIcon} title='Upcoming'>
-			<DashboardGrid>
-				<StatTile label='Upcoming' value={data?.<queryAll>.totalCount ?? 0} loading={isPending} />
-			</DashboardGrid>
-			{error ? <p className='text-sm text-destructive'>{describeError(error)}</p> : null}
-			{!isPending && rows.length === 0 ? (
-				<EmptyState icon={InboxIcon} title='Nothing upcoming' />
+			{error ? (
+				<AppErrorState error={error} retry={() => void refetch()} />
 			) : (
-				<TableSurface>
-					<thead className={tableHeadClass}>
-						<tr><th>When</th><th>Where</th></tr>
-					</thead>
-					<tbody>
-						{rows.map((row) => (
-							<tr key={row.id} className={tableRowClass}>
-								<td>{row.<field> ? new Date(row.<field>).toLocaleString() : '—'}</td>
-								<td>{row.<relation>?.<labelField> ?? '—'}</td>
-							</tr>
-						))}
-					</tbody>
-				</TableSurface>
+				<>
+					<DashboardGrid>
+						<StatTile label='Upcoming' value={data?.<queryAll>.totalCount ?? 0} loading={isPending} />
+					</DashboardGrid>
+					{!isPending && rows.length === 0 ? (
+						<EmptyState icon={InboxIcon} title='Nothing upcoming' />
+					) : (
+						<TableSurface>
+							<thead className={tableHeadClass}>
+								<tr><th>When</th><th>Where</th></tr>
+							</thead>
+							<tbody>
+								{rows.map((row) => (
+									<tr key={row.id} className={tableRowClass}>
+										<td>{row.<field> ? new Date(row.<field>).toLocaleString() : '—'}</td>
+										<td>{row.<relation>?.<labelField> ?? '—'}</td>
+									</tr>
+								))}
+							</tbody>
+						</TableSurface>
+					)}
+				</>
 			)}
 		</ViewFrame>
 	);
@@ -113,8 +118,10 @@ export const customNav: CustomNavEntry[] = [{ label: 'Upcoming', href: '/<slug>'
 - A related record's label: select the belongs-to object, `<relation>: { select: { <labelField>: true } }`, then read `row.<relation>?.<labelField>`. Has-many: `<children>: { select: { … }, first: 20 }`, then `.nodes`.
 - **The API caps a page at 1000 rows: `first` above 1000 fails the whole request** ("The requested page size is too large"). For whole tables, use `fetchAll`, which pages by cursor and returns every row, typed by your `select`:
   `const rows = await fetchAll((page) => db.<model>.findMany({ select: { id: true }, where, ...page }));` (import from `@/lib/graphql/fetch-all`).
-- Show a failed query or write with `describeError(error)` (from `@/lib/graphql/errors`), never `error.message`: it turns an unavailable database, a screen the database changed under, or an ended session into one sentence, and keeps the server's text for the rest. React Query doesn't retry those three.
+- A view shows one state at a time. When a query fails, show only `<AppErrorState error={error} retry={() => void refetch()} />` (from `@/components/app-error`) in place of the view's content, as the example does: never zeros, an empty state or skeletons next to the error.
+- Show a failed write with `describeError(error)` (from `@/lib/graphql/errors`), never `error.message`: it turns an unavailable database, a screen the database changed under, or an ended session into one sentence, and keeps the server's text for the rest. React Query doesn't retry those three.
 - Writes: `db.<model>.create({ data, select: { id: true } })`, `.update({ where: { id }, data, select: { id: true } })` and `.delete({ where: { id }, select: { id: true } })`, each with `.unwrap()`. Then `queryClient.invalidateQueries({ queryKey: ['resource-kit', '<resource>'] })` (from `useQueryClient()`).
+- Show a field the way the generated screens do with `FieldValue` from `@/components/ui/resource-kit` and the resource's config: `import { <binding> } from '@/resources/<resource>';`, then `<FieldValue resource={<binding>} field={<binding>.fields.<field>} row={row} />`. A select or enum column then shows its option's label and tone ("Scheduled", not "scheduled"). Never print the raw value or write your own label or tone map. For a belongs-to field, select the related record's id and label in your query (`<relation>: { select: { id: true, <labelField>: true } }`) and pass them, or the field shows as empty: `relation={row.<relation> ? { id: row.<relation>.id, label: row.<relation>.<labelField> ?? null } : null}`. It works on any page under `(app)`, whose layout provides the kit's context.
 - Show dates and times in the user's locale and time zone, as the kit's formatters do: `new Date(value).toLocaleString()` (or `dateFormat` from `@/lib/intl`), never the raw ISO string. A date-only value (`2026-10-19`) is a calendar day, so format it with `timeZone: 'UTC'`, or it shows as the day before west of UTC.
 - The signed-in user's id: `currentUserId()` from `@/lib/auth/token-manager`.
 - JSON columns are typed as objects. To write an array to one, cast it: `<jsonField>: [{ type: 'text', text }] as unknown as Record<string, unknown>`.
