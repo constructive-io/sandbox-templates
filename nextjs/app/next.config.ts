@@ -3,6 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { NextConfig } from 'next';
 
+import { readEndpointsFile } from './endpoints-file';
+
 // Build output, dependencies, and files that a build or a type-check rewrites.
 const NOT_SOURCES = new Set(['node_modules', '.next', 'out', '.git', 'next-env.d.ts', 'tsconfig.tsbuildinfo']);
 
@@ -23,6 +25,8 @@ function sourceHash(root: string): string {
 	return hash.digest('hex').slice(0, 20);
 }
 
+const endpoints = readEndpointsFile();
+
 const nextConfig: NextConfig = {
 	// The app ships as a static single-page app: `next build` writes `out/`, which the
 	// desktop's Deploy uploads to a static site. So no route renders on a server; a
@@ -41,6 +45,18 @@ const nextConfig: NextConfig = {
 	agentRules: false,
 	// The app runs inside the desktop's Preview; keep the dev overlay badge out of it.
 	devIndicators: false,
+	// The endpoints file is the app's one source of API URLs. Webpack builds use the
+	// first alias; Turbopack dev uses the second.
+	webpack(config) {
+		config.resolve = {
+			...config.resolve,
+			alias: { ...config.resolve?.alias, '@constructive/endpoints-data': endpoints.path },
+		};
+		return config;
+	},
+	turbopack: {
+		resolveAlias: { '@constructive/endpoints-data': `./.constructive/endpoints/${endpoints.name}.json` },
+	},
 };
 
 export default nextConfig;
