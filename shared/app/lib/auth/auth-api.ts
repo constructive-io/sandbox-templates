@@ -21,6 +21,8 @@ const MESSAGES: Record<string, string> = {
 	ACCOUNT_DISABLED: 'This account is disabled.',
 	EMAIL_NOT_VERIFIED: 'Confirm your email first: open the link we emailed you, then sign in.',
 	ACCOUNT_EXISTS: 'An account with this email already exists. Sign in instead.',
+	INVITE_EMAIL_NOT_FOUND: 'This invitation is for another email address.',
+	SIGN_UP_REQUIRES_INVITE: 'Only invited people can sign up. Ask for an invitation to this app.',
 	PASSWORD_INSECURE: 'Choose a stronger password.',
 	PASSWORD_LEN: 'Passwords must be 8 to 63 characters long.',
 	NETWORK: 'Could not reach the server. Check that the backend is running.',
@@ -115,37 +117,22 @@ export async function signIn(input: { email: string; password: string; rememberM
 
 const SIGN_UP = `mutation SignUp($input: SignUpInput!) { signUp(input: $input) { clientMutationId } }`;
 
-export async function signUp(input: { email: string; password: string; inviteToken?: string }): Promise<AuthResult> {
-	const result = await authRequest(SIGN_UP, { input });
+export async function signUp({
+	inviteToken,
+	...account
+}: {
+	email: string;
+	password: string;
+	inviteToken?: string;
+}): Promise<AuthResult> {
+	let result = await authRequest(SIGN_UP, { input: { ...account, inviteToken } });
+	// Sign-up claims app invitations only. Any other one waits in the account until the person accepts it.
+	if (!result.ok && inviteToken && result.errors.some((error) => error.extensions?.code === 'INVITE_NOT_FOUND')) {
+		result = await authRequest(SIGN_UP, { input: account });
+	}
 	if (!result.ok) return failed(result.errors, 'Sign-up failed.');
 	TokenManager.clear();
 	return { ok: true };
-}
-
-const SUBMIT_APP_INVITE_CODE = `mutation SubmitAppInviteCode($input: SubmitAppInviteCodeInput!) {
-	submitAppInviteCode(input: $input) { result }
-}`;
-const SUBMIT_ORG_INVITE_CODE = `mutation SubmitOrgInviteCode($input: SubmitOrgInviteCodeInput!) {
-	submitOrgInviteCode(input: $input) { result }
-}`;
-
-async function submitInviteCode(query: string, token: string): Promise<AuthResult> {
-	const result = await authRequest<{ submitAppInviteCode?: { result: boolean | null } | null; submitOrgInviteCode?: { result: boolean | null } | null }>(
-		query,
-		{ input: { token } },
-		true,
-	);
-	if (!result.ok) return failed(result.errors, 'Invite could not be accepted.');
-	const accepted = result.data.submitAppInviteCode?.result ?? result.data.submitOrgInviteCode?.result;
-	return accepted ? { ok: true } : { ok: false, message: 'This invitation is invalid or has expired.' };
-}
-
-export function submitAppInviteCode(token: string): Promise<AuthResult> {
-	return submitInviteCode(SUBMIT_APP_INVITE_CODE, token);
-}
-
-export function submitOrgInviteCode(token: string): Promise<AuthResult> {
-	return submitInviteCode(SUBMIT_ORG_INVITE_CODE, token);
 }
 
 const VERIFY_EMAIL = `mutation VerifyEmail($input: VerifyEmailInput!) { verifyEmail(input: $input) { result } }`;
