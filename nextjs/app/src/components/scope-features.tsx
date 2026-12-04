@@ -69,10 +69,9 @@ function WorkspaceBinding({
 	);
 }
 
-/** Gives the scope blocks the app's endpoints and session, when the AppSpec uses any of them. */
-export function ScopeFeaturesProvider({ children }: { children: React.ReactNode }) {
+/** Gives the scope blocks the app's endpoints and session. */
+export function ScopeHostProvider({ children }: { children: React.ReactNode }) {
 	const session = useSession();
-	if (!usesScopes) return <>{children}</>;
 	const host = {
 		endpoints: {
 			admin: runtimeConfig.adminEndpoint,
@@ -82,8 +81,15 @@ export function ScopeFeaturesProvider({ children }: { children: React.ReactNode 
 		userId: session.userId,
 		getAccessToken: accessToken,
 	};
+	return <ScopeAccessProvider host={host}>{children}</ScopeAccessProvider>;
+}
+
+/** The scope features the AppSpec uses, around the signed-in app. */
+export function ScopeFeaturesProvider({ children }: { children: React.ReactNode }) {
+	const session = useSession();
+	if (!usesScopes) return <>{children}</>;
 	return (
-		<ScopeAccessProvider host={host}>
+		<ScopeHostProvider>
 			{scopeFeatures.workspace ? (
 				<WorkspaceBinding scope={scopeFeatures.workspace} userId={session.userId}>
 					{children}
@@ -91,7 +97,7 @@ export function ScopeFeaturesProvider({ children }: { children: React.ReactNode 
 			) : (
 				children
 			)}
-		</ScopeAccessProvider>
+		</ScopeHostProvider>
 	);
 }
 
