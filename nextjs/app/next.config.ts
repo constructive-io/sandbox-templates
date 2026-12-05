@@ -3,6 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { NextConfig } from 'next';
 
+import { ENDPOINTS_CACHE_FILE, resolveBuildEndpoints } from './endpoints-source';
+
 // Build output, dependencies, and files that a build or a type-check rewrites.
 const NOT_SOURCES = new Set(['node_modules', '.next', 'out', '.git', 'next-env.d.ts', 'tsconfig.tsbuildinfo']);
 
@@ -23,6 +25,9 @@ function sourceHash(root: string): string {
 	return hash.digest('hex').slice(0, 20);
 }
 
+// The app's entry in its network context, written to build output for the app to import.
+const endpoints = resolveBuildEndpoints();
+
 const nextConfig: NextConfig = {
 	// The app ships as a static single-page app: `next build` writes `out/`, which the
 	// desktop's Deploy uploads to a static site. So no route renders on a server; a
@@ -41,6 +46,18 @@ const nextConfig: NextConfig = {
 	agentRules: false,
 	// The app runs inside the desktop's Preview; keep the dev overlay badge out of it.
 	devIndicators: false,
+	// The endpoints are build output, read from the app's network context at config load. Turbopack
+	// resolves files under `node_modules` but not an absolute alias, so it gets a root-relative path.
+	webpack(config) {
+		config.resolve = {
+			...config.resolve,
+			alias: { ...config.resolve?.alias, '@constructive/endpoints-data': endpoints.cachePath },
+		};
+		return config;
+	},
+	turbopack: {
+		resolveAlias: { '@constructive/endpoints-data': `./${ENDPOINTS_CACHE_FILE}` },
+	},
 };
 
 export default nextConfig;
