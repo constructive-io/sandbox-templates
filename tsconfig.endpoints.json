@@ -1,0 +1,11 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"paths": {
+			"@constructive-io/graphql-codegen/endpoint-registry": ["./nextjs/app/src/graphql/sdk/endpoint-registry.ts"]
+		}
+	},
+	"include": ["nextjs/app/endpoints-source.ts"]
+}

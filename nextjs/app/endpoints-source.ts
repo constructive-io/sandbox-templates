@@ -22,16 +22,45 @@ type StoredApp = { id?: unknown; name?: unknown; endpoints?: unknown };
 type StoredContext = { endpoint?: unknown; apps?: unknown };
 type ProjectBinding = { backend?: string; database?: { id?: string; name?: string } };
 
+/** What a cache file records about the binding it was written for, so a later build can refuse a stale one. */
+type CacheMetadata = { databaseId: string; network: string };
+type CacheFile = EndpointsData & { metadata: CacheMetadata };
+
 const isObject = (value: unknown): value is Record<string, unknown> =>
 	!!value && typeof value === 'object' && !Array.isArray(value);
 
 /**
+ * The base directory appstash resolves: `CONSTRUCTIVE_STASH_DIR`, then `APPSTASH_BASE_DIR`, then the home directory.
+ * An empty `CONSTRUCTIVE_STASH_DIR` is an error, as in the session layer: treating it as unset would open a different
+ * store than the one the caller named.
+ */
+function stashBaseDir(): string {
+	const dir = process.env.CONSTRUCTIVE_STASH_DIR;
+	if (dir === '') {
+		throw new Error(
+			'CONSTRUCTIVE_STASH_DIR is set but empty, so it names no directory. Set it to a directory, or unset it to use the store under the home directory.',
+		);
+	}
+	return dir || process.env.APPSTASH_BASE_DIR || homedir();
+}
+
+/**
  * The shared stash of the network contexts: appstash's layout, mirrored here so the build reads the same files the
- * desktop and the CLI write. `CONSTRUCTIVE_STASH_DIR` is the base that appstash takes, and the tool directory under it
- * is `.constructive`.
+ * desktop and the CLI write. The tool directory under the base is `.constructive`.
  */
 function contextsDir(): string {
-	return path.join(process.env.CONSTRUCTIVE_STASH_DIR || homedir(), '.constructive', 'config', 'contexts');
+	return path.join(stashBaseDir(), '.constructive', 'config', 'contexts');
+}
+
+// A context name becomes a file name, so these characters would reach outside the contexts directory.
+const PATH_CHARACTERS = ['/', '\\', '\0'];
+
+/** The rule appstash's `assertContextName` applies, so an operator value cannot name a path. */
+function assertContextName(name: string): void {
+	if (name !== '' && name !== '.' && name !== '..' && !PATH_CHARACTERS.some((character) => name.includes(character))) return;
+	throw new Error(
+		`CONSTRUCTIVE_NETWORK is ${JSON.stringify(name)}, which is not a valid context name: a context name becomes a file name, so it must not be empty, "." or "..", and must not contain "/", "\\" or NUL.`,
+	);
 }
 
 /** The project binding above the app directory: `packages/app` is two levels under its project root. */
@@ -143,8 +172,11 @@ function contextOf(app: StoredApp, network: string): EndpointsData {
 	return { name: network, endpoint: targets.app.endpoint, targets: targets as EndpointsData['targets'] };
 }
 
-/** The pre-supplied cache file, when a build has no store entry to read. */
-function readCache(cachePath: string): EndpointsData | null {
+/**
+ * The pre-supplied cache file, when a build has no store entry to read. A file without the metadata that names the
+ * binding it was written for is not usable: it cannot be checked against the current project.
+ */
+function readCache(cachePath: string): CacheFile | null {
 	if (!existsSync(cachePath)) return null;
 	let parsed: unknown;
 	try {
@@ -160,21 +192,32 @@ function readCache(cachePath: string): EndpointsData | null {
 		return !isObject(target) || typeof target.endpoint !== 'string' || !target.endpoint;
 	});
 	if (missing.length) throw new Error(`${cachePath} has no ${missing.join(', ')} endpoint.`);
-	return parsed as EndpointsData;
+	const metadata = parsed.metadata;
+	if (!isObject(metadata) || typeof metadata.databaseId !== 'string' || typeof metadata.network !== 'string') return null;
+	return {
+		name: parsed.name,
+		endpoint: parsed.endpoint,
+		targets: parsed.targets as EndpointsData['targets'],
+		metadata: { databaseId: metadata.databaseId, network: metadata.network },
+	};
 }
 
 /**
  * The endpoints a build of the app imports. They come from the app's entry in its network context in the shared store,
  * found by the project's binding; `CONSTRUCTIVE_NETWORK` names the context for a build with no binding (CI). The
  * resolved data is written to build output, which is all the app bundles. With no store entry, a cache file supplied
- * ahead of the build (`cnc context export --out …`) is used instead; with neither, the build stops and says how to fix
- * it. No endpoint is ever stored in the project.
+ * ahead of the build (`cnc context export --out …`) is used only when it records the same database and network as this
+ * build; with neither, the build stops and says how to fix it. No endpoint is ever stored in the project.
  */
 export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 	const cachePath = path.join(appDir, CACHE_FILE);
 	const project = readProject(appDir);
+	// An empty CONSTRUCTIVE_STASH_DIR is an error even when a cache could answer, as in the session layer.
+	stashBaseDir();
+	const requested = process.env.CONSTRUCTIVE_NETWORK;
+	if (requested !== undefined) assertContextName(requested);
 	const network =
-		process.env.CONSTRUCTIVE_NETWORK ||
+		requested ||
 		(project?.backend ? networkOfBackend(project.backend) : null);
 	const stored = network ? readContext(network) : null;
 	const app = stored ? appOf(stored, project) : null;
@@ -182,15 +225,20 @@ export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 		const invalid = appShapeError(app);
 		if (invalid) throw new Error(`The app entry in the ${network} network context is not valid: ${invalid}.`);
 		const data = contextOf(app, network);
+		const metadata: CacheMetadata = { databaseId: app.id as string, network };
 		mkdirSync(path.dirname(cachePath), { recursive: true });
 		const temporary = `${cachePath}.${process.pid}.tmp`;
-		writeFileSync(temporary, `${JSON.stringify(data, null, 2)}\n`);
+		writeFileSync(temporary, `${JSON.stringify({ ...data, metadata }, null, 2)}\n`);
 		renameSync(temporary, cachePath);
 		return { network, data, cachePath };
 	}
 
 	const cached = readCache(cachePath);
-	if (cached) return { network: cached.name, data: cached, cachePath };
+	const databaseId = project?.database?.id;
+	if (cached && databaseId && cached.metadata.databaseId === databaseId && cached.metadata.network === network) {
+		const data: EndpointsData = { name: cached.name, endpoint: cached.endpoint, targets: cached.targets };
+		return { network: cached.metadata.network, data, cachePath };
+	}
 
 	const database = project?.database?.name ?? project?.database?.id ?? '(unbound)';
 	throw new Error(

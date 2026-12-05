@@ -33,22 +33,48 @@ function makeProject(root: string, project: unknown): void {
 	mkdirSync(appDirOf(root), { recursive: true });
 }
 
+function writeCacheFile(appDir: string, context: Record<string, unknown>): string {
+	const cachePath = join(appDir, '.next', 'cache', 'constructive', 'endpoints.json');
+	mkdirSync(join(appDir, '.next', 'cache', 'constructive'), { recursive: true });
+	writeFileSync(cachePath, `${JSON.stringify(context)}\n`);
+	return cachePath;
+}
+
+function suppliedContext(metadata?: { databaseId: string; network: string }) {
+	return {
+		name: 'ci',
+		endpoint: 'https://api.exported-fixture.invalid/graphql',
+		targets: Object.fromEntries(
+			['app', 'auth', 'admin', 'storage'].map((name) => [
+				name,
+				{ endpoint: `https://${name}.exported-fixture.invalid/graphql` },
+			]),
+		),
+		...(metadata ? { metadata } : {}),
+	};
+}
+
 describe('the build endpoints', () => {
 	let root: string;
 	let previousStash: string | undefined;
+	let previousAppstash: string | undefined;
 	let previousNetwork: string | undefined;
 
 	beforeEach(() => {
 		root = mkdtempSync(join(tmpdir(), 'endpoints-source-'));
 		previousStash = process.env.CONSTRUCTIVE_STASH_DIR;
+		previousAppstash = process.env.APPSTASH_BASE_DIR;
 		previousNetwork = process.env.CONSTRUCTIVE_NETWORK;
 		process.env.CONSTRUCTIVE_STASH_DIR = root;
+		delete process.env.APPSTASH_BASE_DIR;
 		delete process.env.CONSTRUCTIVE_NETWORK;
 	});
 
 	afterEach(() => {
 		if (previousStash === undefined) delete process.env.CONSTRUCTIVE_STASH_DIR;
 		else process.env.CONSTRUCTIVE_STASH_DIR = previousStash;
+		if (previousAppstash === undefined) delete process.env.APPSTASH_BASE_DIR;
+		else process.env.APPSTASH_BASE_DIR = previousAppstash;
 		if (previousNetwork === undefined) delete process.env.CONSTRUCTIVE_NETWORK;
 		else process.env.CONSTRUCTIVE_NETWORK = previousNetwork;
 		rmSync(root, { recursive: true, force: true });
@@ -67,6 +93,7 @@ describe('the build endpoints', () => {
 		assert.ok(existsSync(resolved.cachePath));
 		const cached = JSON.parse(readFileSync(resolved.cachePath, 'utf8'));
 		assert.equal(cached.targets.app.endpoint, 'https://api.endpoints-fixture.invalid/graphql');
+		assert.deepEqual(cached.metadata, { databaseId: ENDPOINTS_FIXTURE_ID, network: ENDPOINTS_FIXTURE_NETWORK });
 	});
 
 	it('uses CONSTRUCTIVE_NETWORK over the project binding', async () => {
@@ -99,28 +126,121 @@ describe('the build endpoints', () => {
 		assert.equal(resolved.data.targets.app.endpoint, 'https://api.endpoints-fixture.invalid/graphql');
 	});
 
-	it('uses a pre-supplied cache file when the store has no entry', async () => {
+	it('uses a pre-supplied cache file when its database and network match the binding', async () => {
 		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		process.env.CONSTRUCTIVE_NETWORK = 'ci';
 		const appDir = appDirOf(root);
-		const cachePath = join(appDir, '.next', 'cache', 'constructive', 'endpoints.json');
-		mkdirSync(join(appDir, '.next', 'cache', 'constructive'), { recursive: true });
-		const supplied = {
-			name: 'ci',
-			endpoint: 'https://api.exported-fixture.invalid/graphql',
-			targets: Object.fromEntries(
-				['app', 'auth', 'admin', 'storage'].map((name) => [
-					name,
-					{ endpoint: `https://${name}.exported-fixture.invalid/graphql` },
-				]),
-			),
-		};
-		writeFileSync(cachePath, `${JSON.stringify(supplied)}\n`);
+		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'ci' }));
 
 		const { resolveBuildEndpoints } = await loadSource();
 		const resolved = resolveBuildEndpoints(appDir);
 
 		assert.equal(resolved.network, 'ci');
 		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.exported-fixture.invalid/graphql');
+	});
+
+	it('reuses the cache a store build wrote for the same database and network', async () => {
+		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		writeEndpointsFixture(root);
+		process.env.CONSTRUCTIVE_NETWORK = ENDPOINTS_FIXTURE_NETWORK;
+		const appDir = appDirOf(root);
+
+		const { resolveBuildEndpoints } = await loadSource();
+		const first = resolveBuildEndpoints(appDir);
+		rmSync(join(root, '.constructive', 'config'), { recursive: true, force: true });
+		const second = resolveBuildEndpoints(appDir);
+
+		assert.equal(first.network, ENDPOINTS_FIXTURE_NETWORK);
+		assert.equal(second.network, ENDPOINTS_FIXTURE_NETWORK);
+		assert.equal(second.data.targets.auth.endpoint, 'https://auth.endpoints-fixture.invalid/graphql');
+	});
+
+	it('refuses a cache file written for another database', async () => {
+		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		process.env.CONSTRUCTIVE_NETWORK = 'ci';
+		writeCacheFile(appDirOf(root), suppliedContext({ databaseId: '00000000-0000-4000-8000-000000000999', network: 'ci' }));
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDirOf(root)),
+			/No endpoints for database app-template-ci on network ci\./,
+		);
+	});
+
+	it('refuses a cache file written for another network', async () => {
+		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		process.env.CONSTRUCTIVE_NETWORK = 'ci';
+		writeCacheFile(appDirOf(root), suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'prod' }));
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDirOf(root)),
+			/No endpoints for database app-template-ci on network ci\./,
+		);
+	});
+
+	it('refuses a cache file that records no binding', async () => {
+		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		process.env.CONSTRUCTIVE_NETWORK = 'ci';
+		writeCacheFile(appDirOf(root), suppliedContext());
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDirOf(root)),
+			/No endpoints for database app-template-ci on network ci\./,
+		);
+	});
+
+	it('rejects a CONSTRUCTIVE_NETWORK that would name a path', async () => {
+		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		process.env.CONSTRUCTIVE_NETWORK = '../../etc/passwd';
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDirOf(root)),
+			/CONSTRUCTIVE_NETWORK is "\.\.\/\.\.\/etc\/passwd", which is not a valid context name/,
+		);
+	});
+
+	it('rejects an empty CONSTRUCTIVE_NETWORK', async () => {
+		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		process.env.CONSTRUCTIVE_NETWORK = '';
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDirOf(root)),
+			/CONSTRUCTIVE_NETWORK is "", which is not a valid context name/,
+		);
+	});
+
+	it('fails when CONSTRUCTIVE_STASH_DIR is set but empty', async () => {
+		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		process.env.CONSTRUCTIVE_STASH_DIR = '';
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDirOf(root)),
+			/CONSTRUCTIVE_STASH_DIR is set but empty, so it names no directory\./,
+		);
+	});
+
+	it('reads the store under APPSTASH_BASE_DIR when CONSTRUCTIVE_STASH_DIR is unset', async () => {
+		delete process.env.CONSTRUCTIVE_STASH_DIR;
+		process.env.APPSTASH_BASE_DIR = root;
+		makeProject(root, { backend, database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE } });
+		writeEndpointsFixture(root);
+
+		const { resolveBuildEndpoints } = await loadSource();
+		const resolved = resolveBuildEndpoints(appDirOf(root));
+
+		assert.equal(resolved.network, ENDPOINTS_FIXTURE_NETWORK);
+		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.endpoints-fixture.invalid/graphql');
 	});
 
 	it('fails with the store and export steps when nothing supplies the endpoints', async () => {
