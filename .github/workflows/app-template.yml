@@ -32,7 +32,9 @@ jobs:
       BLOCKS_REF: 3e267e5185b7525f813ecf31b9583c131d5b2a99
       # Not REGISTRY_URL: shadcn reads that name as the base URL of its own registry.
       BLOCKS_REGISTRY_URL: http://127.0.0.1:4005/r/{name}.json
-      CONSTRUCTIVE_ENV: prod
+      # The build reads the app entry from this stash; the fixture step writes it.
+      CONSTRUCTIVE_STASH_DIR: ${{ runner.temp }}/constructive-stash
+      CONSTRUCTIVE_NETWORK: prod
     steps:
       - uses: actions/checkout@v4
 

@@ -13,7 +13,7 @@ export type Target = (typeof TARGETS)[number];
  * The endpoints of one environment, checked against the targets of this project: data that lacks one of them
  * does not compile, and does not load.
  * 
- *   import data from '../.constructive/endpoints/prod.json';
+ *   import data from '@constructive/endpoints-data';
  *   export const endpoints = defineEndpoints(data);
  */
 export function defineEndpoints(context: EndpointContext<Target>): EndpointRegistry<Target> {

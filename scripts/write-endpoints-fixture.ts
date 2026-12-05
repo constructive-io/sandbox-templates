@@ -1,80 +1,118 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const ENDPOINTS_FIXTURE_ENVIRONMENT = 'prod';
-export const ENDPOINTS_FIXTURE_NAME = 'app-template-ci';
+export const ENDPOINTS_FIXTURE_NETWORK = 'prod';
+export const ENDPOINTS_FIXTURE_DATABASE = 'app-template-ci';
+export const ENDPOINTS_FIXTURE_ID = '00000000-0000-4000-8000-000000000342';
 
 type EndpointTargetData = {
-	endpoint: string;
+	url: string;
 	kind?: string;
 	tags?: string[];
 	metadata?: Record<string, unknown>;
 };
 
-type EndpointFixture = {
+type EndpointApp = {
+	id: string;
 	name: string;
-	endpoint: string;
-	targets: Record<string, EndpointTargetData>;
+	endpoints: ({ name: string } & EndpointTargetData)[];
 };
 
-type ReadEndpointsFile = (appDir?: string) => { name: string; path: string };
+type EndpointContext = {
+	name: string;
+	endpoint: string;
+	apps: EndpointApp[];
+	createdAt: string;
+	updatedAt: string;
+};
 
-async function loadReadEndpointsFile(appDir: string): Promise<ReadEndpointsFile> {
-	const modulePath = pathToFileURL(join(resolve(appDir), 'endpoints-file.ts')).href;
-	const module = (await import(modulePath)) as { readEndpointsFile: ReadEndpointsFile };
-	return module.readEndpointsFile;
-}
+type ResolveBuildEndpoints = (appDir?: string) => {
+	network: string;
+	data: { targets: Record<string, { endpoint: string }> };
+	cachePath: string;
+};
 
-function fixtureTarget(subdomain: string, role: string, sdk: string) {
+function fixtureEndpoint(subdomain: string, role: string): EndpointTargetData {
 	return {
-		endpoint: `https://${subdomain}.endpoints-fixture.invalid/graphql`,
+		url: `https://${subdomain}.endpoints-fixture.invalid/graphql`,
 		kind: 'graphql',
-		tags: [`role:${role}`, `sdk:${sdk}`],
-		metadata: { fixture: ENDPOINTS_FIXTURE_NAME },
+		tags: [`role:${role}`, `sdk:${role}`],
+		metadata: { fixture: ENDPOINTS_FIXTURE_DATABASE },
 	};
 }
 
-export function endpointsFixture(): EndpointFixture {
+/** The app entry a build reads, as `provision_database` stores it in a network context. */
+export function endpointsAppFixture(): EndpointApp {
 	return {
-		name: ENDPOINTS_FIXTURE_ENVIRONMENT,
-		endpoint: 'https://api.endpoints-fixture.invalid/graphql',
-		targets: {
-			admin: fixtureTarget('admin', 'admin', 'admin'),
-			app: fixtureTarget('api', 'data', 'app'),
-			auth: fixtureTarget('auth', 'auth', 'auth'),
-			storage: fixtureTarget('storage', 'storage', 'storage'),
-		},
+		id: ENDPOINTS_FIXTURE_ID,
+		name: ENDPOINTS_FIXTURE_DATABASE,
+		endpoints: [
+			{ name: 'admin', ...fixtureEndpoint('admin', 'admin') },
+			{ name: 'app', ...fixtureEndpoint('api', 'data') },
+			{ name: 'auth', ...fixtureEndpoint('auth', 'auth') },
+			{ name: 'storage', ...fixtureEndpoint('storage', 'storage') },
+		],
 	};
 }
 
-export function writeEndpointsFixture(appDir: string): string {
-	const directory = join(appDir, '.constructive', 'endpoints');
+/** A network context holding the fixture app. */
+export function endpointContextFixture(
+	network = ENDPOINTS_FIXTURE_NETWORK,
+	app = endpointsAppFixture(),
+): EndpointContext {
+	const now = new Date(0).toISOString();
+	return {
+		name: network,
+		endpoint: 'https://api.endpoints-fixture.invalid/graphql',
+		apps: [app],
+		createdAt: now,
+		updatedAt: now,
+	};
+}
+
+/** Write a network context to the shared stash's `config/contexts`, as appstash lays it out. */
+export function writeContextFixture(
+	stashBase: string,
+	network = ENDPOINTS_FIXTURE_NETWORK,
+	app = endpointsAppFixture(),
+): string {
+	const directory = join(stashBase, '.constructive', 'config', 'contexts');
 	mkdirSync(directory, { recursive: true });
-	const file = join(directory, `${ENDPOINTS_FIXTURE_ENVIRONMENT}.json`);
-	writeFileSync(file, `${JSON.stringify(endpointsFixture(), null, 2)}\n`);
+	const file = join(directory, `${network}.json`);
+	writeFileSync(file, `${JSON.stringify(endpointContextFixture(network, app), null, 2)}\n`);
 	return file;
 }
 
+export function writeEndpointsFixture(stashBase: string): string {
+	return writeContextFixture(stashBase);
+}
+
 export async function validateEndpointsFixture(appDir: string): Promise<void> {
-	const readEndpointsFile = await loadReadEndpointsFile(appDir);
-	const previous = process.env.CONSTRUCTIVE_ENV;
-	process.env.CONSTRUCTIVE_ENV = ENDPOINTS_FIXTURE_ENVIRONMENT;
+	const modulePath = pathToFileURL(join(resolve(appDir), 'endpoints-source.ts')).href;
+	const { resolveBuildEndpoints } = (await import(modulePath)) as { resolveBuildEndpoints: ResolveBuildEndpoints };
+	const previous = process.env.CONSTRUCTIVE_NETWORK;
+	process.env.CONSTRUCTIVE_NETWORK = ENDPOINTS_FIXTURE_NETWORK;
 	try {
-		const file = readEndpointsFile(appDir);
-		if (file.name !== ENDPOINTS_FIXTURE_ENVIRONMENT || basename(file.path) !== `${ENDPOINTS_FIXTURE_ENVIRONMENT}.json`) {
-			throw new Error(`CONSTRUCTIVE_ENV=${ENDPOINTS_FIXTURE_ENVIRONMENT} did not select ${ENDPOINTS_FIXTURE_ENVIRONMENT}.json.`);
+		const resolved = resolveBuildEndpoints(resolve(appDir));
+		if (resolved.network !== ENDPOINTS_FIXTURE_NETWORK) {
+			throw new Error(`CONSTRUCTIVE_NETWORK=${ENDPOINTS_FIXTURE_NETWORK} did not select the ${ENDPOINTS_FIXTURE_NETWORK} network.`);
+		}
+		if (resolved.data.targets.auth?.endpoint !== 'https://auth.endpoints-fixture.invalid/graphql') {
+			throw new Error(`The build did not read the auth endpoint of the fixture app.`);
 		}
 	} finally {
-		if (previous === undefined) delete process.env.CONSTRUCTIVE_ENV;
-		else process.env.CONSTRUCTIVE_ENV = previous;
+		if (previous === undefined) delete process.env.CONSTRUCTIVE_NETWORK;
+		else process.env.CONSTRUCTIVE_NETWORK = previous;
 	}
 }
 
 async function main() {
 	const appDir = process.argv[2];
 	if (!appDir) throw new Error('Usage: node --experimental-strip-types scripts/write-endpoints-fixture.ts <app-dir>');
-	const file = writeEndpointsFixture(resolve(appDir));
+	const stashBase = process.env.CONSTRUCTIVE_STASH_DIR;
+	if (!stashBase) throw new Error('Set CONSTRUCTIVE_STASH_DIR to the stash the build reads.');
+	const file = writeEndpointsFixture(resolve(stashBase));
 	await validateEndpointsFixture(resolve(appDir));
 	console.log(`wrote endpoint fixture: ${file}`);
 }
