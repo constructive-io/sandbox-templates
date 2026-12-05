@@ -88,6 +88,25 @@ export function writeEndpointsFixture(stashBase: string): string {
 	return writeContextFixture(stashBase);
 }
 
+/** The database binding the app's build reads, as the desktop writes it. */
+export function writeProjectBindingFixture(appDir: string): string {
+	const directory = join(appDir, '.constructive');
+	mkdirSync(directory, { recursive: true });
+	const file = join(directory, 'project.json');
+	writeFileSync(
+		file,
+		`${JSON.stringify(
+			{
+				backend: 'https://api.endpoints-fixture.invalid/graphql',
+				database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE },
+			},
+			null,
+			2,
+		)}\n`,
+	);
+	return file;
+}
+
 export async function validateEndpointsFixture(appDir: string): Promise<void> {
 	const modulePath = pathToFileURL(join(resolve(appDir), 'endpoints-source.ts')).href;
 	const { resolveBuildEndpoints } = (await import(modulePath)) as { resolveBuildEndpoints: ResolveBuildEndpoints };
@@ -113,8 +132,10 @@ async function main() {
 	const stashBase = process.env.CONSTRUCTIVE_STASH_DIR;
 	if (!stashBase) throw new Error('Set CONSTRUCTIVE_STASH_DIR to the stash the build reads.');
 	const file = writeEndpointsFixture(resolve(stashBase));
+	const binding = writeProjectBindingFixture(resolve(appDir));
 	await validateEndpointsFixture(resolve(appDir));
 	console.log(`wrote endpoint fixture: ${file}`);
+	console.log(`wrote project binding: ${binding}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

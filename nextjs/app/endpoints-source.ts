@@ -145,19 +145,32 @@ function appShapeError(app: unknown): string | null {
 	return null;
 }
 
-/** The app entry the project is bound to, else the only app of a context a build names without a binding. */
-function appOf(context: StoredContext, project: ProjectBinding | null): StoredApp | null {
+/** The app entry the binding names: by database id, else by name when the binding has no id. Never by count. */
+function appOf(context: StoredContext, database: NonNullable<ProjectBinding['database']>): StoredApp | null {
 	const apps = (Array.isArray(context.apps) ? context.apps : []) as unknown[];
-	const id = project?.database?.id;
-	const name = project?.database?.name;
+	const id = database.id;
+	const name = database.name;
 	const found = id
 		? apps.find((app) => isObject(app) && app.id === id)
 		: name
 			? apps.find((app) => isObject(app) && app.name === name)
 			: undefined;
-	if (found) return found as StoredApp;
-	if (!id && !name && apps.length === 1) return apps[0] as StoredApp;
-	return null;
+	return found ? (found as StoredApp) : null;
+}
+
+/** A build without a database binding has no app to read, and no cache can be checked against it. */
+function noBindingError(appDir: string): Error {
+	return new Error(
+		`No database binding for the app at ${path.resolve(appDir)}: no .constructive/project.json above it names a database id or name, so the build cannot tell which app to read. Link the database in Constructive Desktop.`,
+	);
+}
+
+/** The store holds a network context, but none of its apps is the bound database. */
+function noAppError(database: NonNullable<ProjectBinding['database']>, network: string): Error {
+	const named = database.id ? `database id ${database.id}` : `database name ${database.name}`;
+	return new Error(
+		`No app with ${named} in the ${network} network context, so the build cannot read its endpoints. Link the database in Constructive Desktop so its app entry is added to the context.`,
+	);
 }
 
 /** The app's endpoints as the context the app imports: the target map `defineEndpoints` reads. */
@@ -207,11 +220,12 @@ function readCache(cachePath: string): CacheFile | null {
 
 /**
  * The endpoints a build of the app imports. They come from the app's entry in its network context in the shared store,
- * found by the project's binding; `CONSTRUCTIVE_NETWORK` names the context for a build with no binding (CI). The
- * resolved data is written to build output under `node_modules/.cache`, which is all the app bundles. With no store
- * entry, a cache file supplied ahead of the build (`cnc context export --out …`) is used only when it records the same
- * database and network as this build; with neither, the build stops and says how to fix it. No endpoint is ever stored
- * in the project sources.
+ * found by the project's binding; `CONSTRUCTIVE_NETWORK` names the context. The resolved data is written to build
+ * output under `node_modules/.cache`, which is all the app bundles. A build without a binding, or with no app entry
+ * for the bound database, stops: it never falls back to another app of the context. With no store entry, a cache file
+ * supplied ahead of the build (`cnc context export --out …`) is used only when it records the same database and
+ * network as this build; with neither, the build stops and says how to fix it. No endpoint is ever stored in the
+ * project sources.
  */
 export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 	const cachePath = path.join(appDir, CACHE_FILE);
@@ -220,12 +234,17 @@ export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 	stashBaseDir();
 	const requested = process.env.CONSTRUCTIVE_NETWORK;
 	if (requested !== undefined) assertContextName(requested);
+	const database = project?.database;
+	const binding = database && (database.id || database.name) ? database : null;
+	if (!binding) throw noBindingError(appDir);
+	const databaseId = binding.id;
 	const network =
 		requested ||
 		(project?.backend ? networkOfBackend(project.backend) : null);
 	const stored = network ? readContext(network) : null;
-	const app = stored ? appOf(stored, project) : null;
-	if (network && app) {
+	if (network && stored) {
+		const app = appOf(stored, binding);
+		if (!app) throw noAppError(binding, network);
 		const invalid = appShapeError(app);
 		if (invalid) throw new Error(`The app entry in the ${network} network context is not valid: ${invalid}.`);
 		const data = contextOf(app, network);
@@ -238,14 +257,12 @@ export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 	}
 
 	const cached = readCache(cachePath);
-	const databaseId = project?.database?.id;
-	if (cached && databaseId && cached.metadata.databaseId === databaseId && cached.metadata.network === network) {
+	if (cached && cached.metadata.databaseId === databaseId && cached.metadata.network === network) {
 		const data: EndpointsData = { name: cached.name, endpoint: cached.endpoint, targets: cached.targets };
 		return { network: cached.metadata.network, data, cachePath };
 	}
 
-	const database = project?.database?.name ?? project?.database?.id ?? '(unbound)';
 	throw new Error(
-		`No endpoints for database ${database} on network ${network ?? '(unknown)'}. Link the database in Constructive Desktop, or run \`cnc context export --out ${ENDPOINTS_CACHE_FILE}\`.`,
+		`No endpoints for database ${binding.name ?? binding.id} on network ${network ?? '(unknown)'}. Link the database in Constructive Desktop, or run \`cnc context export --out ${ENDPOINTS_CACHE_FILE}\`.`,
 	);
 }

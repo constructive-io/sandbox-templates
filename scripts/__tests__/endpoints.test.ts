@@ -114,16 +114,44 @@ describe('the build endpoints', () => {
 		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.other-fixture.invalid/graphql');
 	});
 
-	it('reads the only app of a named network when the project is unbound', async () => {
+	it('refuses the only app of a named network when the project is unbound', async () => {
 		makeProject(root, {});
 		writeEndpointsFixture(root);
 		process.env.CONSTRUCTIVE_NETWORK = ENDPOINTS_FIXTURE_NETWORK;
+		const appDir = appDirOf(root);
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDir),
+			/No database binding for the app at .*packages\/app: no \.constructive\/project\.json above it names a database id or name/,
+		);
+		assert.equal(existsSync(join(appDir, 'node_modules', '.cache', 'constructive', 'endpoints.json')), false);
+	});
+
+	it('refuses the only app of a named network when the binding names another database', async () => {
+		makeProject(root, { backend, database: { id: '00000000-0000-4000-8000-000000000999', name: 'other-database' } });
+		writeEndpointsFixture(root);
+		const appDir = appDirOf(root);
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDir),
+			/No app with database id 00000000-0000-4000-8000-000000000999 in the prod network context/,
+		);
+		assert.equal(existsSync(join(appDir, 'node_modules', '.cache', 'constructive', 'endpoints.json')), false);
+	});
+
+	it('reads the app by database name when the binding has no id', async () => {
+		makeProject(root, { backend, database: { name: ENDPOINTS_FIXTURE_DATABASE } });
+		writeEndpointsFixture(root);
 
 		const { resolveBuildEndpoints } = await loadSource();
 		const resolved = resolveBuildEndpoints(appDirOf(root));
 
 		assert.equal(resolved.network, ENDPOINTS_FIXTURE_NETWORK);
-		assert.equal(resolved.data.targets.app.endpoint, 'https://api.endpoints-fixture.invalid/graphql');
+		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.endpoints-fixture.invalid/graphql');
 	});
 
 	it('uses a pre-supplied cache file when its database and network match the binding', async () => {
@@ -191,6 +219,20 @@ describe('the build endpoints', () => {
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
 			/No endpoints for database app-template-ci on network ci\./,
+		);
+	});
+
+	it('refuses a pre-supplied cache when the project is unbound', async () => {
+		makeProject(root, {});
+		process.env.CONSTRUCTIVE_NETWORK = 'ci';
+		const appDir = appDirOf(root);
+		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'ci' }));
+
+		const { resolveBuildEndpoints } = await loadSource();
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDir),
+			/No database binding for the app at .*packages\/app: no \.constructive\/project\.json above it names a database id or name/,
 		);
 	});
 
