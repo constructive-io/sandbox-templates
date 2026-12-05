@@ -34,8 +34,8 @@ function makeProject(root: string, project: unknown): void {
 }
 
 function writeCacheFile(appDir: string, context: Record<string, unknown>): string {
-	const cachePath = join(appDir, '.next', 'cache', 'constructive', 'endpoints.json');
-	mkdirSync(join(appDir, '.next', 'cache', 'constructive'), { recursive: true });
+	const cachePath = join(appDir, 'node_modules', '.cache', 'constructive', 'endpoints.json');
+	mkdirSync(join(appDir, 'node_modules', '.cache', 'constructive'), { recursive: true });
 	writeFileSync(cachePath, `${JSON.stringify(context)}\n`);
 	return cachePath;
 }
@@ -250,7 +250,7 @@ describe('the build endpoints', () => {
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
-			/No endpoints for database app-template-ci on network \(unknown\)\. Link the database in Constructive Desktop, or run `cnc context export --out \.next\/cache\/constructive\/endpoints\.json`\./,
+			/No endpoints for database app-template-ci on network \(unknown\)\. Link the database in Constructive Desktop, or run `cnc context export --out node_modules\/\.cache\/constructive\/endpoints\.json`\./,
 		);
 	});
 

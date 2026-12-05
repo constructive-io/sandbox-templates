@@ -14,7 +14,10 @@ export type BuildEndpoints = {
 	cachePath: string;
 };
 
-const CACHE_FILE = path.join('.next', 'cache', 'constructive', 'endpoints.json');
+/** The build output the app imports, relative to the app directory. Turbopack resolves aliases from the project root. */
+export const ENDPOINTS_CACHE_FILE = 'node_modules/.cache/constructive/endpoints.json';
+
+const CACHE_FILE = path.join(...ENDPOINTS_CACHE_FILE.split('/'));
 const TARGET_NAMES = ['app', 'auth', 'admin', 'storage'] as const;
 
 type StoredEndpoint = { name?: unknown; url?: unknown; kind?: unknown; tags?: unknown };
@@ -205,9 +208,10 @@ function readCache(cachePath: string): CacheFile | null {
 /**
  * The endpoints a build of the app imports. They come from the app's entry in its network context in the shared store,
  * found by the project's binding; `CONSTRUCTIVE_NETWORK` names the context for a build with no binding (CI). The
- * resolved data is written to build output, which is all the app bundles. With no store entry, a cache file supplied
- * ahead of the build (`cnc context export --out …`) is used only when it records the same database and network as this
- * build; with neither, the build stops and says how to fix it. No endpoint is ever stored in the project.
+ * resolved data is written to build output under `node_modules/.cache`, which is all the app bundles. With no store
+ * entry, a cache file supplied ahead of the build (`cnc context export --out …`) is used only when it records the same
+ * database and network as this build; with neither, the build stops and says how to fix it. No endpoint is ever stored
+ * in the project sources.
  */
 export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 	const cachePath = path.join(appDir, CACHE_FILE);
@@ -242,6 +246,6 @@ export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 
 	const database = project?.database?.name ?? project?.database?.id ?? '(unbound)';
 	throw new Error(
-		`No endpoints for database ${database} on network ${network ?? '(unknown)'}. Link the database in Constructive Desktop, or run \`cnc context export --out ${CACHE_FILE}\`.`,
+		`No endpoints for database ${database} on network ${network ?? '(unknown)'}. Link the database in Constructive Desktop, or run \`cnc context export --out ${ENDPOINTS_CACHE_FILE}\`.`,
 	);
 }

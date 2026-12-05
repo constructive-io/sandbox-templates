@@ -215,5 +215,5 @@ pnpm dlx shadcn@4.13.1 search @constructive --query "<what you need>"
 
 - The token storage keys in `src/lib/auth/token-manager.ts`: the desktop signs the owner in through them.
 - The `data-app-error` attribute on the error states (`src/components/app-error.tsx`, `src/app/not-found.tsx`): the desktop's render check fails a page that shows one.
-- The app's endpoints live in its network context in the shared store (`~/.constructive/config/contexts/<network>.json`), never in the project. The build reads them into `.next/cache/constructive/endpoints.json`; `CONSTRUCTIVE_NETWORK` names the context. Don't hard-code URLs or add an endpoints file.
+- The app's endpoints live in its network context in the shared store (`~/.constructive/config/contexts/<network>.json`), never in the project. The build reads them into `node_modules/.cache/constructive/endpoints.json`; `CONSTRUCTIVE_NETWORK` names the context. Don't hard-code URLs or add an endpoints file.
 - The routes the database's emails link to, with the query parameters they read: `/verify-email` (`email_id`, `verification_token`), `/reset-password` (`role_id`, `reset_token`), `/register` (`invite_token`, `email`), `/forgot-password` and `/login`. Moving or deleting one breaks the link in that email.

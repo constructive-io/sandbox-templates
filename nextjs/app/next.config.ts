@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { NextConfig } from 'next';
 
-import { resolveBuildEndpoints } from './endpoints-source';
+import { ENDPOINTS_CACHE_FILE, resolveBuildEndpoints } from './endpoints-source';
 
 // Build output, dependencies, and files that a build or a type-check rewrites.
 const NOT_SOURCES = new Set(['node_modules', '.next', 'out', '.git', 'next-env.d.ts', 'tsconfig.tsbuildinfo']);
@@ -46,8 +46,8 @@ const nextConfig: NextConfig = {
 	agentRules: false,
 	// The app runs inside the desktop's Preview; keep the dev overlay badge out of it.
 	devIndicators: false,
-	// The endpoints are build output, read from the app's network context at config load. Webpack
-	// builds use the first alias; Turbopack dev uses the second.
+	// The endpoints are build output, read from the app's network context at config load. Turbopack
+	// resolves files under `node_modules` but not an absolute alias, so it gets a root-relative path.
 	webpack(config) {
 		config.resolve = {
 			...config.resolve,
@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
 		return config;
 	},
 	turbopack: {
-		resolveAlias: { '@constructive/endpoints-data': './.next/cache/constructive/endpoints.json' },
+		resolveAlias: { '@constructive/endpoints-data': `./${ENDPOINTS_CACHE_FILE}` },
 	},
 };
 
