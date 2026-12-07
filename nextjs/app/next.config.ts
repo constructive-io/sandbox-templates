@@ -25,7 +25,7 @@ function sourceHash(root: string): string {
 	return hash.digest('hex').slice(0, 20);
 }
 
-// The app's entry in its network context, written to build output for the app to import.
+// The endpoints the project store and network context resolve, written to build output for the app to import.
 const endpoints = resolveBuildEndpoints();
 
 const nextConfig: NextConfig = {
@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
 	agentRules: false,
 	// The app runs inside the desktop's Preview; keep the dev overlay badge out of it.
 	devIndicators: false,
-	// The endpoints are build output, read from the app's network context at config load. Turbopack
+	// The endpoints are build output, resolved from the shared store at config load. Turbopack
 	// resolves files under `node_modules` but not an absolute alias, so it gets a root-relative path.
 	webpack(config) {
 		config.resolve = {

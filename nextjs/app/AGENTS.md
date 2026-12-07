@@ -208,12 +208,12 @@ pnpm dlx shadcn@4.13.1 search @constructive --query "<what you need>"
 - `pnpm lint:types`: type-check. Run it after every change.
 - `pnpm dev`: dev server on `$PORT`.
 - `pnpm build`: the static export in `out/`, what Deploy publishes. A route with a dynamic segment or server code fails here.
-- Bind the database before `pnpm codegen` or `pnpm build`. The build reads the app's entry from the shared store; a test setup supplies one with `CONSTRUCTIVE_STASH_DIR` and `CONSTRUCTIVE_NETWORK`.
+- Link the project before `pnpm codegen` or `pnpm build`. The build reads the project id from `.constructive/project.json`, follows its database link in the shared store's `projects.json`, then reads the app's entry from the network context. A test setup supplies these with `CONSTRUCTIVE_STASH_DIR` and `CONSTRUCTIVE_NETWORK`.
 - Next.js 16 differs from older versions: read the guide in `node_modules/next/dist/docs/` before using an API you are unsure of.
 
 ## Keep
 
 - The token storage keys in `src/lib/auth/token-manager.ts`: the desktop signs the owner in through them.
 - The `data-app-error` attribute on the error states (`src/components/app-error.tsx`, `src/app/not-found.tsx`): the desktop's render check fails a page that shows one.
-- The app's endpoints live in its network context in the shared store (`~/.constructive/config/contexts/<network>.json`), never in the project. The build reads them into `node_modules/.cache/constructive/endpoints.json`; `CONSTRUCTIVE_NETWORK` names the context. Don't hard-code URLs or add an endpoints file.
+- The project's `.constructive/project.json` holds only its project id and local config. Its database link lives in the shared store (`~/.constructive/config/projects.json`), and its endpoints live in the network context (`~/.constructive/config/contexts/<network>.json`), never in the project. The build reads the endpoints into `node_modules/.cache/constructive/endpoints.json`; `CONSTRUCTIVE_NETWORK` selects the network. Don't hard-code URLs or add an endpoints file.
 - The routes the database's emails link to, with the query parameters they read: `/verify-email` (`email_id`, `verification_token`), `/reset-password` (`role_id`, `reset_token`), `/register` (`invite_token`, `email`), `/forgot-password` and `/login`. Moving or deleting one breaks the link in that email.

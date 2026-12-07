@@ -20,7 +20,7 @@ export async function graphqlRequest<T>(
 	options: { auth?: boolean; signal?: AbortSignal } = {},
 ): Promise<QueryResult<T>> {
 	if (!endpoint) {
-		return failure('No GraphQL endpoint is configured. Bind the database, then build again.');
+		return failure('No GraphQL endpoint is configured. Link the project, then build again.');
 	}
 	// An expired token would make this request anonymous: end the session instead.
 	const stored = options.auth === false ? null : TokenManager.read().token;

@@ -7,8 +7,8 @@ import { resolveBuildEndpoints } from './endpoints-source';
 //   auth  users, emails, sign-in        → src/graphql/sdk/auth
 //   app   the database's own tables     → src/graphql/sdk/app
 //
-// The endpoints come from the app's entry in its network context in the shared
-// store, read at config load. CODEGEN_{AUTH,APP}_SCHEMA_FILE generates from a
+// The endpoints come from the project store and the app's network context in the
+// shared store, read at config load. CODEGEN_{AUTH,APP}_SCHEMA_FILE generates from a
 // saved SDL file instead, with no server (CI uses this). `endpoints: true` on
 // auth writes the app's typed endpoint reader beside the SDKs.
 

@@ -1,10 +1,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const ENDPOINTS_FIXTURE_NETWORK = 'prod';
 export const ENDPOINTS_FIXTURE_DATABASE = 'app-template-ci';
 export const ENDPOINTS_FIXTURE_ID = '00000000-0000-4000-8000-000000000342';
+export const ENDPOINTS_FIXTURE_PROJECT = 'Template CI project';
+export const ENDPOINTS_FIXTURE_PROJECT_ID = '00000000-0000-4000-8000-000000000343';
 
 type EndpointTargetData = {
 	url: string;
@@ -25,6 +27,11 @@ type EndpointContext = {
 	apps: EndpointApp[];
 	createdAt: string;
 	updatedAt: string;
+};
+
+type ProjectApi = {
+	network: string;
+	app: string;
 };
 
 type ResolveBuildEndpoints = (appDir?: string) => {
@@ -71,40 +78,56 @@ export function endpointContextFixture(
 	};
 }
 
+/** The project store entry, keyed by project id, as the desktop and the CLI write it. */
+export function projectStoreFixture(
+	apis: ProjectApi[] = [{ network: ENDPOINTS_FIXTURE_NETWORK, app: ENDPOINTS_FIXTURE_ID }],
+): Record<string, unknown> {
+	return {
+		[ENDPOINTS_FIXTURE_PROJECT_ID]: {
+			id: ENDPOINTS_FIXTURE_PROJECT_ID,
+			name: ENDPOINTS_FIXTURE_PROJECT,
+			apis,
+			desktop: { fixture: true },
+		},
+	};
+}
+
+function writeJson(file: string, value: unknown): string {
+	mkdirSync(dirname(file), { recursive: true });
+	writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
+	return file;
+}
+
 /** Write a network context to the shared stash's `config/contexts`, as appstash lays it out. */
 export function writeContextFixture(
 	stashBase: string,
 	network = ENDPOINTS_FIXTURE_NETWORK,
 	app = endpointsAppFixture(),
 ): string {
-	const directory = join(stashBase, '.constructive', 'config', 'contexts');
-	mkdirSync(directory, { recursive: true });
-	const file = join(directory, `${network}.json`);
-	writeFileSync(file, `${JSON.stringify(endpointContextFixture(network, app), null, 2)}\n`);
-	return file;
+	const file = join(stashBase, '.constructive', 'config', 'contexts', `${network}.json`);
+	return writeJson(file, endpointContextFixture(network, app));
 }
 
 export function writeEndpointsFixture(stashBase: string): string {
 	return writeContextFixture(stashBase);
 }
 
-/** The database binding the app's build reads, as the desktop writes it. */
-export function writeProjectBindingFixture(appDir: string): string {
-	const directory = join(appDir, '.constructive');
-	mkdirSync(directory, { recursive: true });
-	const file = join(directory, 'project.json');
-	writeFileSync(
-		file,
-		`${JSON.stringify(
-			{
-				backend: 'https://api.endpoints-fixture.invalid/graphql',
-				database: { id: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE },
-			},
-			null,
-			2,
-		)}\n`,
-	);
-	return file;
+/** Write the shared project store that links the fixture project to its database. */
+export function writeProjectsFixture(stashBase: string, projects: Record<string, unknown> = projectStoreFixture()): string {
+	const file = join(stashBase, '.constructive', 'config', 'projects.json');
+	return writeJson(file, projects);
+}
+
+/** Write the store's active network context. */
+export function writeSettingsFixture(stashBase: string, network = ENDPOINTS_FIXTURE_NETWORK): string {
+	const file = join(stashBase, '.constructive', 'config', 'settings.json');
+	return writeJson(file, { currentContext: network });
+}
+
+/** The project file the app's build reads: the project id, with no database link. */
+export function writeProjectFileFixture(appDir: string): string {
+	const file = join(appDir, '.constructive', 'project.json');
+	return writeJson(file, { id: ENDPOINTS_FIXTURE_PROJECT_ID });
 }
 
 export async function validateEndpointsFixture(appDir: string): Promise<void> {
@@ -131,11 +154,14 @@ async function main() {
 	if (!appDir) throw new Error('Usage: node --experimental-strip-types scripts/write-endpoints-fixture.ts <app-dir>');
 	const stashBase = process.env.CONSTRUCTIVE_STASH_DIR;
 	if (!stashBase) throw new Error('Set CONSTRUCTIVE_STASH_DIR to the stash the build reads.');
-	const file = writeEndpointsFixture(resolve(stashBase));
-	const binding = writeProjectBindingFixture(resolve(appDir));
+	const context = writeEndpointsFixture(resolve(stashBase));
+	const projects = writeProjectsFixture(resolve(stashBase));
+	writeSettingsFixture(resolve(stashBase));
+	const project = writeProjectFileFixture(resolve(appDir));
 	await validateEndpointsFixture(resolve(appDir));
-	console.log(`wrote endpoint fixture: ${file}`);
-	console.log(`wrote project binding: ${binding}`);
+	console.log(`wrote endpoint fixture: ${context}`);
+	console.log(`wrote project store: ${projects}`);
+	console.log(`wrote project file: ${project}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
