@@ -1,5 +1,4 @@
 import type { GraphQLSDKConfigTarget } from '@constructive-io/graphql-codegen';
-import { createEndpointRegistry } from '@constructive-io/graphql-codegen/endpoint-registry';
 
 import { resolveBuildEndpoints } from './endpoints-source';
 
@@ -12,10 +11,10 @@ import { resolveBuildEndpoints } from './endpoints-source';
 // saved SDL file instead, with no server (CI uses this). `endpoints: true` on
 // auth writes the app's typed endpoint reader beside the SDKs.
 
-const endpoints = createEndpointRegistry(['auth', 'app'], resolveBuildEndpoints().data);
+const endpoints = resolveBuildEndpoints().data;
 
 function target(name: 'auth' | 'app', output: string): GraphQLSDKConfigTarget {
-	const endpoint = endpoints.endpoint(name);
+	const endpoint = endpoints.targets[name].endpoint;
 	const schemaFile = process.env[`CODEGEN_${name.toUpperCase()}_SCHEMA_FILE`];
 	const endpointOptions = name === 'auth' ? { endpoints: true } : {};
 	if (schemaFile) return { schemaFile, output, orm: true, reactQuery: true, ...endpointOptions };

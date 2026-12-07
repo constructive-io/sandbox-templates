@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { afterEach, beforeEach, describe, it } from 'node:test';
+import { dirname, join } from 'node:path';
+import { afterEach, before, beforeEach, describe, it } from 'node:test';
 
 import {
 	ENDPOINTS_FIXTURE_DATABASE,
@@ -13,21 +13,17 @@ import {
 	endpointsAppFixture,
 	projectStoreFixture,
 	writeContextFixture,
-	writeEndpointsFixture,
 	writeProjectsFixture,
 	writeSettingsFixture,
 } from '../write-endpoints-fixture.ts';
 
-type BuildEndpoints = {
+type ResolveBuildEndpoints = (appDir?: string) => {
 	network: string;
-	data: { name: string; endpoint: string; targets: Record<string, { endpoint: string }> };
+	data: { targets: Record<string, { endpoint: string }> };
 	cachePath: string;
 };
 
-async function loadSource() {
-	const modulePath = new URL('../../nextjs/app/endpoints-source.ts', import.meta.url).href;
-	return (await import(modulePath)) as { resolveBuildEndpoints: (appDir?: string) => BuildEndpoints };
-}
+let resolveBuildEndpoints: ResolveBuildEndpoints;
 
 const appDirOf = (root: string) => join(root, 'packages', 'app');
 const cacheFileOf = (appDir: string) => join(appDir, 'node_modules', '.cache', 'constructive', 'endpoints.json');
@@ -45,16 +41,28 @@ function makeRawProject(root: string, text: string): void {
 }
 
 function makeStore(root: string): void {
-	writeEndpointsFixture(root);
+	writeContextFixture(root);
 	writeProjectsFixture(root);
 	writeSettingsFixture(root);
 }
 
-function writeCacheFile(appDir: string, context: Record<string, unknown>): string {
+function writeCacheFile(appDir: string, context: Record<string, unknown>): void {
 	const cachePath = cacheFileOf(appDir);
-	mkdirSync(join(appDir, 'node_modules', '.cache', 'constructive'), { recursive: true });
+	mkdirSync(dirname(cachePath), { recursive: true });
 	writeFileSync(cachePath, `${JSON.stringify(context)}\n`);
-	return cachePath;
+}
+
+function makeCiProject(root: string, project: unknown = { id: ENDPOINTS_FIXTURE_PROJECT_ID }): void {
+	makeProject(root, project);
+	writeProjectsFixture(root, projectStoreFixture([{ network: 'ci', app: ENDPOINTS_FIXTURE_ID }]));
+	writeSettingsFixture(root, 'ci');
+}
+
+function assertNoCiEndpoints(appDir: string): void {
+	assert.throws(
+		() => resolveBuildEndpoints(appDir),
+		new RegExp(`No endpoints for database ${ENDPOINTS_FIXTURE_ID} on network ci\\.`),
+	);
 }
 
 function suppliedContext(metadata?: { databaseId: string; network: string }) {
@@ -72,6 +80,11 @@ function suppliedContext(metadata?: { databaseId: string; network: string }) {
 }
 
 describe('the build endpoints', () => {
+	before(async () => {
+		const modulePath = new URL('../../nextjs/app/endpoints-source.ts', import.meta.url).href;
+		({ resolveBuildEndpoints } = (await import(modulePath)) as { resolveBuildEndpoints: ResolveBuildEndpoints });
+	});
+
 	let root: string;
 	let previousStash: string | undefined;
 	let previousAppstash: string | undefined;
@@ -97,11 +110,10 @@ describe('the build endpoints', () => {
 		rmSync(root, { recursive: true, force: true });
 	});
 
-	it('resolves the project id through the project store and writes the endpoints to build output', async () => {
+	it('resolves the project id through the project store and writes the endpoints to build output', () => {
 		makeProject(root, { id: ENDPOINTS_FIXTURE_PROJECT_ID, agent: 'helper' });
 		makeStore(root);
 
-		const { resolveBuildEndpoints } = await loadSource();
 		const resolved = resolveBuildEndpoints(appDirOf(root));
 
 		assert.equal(resolved.network, ENDPOINTS_FIXTURE_NETWORK);
@@ -113,26 +125,25 @@ describe('the build endpoints', () => {
 		assert.deepEqual(cached.metadata, { databaseId: ENDPOINTS_FIXTURE_ID, network: ENDPOINTS_FIXTURE_NETWORK });
 	});
 
-	it('uses the project key when its embedded id disagrees', async () => {
+	it('uses the project key when its embedded id disagrees', () => {
 		makeProject(root);
 		const projects = projectStoreFixture();
 		const entry = projects[ENDPOINTS_FIXTURE_PROJECT_ID];
 		assert.ok(entry && typeof entry === 'object' && !Array.isArray(entry));
 		(entry as { id: string }).id = '00000000-0000-4000-8000-000000000999';
-		writeEndpointsFixture(root);
+		writeContextFixture(root);
 		writeProjectsFixture(root, projects);
 		writeSettingsFixture(root);
 
-		const { resolveBuildEndpoints } = await loadSource();
 		const resolved = resolveBuildEndpoints(appDirOf(root));
 
 		assert.equal(resolved.network, ENDPOINTS_FIXTURE_NETWORK);
 		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.endpoints-fixture.invalid/graphql');
 	});
 
-	it('uses CONSTRUCTIVE_NETWORK over the active context', async () => {
+	it('uses CONSTRUCTIVE_NETWORK over the active context', () => {
 		makeProject(root);
-		writeEndpointsFixture(root);
+		writeContextFixture(root);
 		const other = endpointsAppFixture();
 		other.endpoints = other.endpoints.map((endpoint) => ({
 			...endpoint,
@@ -149,18 +160,15 @@ describe('the build endpoints', () => {
 		writeSettingsFixture(root, ENDPOINTS_FIXTURE_NETWORK);
 		process.env.CONSTRUCTIVE_NETWORK = 'other';
 
-		const { resolveBuildEndpoints } = await loadSource();
 		const resolved = resolveBuildEndpoints(appDirOf(root));
 
 		assert.equal(resolved.network, 'other');
 		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.other-fixture.invalid/graphql');
 	});
 
-	it('fails when projects.json is missing', async () => {
+	it('fails when projects.json is missing', () => {
 		makeProject(root);
 		writeSettingsFixture(root);
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -168,12 +176,10 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('fails when the project has no entry in projects.json', async () => {
+	it('fails when the project has no entry in projects.json', () => {
 		makeProject(root);
 		writeProjectsFixture(root, {});
 		writeSettingsFixture(root);
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -181,13 +187,11 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('fails when the project has no apis entry for the selected network', async () => {
+	it('fails when the project has no apis entry for the selected network', () => {
 		makeProject(root);
 		writeProjectsFixture(root);
 		writeSettingsFixture(root, 'other');
 		const appDir = appDirOf(root);
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDir),
@@ -198,13 +202,11 @@ describe('the build endpoints', () => {
 		assert.equal(existsSync(cacheFileOf(appDir)), false);
 	});
 
-	it('does not fall back to the sole apis entry of another network', async () => {
+	it('does not fall back to the sole apis entry of another network', () => {
 		makeProject(root);
 		writeProjectsFixture(root);
 		writeSettingsFixture(root, ENDPOINTS_FIXTURE_NETWORK);
 		process.env.CONSTRUCTIVE_NETWORK = 'other';
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -212,10 +214,8 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('fails when the project file is malformed JSON', async () => {
+	it('fails when the project file is malformed JSON', () => {
 		makeRawProject(root, '{\n');
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -223,10 +223,8 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('fails when the project file has no id string', async () => {
+	it('fails when the project file has no id string', () => {
 		makeProject(root, { agent: 'helper' });
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -234,11 +232,9 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('fails when no network is selected', async () => {
+	it('fails when no network is selected', () => {
 		makeProject(root);
 		writeProjectsFixture(root);
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -246,12 +242,10 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('fails when projects.json is malformed', async () => {
+	it('fails when projects.json is malformed', () => {
 		makeProject(root);
 		mkdirSync(join(root, '.constructive', 'config'), { recursive: true });
 		writeFileSync(join(root, '.constructive', 'config', 'projects.json'), '{\n');
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -259,26 +253,22 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('uses a pre-supplied cache file when its database and network match the project link', async () => {
-		makeProject(root);
-		writeProjectsFixture(root, projectStoreFixture([{ network: 'ci', app: ENDPOINTS_FIXTURE_ID }]));
-		writeSettingsFixture(root, 'ci');
+	it('uses a pre-supplied cache file when its database and network match the project link', () => {
+		makeCiProject(root);
 		const appDir = appDirOf(root);
 		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'ci' }));
 
-		const { resolveBuildEndpoints } = await loadSource();
 		const resolved = resolveBuildEndpoints(appDir);
 
 		assert.equal(resolved.network, 'ci');
 		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.exported-fixture.invalid/graphql');
 	});
 
-	it('reuses the cache a store build wrote for the same database and network', async () => {
+	it('reuses the cache a store build wrote for the same database and network', () => {
 		makeProject(root);
 		makeStore(root);
 		const appDir = appDirOf(root);
 
-		const { resolveBuildEndpoints } = await loadSource();
 		const first = resolveBuildEndpoints(appDir);
 		rmSync(join(root, '.constructive', 'config', 'contexts', `${ENDPOINTS_FIXTURE_NETWORK}.json`), { force: true });
 		const second = resolveBuildEndpoints(appDir);
@@ -288,56 +278,23 @@ describe('the build endpoints', () => {
 		assert.equal(second.data.targets.auth.endpoint, 'https://auth.endpoints-fixture.invalid/graphql');
 	});
 
-	it('refuses a cache file written for another database', async () => {
-		makeProject(root);
-		writeProjectsFixture(root, projectStoreFixture([{ network: 'ci', app: ENDPOINTS_FIXTURE_ID }]));
-		writeSettingsFixture(root, 'ci');
-		writeCacheFile(appDirOf(root), suppliedContext({ databaseId: '00000000-0000-4000-8000-000000000999', network: 'ci' }));
+	for (const [name, metadata] of [
+		['written for another database', { databaseId: '00000000-0000-4000-8000-000000000999', network: 'ci' }],
+		['written for another network', { databaseId: ENDPOINTS_FIXTURE_ID, network: ENDPOINTS_FIXTURE_NETWORK }],
+		['that records no binding', undefined],
+	] as const) {
+		it(`refuses a cache file ${name}`, () => {
+			makeCiProject(root);
+			writeCacheFile(appDirOf(root), suppliedContext(metadata));
 
-		const { resolveBuildEndpoints } = await loadSource();
+			assertNoCiEndpoints(appDirOf(root));
+		});
+	}
 
-		assert.throws(
-			() => resolveBuildEndpoints(appDirOf(root)),
-			new RegExp(`No endpoints for database ${ENDPOINTS_FIXTURE_ID} on network ci\\.`),
-		);
-	});
-
-	it('refuses a cache file written for another network', async () => {
-		makeProject(root);
-		writeProjectsFixture(root, projectStoreFixture([{ network: 'ci', app: ENDPOINTS_FIXTURE_ID }]));
-		writeSettingsFixture(root, 'ci');
-		writeCacheFile(appDirOf(root), suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: ENDPOINTS_FIXTURE_NETWORK }));
-
-		const { resolveBuildEndpoints } = await loadSource();
-
-		assert.throws(
-			() => resolveBuildEndpoints(appDirOf(root)),
-			new RegExp(`No endpoints for database ${ENDPOINTS_FIXTURE_ID} on network ci\\.`),
-		);
-	});
-
-	it('refuses a cache file that records no binding', async () => {
-		makeProject(root);
-		writeProjectsFixture(root, projectStoreFixture([{ network: 'ci', app: ENDPOINTS_FIXTURE_ID }]));
-		writeSettingsFixture(root, 'ci');
-		writeCacheFile(appDirOf(root), suppliedContext());
-
-		const { resolveBuildEndpoints } = await loadSource();
-
-		assert.throws(
-			() => resolveBuildEndpoints(appDirOf(root)),
-			new RegExp(`No endpoints for database ${ENDPOINTS_FIXTURE_ID} on network ci\\.`),
-		);
-	});
-
-	it('refuses a pre-supplied cache when the project file has no id', async () => {
-		makeProject(root, {});
-		writeProjectsFixture(root, projectStoreFixture([{ network: 'ci', app: ENDPOINTS_FIXTURE_ID }]));
-		writeSettingsFixture(root, 'ci');
+	it('refuses a pre-supplied cache when the project file has no id', () => {
+		makeCiProject(root, {});
 		const appDir = appDirOf(root);
 		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'ci' }));
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDir),
@@ -345,12 +302,10 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('rejects a CONSTRUCTIVE_NETWORK that would name a path', async () => {
+	it('rejects a CONSTRUCTIVE_NETWORK that would name a path', () => {
 		makeProject(root);
 		writeProjectsFixture(root);
 		process.env.CONSTRUCTIVE_NETWORK = '../../etc/passwd';
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -358,12 +313,10 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('rejects an empty CONSTRUCTIVE_NETWORK', async () => {
+	it('rejects an empty CONSTRUCTIVE_NETWORK', () => {
 		makeProject(root);
 		writeProjectsFixture(root);
 		process.env.CONSTRUCTIVE_NETWORK = '';
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -371,11 +324,9 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('fails when CONSTRUCTIVE_STASH_DIR is set but empty', async () => {
+	it('fails when CONSTRUCTIVE_STASH_DIR is set but empty', () => {
 		makeProject(root);
 		process.env.CONSTRUCTIVE_STASH_DIR = '';
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -383,25 +334,22 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('reads the store under APPSTASH_BASE_DIR when CONSTRUCTIVE_STASH_DIR is unset', async () => {
+	it('reads the store under APPSTASH_BASE_DIR when CONSTRUCTIVE_STASH_DIR is unset', () => {
 		delete process.env.CONSTRUCTIVE_STASH_DIR;
 		process.env.APPSTASH_BASE_DIR = root;
 		makeProject(root);
 		makeStore(root);
 
-		const { resolveBuildEndpoints } = await loadSource();
 		const resolved = resolveBuildEndpoints(appDirOf(root));
 
 		assert.equal(resolved.network, ENDPOINTS_FIXTURE_NETWORK);
 		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.endpoints-fixture.invalid/graphql');
 	});
 
-	it('fails with the store and export steps when nothing supplies the endpoints', async () => {
+	it('fails with the store and export steps when nothing supplies the endpoints', () => {
 		makeProject(root);
 		writeProjectsFixture(root);
 		writeSettingsFixture(root);
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
@@ -409,7 +357,7 @@ describe('the build endpoints', () => {
 		);
 	});
 
-	it('fails when the network context has no app with the linked database id', async () => {
+	it('fails when the network context has no app with the linked database id', () => {
 		makeProject(root);
 		const other = endpointsAppFixture();
 		other.id = '00000000-0000-4000-8000-000000000999';
@@ -418,8 +366,6 @@ describe('the build endpoints', () => {
 		writeSettingsFixture(root);
 		const appDir = appDirOf(root);
 
-		const { resolveBuildEndpoints } = await loadSource();
-
 		assert.throws(
 			() => resolveBuildEndpoints(appDir),
 			new RegExp(`No app with database id ${ENDPOINTS_FIXTURE_ID} in the ${ENDPOINTS_FIXTURE_NETWORK} network context`),
@@ -427,15 +373,13 @@ describe('the build endpoints', () => {
 		assert.equal(existsSync(cacheFileOf(appDir)), false);
 	});
 
-	it('fails when the stored app entry has no target the app reads', async () => {
+	it('fails when the stored app entry has no target the app reads', () => {
 		makeProject(root);
 		const app = endpointsAppFixture();
 		app.endpoints = app.endpoints.filter((endpoint) => endpoint.name !== 'storage');
 		writeContextFixture(root, ENDPOINTS_FIXTURE_NETWORK, app);
 		writeProjectsFixture(root);
 		writeSettingsFixture(root);
-
-		const { resolveBuildEndpoints } = await loadSource();
 
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
