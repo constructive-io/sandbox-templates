@@ -1,5 +1,5 @@
-// GraphQL endpoints for the running app, from the endpoints file bundled into
-// the build. A file that lacks a target fails the build here, not at the first
+// GraphQL endpoints for the running app, from the endpoint data the build
+// writes. Data that lacks a target fails when the app loads, not at the first
 // request. The admin endpoint carries memberships, invitations and profiles.
 
 import data from '@constructive/endpoints-data';

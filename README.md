@@ -73,8 +73,8 @@ The values a column allows are the exception, because the live database enforces
 ### Checks
 
 ```bash
-pnpm test        # generator, ormSource, token storage and compose tests (node:test)
-pnpm typecheck   # generator and scripts
+pnpm test        # generator, ormSource, token storage, endpoint resolution and compose tests (node:test)
+pnpm typecheck   # generator, scripts and the app's endpoint resolver
 ```
 
 `.github/workflows/app-template.yml` builds the blocks registry at a pinned blocks commit (`BLOCKS_REF`) and serves it locally. It composes `nextjs/app` against the registry, writes a fixture project store to a temporary stash, and type-checks and builds the stub SDK. Then it generates the SDK and resources from each committed fixture and type-checks again. The workflow sets `CONSTRUCTIVE_STASH_DIR` and `CONSTRUCTIVE_NETWORK=prod`, so the build selects that network. The fixtures under `shared/gen/__tests__/__fixtures__/` are real databases from the local stack: a custom food-bank app and the curated agent blueprint. Each fixture carries `_meta`, an AppSpec, and the SDL of the auth and app planes. Codegen runs offline from these files.
