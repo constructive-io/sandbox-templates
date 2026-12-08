@@ -25,7 +25,7 @@ function sourceHash(root: string): string {
 	return hash.digest('hex').slice(0, 20);
 }
 
-// The endpoints the project store and network context resolve, written to build output for the app to import.
+// The endpoints the project entry embeds, written to build output for the app to import.
 const endpoints = resolveBuildEndpoints();
 
 const nextConfig: NextConfig = {
