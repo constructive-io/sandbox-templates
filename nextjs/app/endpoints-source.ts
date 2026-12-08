@@ -2,9 +2,9 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { homedir } from 'node:os';
 import path from 'node:path';
 
-import type { EndpointContext, EndpointTarget } from './src/lib/runtime/endpoints.ts';
+import type { EndpointContext, EndpointTarget, Target } from './src/lib/runtime/endpoints.ts';
 
-export type EndpointsData = EndpointContext<'auth' | 'app'>;
+export type EndpointsData = EndpointContext<Target>;
 
 export type BuildEndpoints = {
 	/** The network the project entry's apis item came from. */
@@ -41,14 +41,14 @@ function stashBaseDir(): string {
 
 const storePath = (...parts: string[]) => path.join(stashBaseDir(), '.constructive', 'config', ...parts);
 
-function readObject(file: string, reason: string, shape = 'a JSON object'): JsonObject {
+function readObject(file: string, reason: string): JsonObject {
 	let parsed: unknown;
 	try {
 		parsed = JSON.parse(readFileSync(file, 'utf8'));
 	} catch (err) {
 		throw new Error(`${file} is not valid JSON, so ${reason}: ${(err as Error).message}`);
 	}
-	if (!isObject(parsed)) throw new Error(`${file} is not ${shape}, so ${reason}.`);
+	if (!isObject(parsed)) throw new Error(`${file} is not a JSON object, so ${reason}.`);
 	return parsed;
 }
 
@@ -204,10 +204,6 @@ function readCache(cachePath: string): CacheFile | null {
 	};
 }
 
-function cacheData(cached: CacheFile): EndpointsData {
-	return { name: cached.name, endpoint: cached.endpoint, targets: cached.targets };
-}
-
 /** A cache with binding metadata is the exported CI input when no project store exists. */
 function cacheWithoutStore(cachePath: string): BuildEndpoints | null {
 	const cached = readCache(cachePath);
@@ -218,7 +214,11 @@ function cacheWithoutStore(cachePath: string): BuildEndpoints | null {
 			`The endpoints cache at ${cachePath} is for network ${cached.metadata.network}, but CONSTRUCTIVE_NETWORK selects ${requested}. Export a cache for ${requested}, or unset CONSTRUCTIVE_NETWORK.`,
 		);
 	}
-	return { network: cached.metadata.network, data: cacheData(cached), cachePath };
+	return {
+		network: cached.metadata.network,
+		data: { name: cached.name, endpoint: cached.endpoint, targets: cached.targets },
+		cachePath,
+	};
 }
 
 /**
