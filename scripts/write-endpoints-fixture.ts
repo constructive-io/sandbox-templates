@@ -8,7 +8,12 @@ export const ENDPOINTS_FIXTURE_ID = '00000000-0000-4000-8000-000000000342';
 export const ENDPOINTS_FIXTURE_PROJECT = 'Template CI project';
 export const ENDPOINTS_FIXTURE_PROJECT_ID = '00000000-0000-4000-8000-000000000343';
 
-function fixtureEndpoint(subdomain: string, role: string) {
+function fixtureEndpoint(subdomain: string, role: string): {
+	url: string;
+	kind: string;
+	tags?: string[];
+	metadata: { fixture: string };
+} {
 	return {
 		url: `https://${subdomain}.endpoints-fixture.invalid/graphql`,
 		kind: 'graphql',

@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, before, beforeEach, describe, it } from 'node:test';
 
+import { runtimeConfigFromEndpoints } from '../../shared/app/lib/runtime/config-core.ts';
 import {
 	ENDPOINTS_FIXTURE_DATABASE,
 	ENDPOINTS_FIXTURE_ID,
@@ -17,13 +18,22 @@ import {
 	writeSettingsFixture,
 } from '../write-endpoints-fixture.ts';
 
+type EndpointTarget = { endpoint: string; kind?: string; tags?: string[]; metadata?: Record<string, unknown> };
+type EndpointContext = { name: string; endpoint: string; targets: Record<string, EndpointTarget> };
+type EndpointRegistry = {
+	endpoint(target: 'auth' | 'app'): string;
+	one(query: { name: 'admin' | 'storage' }): { endpoint: string };
+};
+type CreateEndpointRegistry = (targets: readonly ['auth', 'app'], context: EndpointContext) => EndpointRegistry;
+
 type ResolveBuildEndpoints = (appDir?: string) => {
 	network: string;
-	data: { targets: Record<string, { endpoint: string }> };
+	data: EndpointContext;
 	cachePath: string;
 };
 
 let resolveBuildEndpoints: ResolveBuildEndpoints;
+let createEndpointRegistry: CreateEndpointRegistry;
 
 const appDirOf = (root: string) => join(root, 'packages', 'app');
 const cacheFileOf = (appDir: string) => join(appDir, 'node_modules', '.cache', 'constructive', 'endpoints.json');
@@ -82,7 +92,9 @@ function suppliedContext(metadata?: { databaseId: string; network: string }) {
 describe('the build endpoints', () => {
 	before(async () => {
 		const modulePath = new URL('../../nextjs/app/endpoints-source.ts', import.meta.url).href;
+		const registryPath = new URL('../../nextjs/app/src/graphql/sdk/endpoint-registry.ts', import.meta.url).href;
 		({ resolveBuildEndpoints } = (await import(modulePath)) as { resolveBuildEndpoints: ResolveBuildEndpoints });
+		({ createEndpointRegistry } = (await import(registryPath)) as { createEndpointRegistry: CreateEndpointRegistry });
 	});
 
 	let root: string;
@@ -264,6 +276,42 @@ describe('the build endpoints', () => {
 		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.exported-fixture.invalid/graphql');
 	});
 
+	it('trusts an exported cache when no project file or project store exists', () => {
+		const appDir = appDirOf(root);
+		mkdirSync(appDir, { recursive: true });
+		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'ci' }));
+
+		const resolved = resolveBuildEndpoints(appDir);
+
+		assert.equal(resolved.network, 'ci');
+		assert.equal(resolved.data.targets.auth.endpoint, 'https://auth.exported-fixture.invalid/graphql');
+	});
+
+	it('does not trust a cache when the store exists but lacks the project entry', () => {
+		makeProject(root);
+		writeProjectsFixture(root, {});
+		writeSettingsFixture(root, 'ci');
+		const appDir = appDirOf(root);
+		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'ci' }));
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDir),
+			new RegExp(`No entry for project ${ENDPOINTS_FIXTURE_PROJECT_ID} in .*projects\\.json`),
+		);
+	});
+
+	it('refuses an exported cache for another network when CONSTRUCTIVE_NETWORK selects one', () => {
+		const appDir = appDirOf(root);
+		mkdirSync(appDir, { recursive: true });
+		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'ci' }));
+		process.env.CONSTRUCTIVE_NETWORK = ENDPOINTS_FIXTURE_NETWORK;
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDir),
+			new RegExp(`endpoints cache at .* is for network ci, but CONSTRUCTIVE_NETWORK selects ${ENDPOINTS_FIXTURE_NETWORK}\\.`),
+		);
+	});
+
 	it('reuses the cache a store build wrote for the same database and network', () => {
 		makeProject(root);
 		makeStore(root);
@@ -385,5 +433,37 @@ describe('the build endpoints', () => {
 			() => resolveBuildEndpoints(appDirOf(root)),
 			new RegExp(`The app ${ENDPOINTS_FIXTURE_DATABASE} in the ${ENDPOINTS_FIXTURE_NETWORK} network context has no storage endpoint\\.`),
 		);
+	});
+
+	it('throws a parse error for a corrupt network context instead of using the cache', () => {
+		makeProject(root);
+		writeProjectsFixture(root);
+		writeSettingsFixture(root);
+		const contextDir = join(root, '.constructive', 'config', 'contexts');
+		mkdirSync(contextDir, { recursive: true });
+		writeFileSync(join(contextDir, `${ENDPOINTS_FIXTURE_NETWORK}.json`), '{\n');
+		const appDir = appDirOf(root);
+		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: ENDPOINTS_FIXTURE_NETWORK }));
+
+		assert.throws(
+			() => resolveBuildEndpoints(appDir),
+			new RegExp(`contexts/${ENDPOINTS_FIXTURE_NETWORK}\\.json is not valid JSON, so the ${ENDPOINTS_FIXTURE_NETWORK} network context cannot be read`),
+		);
+	});
+
+	it('resolves admin and storage by name when endpoint entries have no tags', () => {
+		makeProject(root);
+		const app = endpointsAppFixture();
+		for (const endpoint of app.endpoints) delete endpoint.tags;
+		writeContextFixture(root, ENDPOINTS_FIXTURE_NETWORK, app);
+		writeProjectsFixture(root);
+		writeSettingsFixture(root);
+
+		const resolved = resolveBuildEndpoints(appDirOf(root));
+		const registry = createEndpointRegistry(['auth', 'app'] as const, resolved.data);
+		const runtime = runtimeConfigFromEndpoints(registry);
+
+		assert.equal(runtime.adminEndpoint, 'https://admin.endpoints-fixture.invalid/graphql');
+		assert.equal(runtime.storageEndpoint, 'https://storage.endpoints-fixture.invalid/graphql');
 	});
 });

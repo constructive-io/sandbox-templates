@@ -6,18 +6,10 @@ import data from '@constructive/endpoints-data';
 
 import { defineEndpoints } from '@/graphql/sdk/endpoints';
 
+import { runtimeConfigFromEndpoints } from './config-core';
+
 const endpoints = defineEndpoints(data);
 
-export type RuntimeConfig = {
-	authEndpoint: string;
-	appEndpoint: string;
-	adminEndpoint: string;
-	storageEndpoint: string;
-};
+export type { RuntimeConfig } from './config-core';
 
-export const runtimeConfig: RuntimeConfig = {
-	authEndpoint: endpoints.endpoint('auth'),
-	appEndpoint: endpoints.endpoint('app'),
-	adminEndpoint: endpoints.one({ tags: ['role:admin'] }).endpoint,
-	storageEndpoint: endpoints.one({ tags: ['role:storage'] }).endpoint,
-};
+export const runtimeConfig = runtimeConfigFromEndpoints(endpoints);

@@ -79,13 +79,17 @@ function readProjectId(appDir: string): string | null {
 	}
 }
 
+function requestedNetwork(): string | null {
+	const requested = process.env.CONSTRUCTIVE_NETWORK;
+	if (requested === undefined) return null;
+	assertContextName(requested, 'CONSTRUCTIVE_NETWORK');
+	return requested;
+}
+
 /** The selected network: `CONSTRUCTIVE_NETWORK` first, then the store's active context. Never an inferred one. */
 function selectedNetwork(): string | null {
-	const requested = process.env.CONSTRUCTIVE_NETWORK;
-	if (requested !== undefined) {
-		assertContextName(requested, 'CONSTRUCTIVE_NETWORK');
-		return requested;
-	}
+	const requested = requestedNetwork();
+	if (requested !== null) return requested;
 	const file = storePath('settings.json');
 	if (!existsSync(file)) return null;
 	const current = readObject(file, 'the active network context cannot be read').currentContext;
@@ -132,12 +136,9 @@ function projectDatabase(projects: JsonObject, projectId: string, network: strin
 }
 
 function readContext(network: string): JsonObject | null {
-	try {
-		const parsed: unknown = JSON.parse(readFileSync(storePath('contexts', `${network}.json`), 'utf8'));
-		return isObject(parsed) ? parsed : null;
-	} catch {
-		return null;
-	}
+	const file = storePath('contexts', `${network}.json`);
+	if (!existsSync(file)) return null;
+	return readObject(file, `the ${network} network context cannot be read`);
 }
 
 function missingTargets(targets: Record<string, unknown>): string[] {
@@ -188,16 +189,38 @@ function readCache(cachePath: string): CacheFile | null {
 	};
 }
 
+function cacheData(cached: CacheFile): EndpointsData {
+	return { name: cached.name, endpoint: cached.endpoint, targets: cached.targets };
+}
+
+/** A cache with binding metadata is the exported CI input when no project store exists. */
+function cacheWithoutStore(cachePath: string): BuildEndpoints | null {
+	const cached = readCache(cachePath);
+	if (!cached) return null;
+	const requested = requestedNetwork();
+	if (requested !== null && requested !== cached.metadata.network) {
+		throw new Error(
+			`The endpoints cache at ${cachePath} is for network ${cached.metadata.network}, but CONSTRUCTIVE_NETWORK selects ${requested}. Export a cache for ${requested}, or unset CONSTRUCTIVE_NETWORK.`,
+		);
+	}
+	return { network: cached.metadata.network, data: cacheData(cached), cachePath };
+}
+
 /**
  * Resolve folder project id → projects.json api entry for the selected network → network context app endpoints.
  * Never fall back to another network or app. Write store-resolved endpoints atomically to the build cache; when the
- * context is absent, accept that cache only for the same database and network. No endpoint is stored in project sources.
+ * context is absent, accept that cache only for the same database and network. When projects.json is absent, an
+ * exported cache with binding metadata is the CI input. No endpoint is stored in project sources.
  */
 export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 	const cachePath = path.join(appDir, CACHE_FILE);
-	const projectId = readProjectId(appDir);
 	// An empty CONSTRUCTIVE_STASH_DIR is an error even when a cache could answer, as in the session layer.
 	stashBaseDir();
+	if (!existsSync(storePath('projects.json'))) {
+		const cached = cacheWithoutStore(cachePath);
+		if (cached) return cached;
+	}
+	const projectId = readProjectId(appDir);
 	if (!projectId) {
 		throw new Error(`No project id for the app at ${path.resolve(appDir)}: no .constructive/project.json above it names id, so the build cannot resolve its database. ${PROJECT_LINK_HELP}`);
 	}
@@ -228,8 +251,7 @@ export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 
 	const cached = readCache(cachePath);
 	if (cached && cached.metadata.databaseId === databaseId && cached.metadata.network === network) {
-		const data: EndpointsData = { name: cached.name, endpoint: cached.endpoint, targets: cached.targets };
-		return { network, data, cachePath };
+		return { network, data: cacheData(cached), cachePath };
 	}
 
 	throw new Error(
