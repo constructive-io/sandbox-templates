@@ -12,13 +12,11 @@ function fixtureEndpoint(subdomain: string, role: string): {
 	url: string;
 	kind: string;
 	tags?: string[];
-	metadata: { fixture: string };
 } {
 	return {
 		url: `https://${subdomain}.endpoints-fixture.invalid/graphql`,
 		kind: 'graphql',
 		tags: [`role:${role}`, `sdk:${role}`],
-		metadata: { fixture: ENDPOINTS_FIXTURE_DATABASE },
 	};
 }
 
@@ -44,10 +42,7 @@ export function projectStoreFixture(apis = [projectApiFixture()]) {
 			{
 				id: ENDPOINTS_FIXTURE_PROJECT_ID,
 				name: ENDPOINTS_FIXTURE_PROJECT,
-				createdAt: 0,
-				scope: { userId: '00000000-0000-4000-8000-000000000001', network: ENDPOINTS_FIXTURE_NETWORK },
 				apis,
-				desktop: { fixture: true },
 			},
 		],
 	};
@@ -59,26 +54,16 @@ function writeJson(file: string, value: unknown): string {
 	return file;
 }
 
-/** The plane targets a network definition holds. */
-function networkTargets(subdomain: string) {
-	return Object.fromEntries(
-		['api', 'auth', 'modules', 'agent', 'compute'].map((name) => [name, { endpoint: `https://${name}.${subdomain}/graphql` }]),
-	);
-}
-
 /** Write a network definition to the shared stash's `config/contexts`, as appstash lays it out. */
 export function writeContextFixture(
 	stashBase: string,
-	network = ENDPOINTS_FIXTURE_NETWORK,
-	targets = networkTargets('endpoints-fixture.invalid'),
+	network: string,
+	targets: Record<string, { endpoint: string }>,
 ): string {
-	const now = new Date(0).toISOString();
 	return writeJson(join(stashBase, '.constructive', 'config', 'contexts', `${network}.json`), {
 		name: network,
 		endpoint: 'https://api.endpoints-fixture.invalid/graphql',
 		targets,
-		createdAt: now,
-		updatedAt: now,
 	});
 }
 
@@ -117,12 +102,10 @@ async function main() {
 	if (!appDir) throw new Error('Usage: node --experimental-strip-types scripts/write-endpoints-fixture.ts <app-dir>');
 	const stashBase = process.env.CONSTRUCTIVE_STASH_DIR;
 	if (!stashBase) throw new Error('Set CONSTRUCTIVE_STASH_DIR to the stash the build reads.');
-	const context = writeContextFixture(resolve(stashBase));
 	const projects = writeProjectsFixture(resolve(stashBase));
 	writeSettingsFixture(resolve(stashBase));
 	const project = writeJson(join(resolve(appDir), '.constructive', 'project.json'), { id: ENDPOINTS_FIXTURE_PROJECT_ID });
 	await validateEndpointsFixture(resolve(appDir));
-	console.log(`wrote network definition: ${context}`);
 	console.log(`wrote project store: ${projects}`);
 	console.log(`wrote project file: ${project}`);
 }

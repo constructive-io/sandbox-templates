@@ -19,7 +19,7 @@ import {
 	writeSettingsFixture,
 } from '../write-endpoints-fixture.ts';
 
-type EndpointTarget = { endpoint: string; kind?: string; tags?: string[]; metadata?: Record<string, unknown> };
+type EndpointTarget = { endpoint: string; kind?: string; tags?: string[] };
 type EndpointContext = { name: string; endpoint: string; targets: Record<string, EndpointTarget> };
 type EndpointRegistry = {
 	endpoint(target: 'auth' | 'app'): string;
@@ -52,7 +52,6 @@ function makeRawProject(root: string, text: string): void {
 }
 
 function makeStore(root: string): void {
-	writeContextFixture(root);
 	writeProjectsFixture(root);
 	writeSettingsFixture(root);
 }
@@ -137,7 +136,6 @@ describe('the build endpoints', () => {
 			name: 'Other project',
 			apis: [projectApiFixture(ENDPOINTS_FIXTURE_NETWORK, endpointsOn('other-fixture.invalid'))],
 		};
-		writeContextFixture(root);
 		writeProjectsFixture(root, { projects: [other, ...projectStoreFixture().projects] });
 		writeSettingsFixture(root);
 
@@ -149,8 +147,6 @@ describe('the build endpoints', () => {
 
 	it('uses CONSTRUCTIVE_NETWORK over the active context', () => {
 		makeProject(root);
-		writeContextFixture(root);
-		writeContextFixture(root, 'other');
 		writeProjectsFixture(
 			root,
 			projectStoreFixture([
