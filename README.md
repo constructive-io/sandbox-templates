@@ -26,8 +26,9 @@ shared/
                           (reads past the API's 1000-row page cap by cursor), errors (what a
                           failure means: unavailable database, outdated app, signed out)
     lib/resources         ormSource: resource-kit data source over a generated ORM model
-    lib/runtime           endpoints from the app's network context
+    lib/runtime           runtime config over the endpoints the build embeds
 nextjs/app/               Next.js App Router shell + template.json
+  src/lib/runtime         the typed reader over the build's endpoint data
 scripts/compose.ts        template.json → standalone app directory
 ```
 
@@ -45,7 +46,7 @@ It copies the layers (`shared/app` → `src/`, the shell → the root, `shared/g
 
 `registryContentHash` covers the content of every installed registry item, including transitive dependencies, so it changes whenever kit code does. Key snapshots by it together with `templateSha`. The app is composed in a sibling directory and moved into place only when every step passed. Step timings go to stderr and a JSON summary to stdout. `--no-install` writes the lockfile without `node_modules`; `--force` replaces a non-empty output directory.
 
-The composed app contains SDK stubs that `pnpm codegen` replaces. A real project's `.constructive/project.json` holds its project id and local config only. The shared store's `projects.json` links that id to a database on each network, and the network context holds the app's endpoints. Link the project before codegen or a build. CI writes a fixture project store and network context to a temporary stash after composition for the offline checks.
+The composed app contains SDK stubs that `pnpm codegen` replaces. A real project's `.constructive/project.json` holds its project id and local config only. The shared store's `projects.json` links that id to a database on each network, and each apis item embeds the endpoints of its database. Link the project before codegen or a build. CI writes a fixture project store to a temporary stash after composition for the offline checks.
 
 ### Generate
 
@@ -76,7 +77,7 @@ pnpm test        # generator, ormSource, token storage and compose tests (node:t
 pnpm typecheck   # generator and scripts
 ```
 
-`.github/workflows/app-template.yml` builds the blocks registry at a pinned blocks commit (`BLOCKS_REF`) and serves it locally. It composes `nextjs/app` against the registry, writes a fixture project store and network context to a temporary stash, and type-checks and builds the stub SDK. Then it generates the SDK and resources from each committed fixture and type-checks again. The workflow sets `CONSTRUCTIVE_STASH_DIR` and `CONSTRUCTIVE_NETWORK=prod`, so the build selects that network. The fixtures under `shared/gen/__tests__/__fixtures__/` are real databases from the local stack: a custom food-bank app and the curated agent blueprint. Each fixture carries `_meta`, an AppSpec, and the SDL of the auth and app planes. Codegen runs offline from these files.
+`.github/workflows/app-template.yml` builds the blocks registry at a pinned blocks commit (`BLOCKS_REF`) and serves it locally. It composes `nextjs/app` against the registry, writes a fixture project store to a temporary stash, and type-checks and builds the stub SDK. Then it generates the SDK and resources from each committed fixture and type-checks again. The workflow sets `CONSTRUCTIVE_STASH_DIR` and `CONSTRUCTIVE_NETWORK=prod`, so the build selects that network. The fixtures under `shared/gen/__tests__/__fixtures__/` are real databases from the local stack: a custom food-bank app and the curated agent blueprint. Each fixture carries `_meta`, an AppSpec, and the SDL of the auth and app planes. Codegen runs offline from these files.
 
 ## Quick Local Setup
 

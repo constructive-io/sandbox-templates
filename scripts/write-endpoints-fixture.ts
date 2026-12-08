@@ -22,29 +22,34 @@ function fixtureEndpoint(subdomain: string, role: string): {
 	};
 }
 
-/** The app entry a build reads, as `provision_database` stores it in a network context. */
-export function endpointsAppFixture() {
-	return {
-		id: ENDPOINTS_FIXTURE_ID,
-		name: ENDPOINTS_FIXTURE_DATABASE,
-		endpoints: [
-			{ name: 'admin', ...fixtureEndpoint('admin', 'admin') },
-			{ name: 'app', ...fixtureEndpoint('api', 'data') },
-			{ name: 'auth', ...fixtureEndpoint('auth', 'auth') },
-			{ name: 'storage', ...fixtureEndpoint('storage', 'storage') },
-		],
-	};
+/** The endpoints a provisioned database embeds in its project apis item. */
+export function endpointsFixture() {
+	return [
+		{ name: 'admin', ...fixtureEndpoint('admin', 'admin') },
+		{ name: 'app', ...fixtureEndpoint('api', 'data') },
+		{ name: 'auth', ...fixtureEndpoint('auth', 'auth') },
+		{ name: 'storage', ...fixtureEndpoint('storage', 'storage') },
+	];
 }
 
-/** The project store entry, keyed by project id, as the desktop and the CLI write it. */
-export function projectStoreFixture(apis = [{ network: ENDPOINTS_FIXTURE_NETWORK, app: ENDPOINTS_FIXTURE_ID }]) {
+/** One apis item: the database a project uses on a network, with the endpoints it embeds. */
+export function projectApiFixture(network = ENDPOINTS_FIXTURE_NETWORK, endpoints = endpointsFixture()) {
+	return { network, app: ENDPOINTS_FIXTURE_ID, name: ENDPOINTS_FIXTURE_DATABASE, endpoints };
+}
+
+/** The project store: one object whose projects list holds the fixture project. */
+export function projectStoreFixture(apis = [projectApiFixture()]) {
 	return {
-		[ENDPOINTS_FIXTURE_PROJECT_ID]: {
-			id: ENDPOINTS_FIXTURE_PROJECT_ID,
-			name: ENDPOINTS_FIXTURE_PROJECT,
-			apis,
-			desktop: { fixture: true },
-		},
+		projects: [
+			{
+				id: ENDPOINTS_FIXTURE_PROJECT_ID,
+				name: ENDPOINTS_FIXTURE_PROJECT,
+				createdAt: 0,
+				scope: { userId: '00000000-0000-4000-8000-000000000001', network: ENDPOINTS_FIXTURE_NETWORK },
+				apis,
+				desktop: { fixture: true },
+			},
+		],
 	};
 }
 
@@ -54,17 +59,24 @@ function writeJson(file: string, value: unknown): string {
 	return file;
 }
 
-/** Write a network context to the shared stash's `config/contexts`, as appstash lays it out. */
+/** The plane targets a network definition holds. */
+function networkTargets(subdomain: string) {
+	return Object.fromEntries(
+		['api', 'auth', 'modules', 'agent', 'compute'].map((name) => [name, { endpoint: `https://${name}.${subdomain}/graphql` }]),
+	);
+}
+
+/** Write a network definition to the shared stash's `config/contexts`, as appstash lays it out. */
 export function writeContextFixture(
 	stashBase: string,
 	network = ENDPOINTS_FIXTURE_NETWORK,
-	app = endpointsAppFixture(),
+	targets = networkTargets('endpoints-fixture.invalid'),
 ): string {
 	const now = new Date(0).toISOString();
 	return writeJson(join(stashBase, '.constructive', 'config', 'contexts', `${network}.json`), {
 		name: network,
 		endpoint: 'https://api.endpoints-fixture.invalid/graphql',
-		apps: [app],
+		targets,
 		createdAt: now,
 		updatedAt: now,
 	});
@@ -110,7 +122,7 @@ async function main() {
 	writeSettingsFixture(resolve(stashBase));
 	const project = writeJson(join(resolve(appDir), '.constructive', 'project.json'), { id: ENDPOINTS_FIXTURE_PROJECT_ID });
 	await validateEndpointsFixture(resolve(appDir));
-	console.log(`wrote endpoint fixture: ${context}`);
+	console.log(`wrote network definition: ${context}`);
 	console.log(`wrote project store: ${projects}`);
 	console.log(`wrote project file: ${project}`);
 }

@@ -2,12 +2,12 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { homedir } from 'node:os';
 import path from 'node:path';
 
-import type { EndpointContext, EndpointTarget } from './src/graphql/sdk/endpoint-registry.ts';
+import type { EndpointContext, EndpointTarget } from './src/lib/runtime/endpoints.ts';
 
 export type EndpointsData = EndpointContext<'auth' | 'app'>;
 
 export type BuildEndpoints = {
-	/** The network context the app entry came from. */
+	/** The network the project entry's apis item came from. */
 	network: string;
 	data: EndpointsData;
 	/** Build output the app imports as `@constructive/endpoints-data`. */
@@ -101,26 +101,39 @@ function selectedNetwork(): string | null {
 	return current;
 }
 
-/** The project store, keyed by project id. A missing file is different from a missing entry: each needs its own fix. */
+/** The project store: one object whose `projects` list holds one entry per project. */
 function readProjects(projectId: string): JsonObject {
 	const file = storePath('projects.json');
 	if (!existsSync(file)) {
 		throw new Error(`No project store at ${file}, so project ${projectId} cannot resolve its database. ${PROJECT_LINK_HELP}`);
 	}
-	return readObject(file, 'the project store cannot be read', 'a JSON object keyed by project id');
+	const root = readObject(file, 'the project store cannot be read');
+	if (!Object.hasOwn(root, 'projects')) {
+		if (Object.keys(root).length === 0) return { projects: [] };
+		throw new Error(
+			`The project store at ${file} is in the old keyed-object form, so project ${projectId} cannot resolve its database. Open Constructive Desktop to migrate the store.`,
+		);
+	}
+	if (!Array.isArray(root.projects)) throw new Error(`${file} has a projects value that is not a list, so the project store cannot be read.`);
+	return root;
 }
 
 const projectStoreError = (projectId: string, file: string, problem: string) =>
 	new Error(`The entry for project ${projectId} in ${file} is not valid: ${problem}. Link the project again in Constructive Desktop.`);
 
-/** The database the project uses on exactly the selected network. The object key wins over the entry's own id. */
-function projectDatabase(projects: JsonObject, projectId: string, network: string): string {
+/** The project entry with this id. The entry's own id is the identity; no key duplicates it. */
+function projectEntry(projects: JsonObject, projectId: string): JsonObject {
 	const file = storePath('projects.json');
-	const entry = projects[projectId];
+	const entry = (projects.projects as unknown[]).find((item): item is JsonObject => isObject(item) && item.id === projectId);
 	if (entry === undefined) {
 		throw new Error(`No entry for project ${projectId} in ${file}, so the build cannot resolve its database. ${PROJECT_LINK_HELP}`);
 	}
-	if (!isObject(entry)) throw projectStoreError(projectId, file, 'the entry is not an object');
+	return entry;
+}
+
+/** The database the project uses on exactly the selected network. The first apis item of that network is the one. */
+function projectApi(entry: JsonObject, projectId: string, network: string): JsonObject {
+	const file = storePath('projects.json');
 	if (!Array.isArray(entry.apis)) throw projectStoreError(projectId, file, 'apis is not a list');
 	const api = entry.apis.find((item): item is JsonObject => isObject(item) && item.network === network);
 	if (!api) {
@@ -132,13 +145,7 @@ function projectDatabase(projects: JsonObject, projectId: string, network: strin
 	if (typeof api.app !== 'string' || !api.app.trim()) {
 		throw projectStoreError(projectId, file, 'the matching apis entry has no database id string in its app field');
 	}
-	return api.app;
-}
-
-function readContext(network: string): JsonObject | null {
-	const file = storePath('contexts', `${network}.json`);
-	if (!existsSync(file)) return null;
-	return readObject(file, `the ${network} network context cannot be read`);
+	return api;
 }
 
 function missingTargets(targets: Record<string, unknown>): string[] {
@@ -148,10 +155,18 @@ function missingTargets(targets: Record<string, unknown>): string[] {
 	});
 }
 
-/** The app's endpoints as the target map `defineEndpoints` reads. */
-function contextOf(app: JsonObject, network: string): EndpointsData {
+const apiLabel = (api: JsonObject): string =>
+	typeof api.name === 'string' && api.name ? api.name : typeof api.app === 'string' && api.app ? api.app : 'the database';
+
+/** The apis item's embedded endpoints as the target map `defineEndpoints` reads. */
+function contextOf(api: JsonObject, network: string): EndpointsData {
+	const file = storePath('projects.json');
+	const name = apiLabel(api);
+	const endpoints = Array.isArray(api.endpoints) ? api.endpoints : [];
+	if (!endpoints.length) {
+		throw new Error(`The apis entry for ${name} on network ${network} in ${file} has no endpoints. Refresh the project in Constructive Desktop.`);
+	}
 	const targets: Record<string, EndpointTarget> = {};
-	const endpoints = Array.isArray(app.endpoints) ? app.endpoints : [];
 	for (const endpoint of endpoints) {
 		if (!isObject(endpoint) || typeof endpoint.name !== 'string' || typeof endpoint.url !== 'string' || !endpoint.url) continue;
 		targets[endpoint.name] = {
@@ -161,7 +176,7 @@ function contextOf(app: JsonObject, network: string): EndpointsData {
 		};
 	}
 	const missing = missingTargets(targets);
-	if (missing.length) throw new Error(`The app ${app.name} in the ${network} network context has no ${missing.join(', ')} endpoint.`);
+	if (missing.length) throw new Error(`The database ${name} has no ${missing.join(', ')} endpoint. Refresh the project in Constructive Desktop.`);
 	return { name: network, endpoint: targets.app.endpoint, targets: targets as EndpointsData['targets'] };
 }
 
@@ -207,10 +222,10 @@ function cacheWithoutStore(cachePath: string): BuildEndpoints | null {
 }
 
 /**
- * Resolve folder project id → projects.json api entry for the selected network → network context app endpoints.
- * Never fall back to another network or app. Write store-resolved endpoints atomically to the build cache; when the
- * context is absent, accept that cache only for the same database and network. When projects.json is absent, an
- * exported cache with binding metadata is the CI input. No endpoint is stored in project sources.
+ * Resolve folder project id → the project entry in `projects.json` → its apis item for the selected network → the
+ * endpoints that item embeds. Never fall back to another network or database. Write the resolved endpoints
+ * atomically to the build cache. When the store is absent, an exported cache with binding metadata is the CI input.
+ * No endpoint is stored in project sources.
  */
 export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 	const cachePath = path.join(appDir, CACHE_FILE);
@@ -231,30 +246,12 @@ export function resolveBuildEndpoints(appDir = process.cwd()): BuildEndpoints {
 			`No network is selected for project ${projectId}: CONSTRUCTIVE_NETWORK is unset and ${storePath('settings.json')} names no active context. Set CONSTRUCTIVE_NETWORK, or run 'cnc context use <network>'.`,
 		);
 	}
-	const databaseId = projectDatabase(projects, projectId, network);
-	const context = readContext(network);
-	if (context) {
-		const apps = Array.isArray(context.apps) ? context.apps : [];
-		const app = apps.find((item): item is JsonObject => isObject(item) && item.id === databaseId);
-		if (!app) {
-			throw new Error(
-				`No app with database id ${databaseId} in the ${network} network context, so the build cannot read its endpoints. Link the database in Constructive Desktop so its app entry is added to the context.`,
-			);
-		}
-		const data = contextOf(app, network);
-		mkdirSync(path.dirname(cachePath), { recursive: true });
-		const temporary = `${cachePath}.${process.pid}.tmp`;
-		writeFileSync(temporary, `${JSON.stringify({ ...data, metadata: { databaseId, network } }, null, 2)}\n`);
-		renameSync(temporary, cachePath);
-		return { network, data, cachePath };
-	}
-
-	const cached = readCache(cachePath);
-	if (cached && cached.metadata.databaseId === databaseId && cached.metadata.network === network) {
-		return { network, data: cacheData(cached), cachePath };
-	}
-
-	throw new Error(
-		`No endpoints for database ${databaseId} on network ${network}. Link the database in Constructive Desktop, or run \`cnc context export --out ${ENDPOINTS_CACHE_FILE}\`.`,
-	);
+	const api = projectApi(projectEntry(projects, projectId), projectId, network);
+	const databaseId = api.app as string;
+	const data = contextOf(api, network);
+	mkdirSync(path.dirname(cachePath), { recursive: true });
+	const temporary = `${cachePath}.${process.pid}.tmp`;
+	writeFileSync(temporary, `${JSON.stringify({ ...data, metadata: { databaseId, network } }, null, 2)}\n`);
+	renameSync(temporary, cachePath);
+	return { network, data, cachePath };
 }

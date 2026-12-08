@@ -4,9 +4,8 @@
 
 import data from '@constructive/endpoints-data';
 
-import { defineEndpoints } from '@/graphql/sdk/endpoints';
-
 import { runtimeConfigFromEndpoints } from './config-core';
+import { defineEndpoints } from './endpoints';
 
 const endpoints = defineEndpoints(data);
 

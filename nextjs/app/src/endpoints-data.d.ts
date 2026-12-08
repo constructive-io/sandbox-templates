@@ -1,4 +1,4 @@
 declare module '@constructive/endpoints-data' {
-	const data: import('./graphql/sdk/endpoint-registry').EndpointContext;
+	const data: import('./lib/runtime/endpoints').EndpointContext;
 	export default data;
 }
