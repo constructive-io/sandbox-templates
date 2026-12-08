@@ -32,11 +32,13 @@ jobs:
       BLOCKS_REF: 3e267e5185b7525f813ecf31b9583c131d5b2a99
       # Not REGISTRY_URL: shadcn reads that name as the base URL of its own registry.
       BLOCKS_REGISTRY_URL: http://127.0.0.1:4005/r/{name}.json
-      # The build reads the app entry from this stash; the fixture step writes it.
-      CONSTRUCTIVE_STASH_DIR: ${{ runner.temp }}/constructive-stash
       CONSTRUCTIVE_NETWORK: prod
     steps:
       - uses: actions/checkout@v4
+
+      # The build reads the app entry from this stash; the fixture step writes it.
+      - name: Set the stash directory
+        run: echo "CONSTRUCTIVE_STASH_DIR=$RUNNER_TEMP/constructive-stash" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@v4
         with:
@@ -64,7 +66,7 @@ jobs:
       - name: Serve the registry
         run: |
           nohup python3 -m http.server 4005 --bind 127.0.0.1 --directory .blocks/apps/registry/public > registry.log 2>&1 &
-          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4005/r/registry.json > /dev/null && exit 0; sleep 1; done
+          for _ in $(seq 1 30); do curl -sf http://127.0.0.1:4005/r/registry.json > /dev/null && exit 0; sleep 1; done
           cat registry.log; exit 1
 
       - name: Unit tests
@@ -104,6 +106,7 @@ jobs:
             pnpm lint:types
             # Deploy publishes the static export: every list and record route must be in out/.
             pnpm build
+            # shellcheck disable=SC2016
             node -e '
               const { existsSync } = require("node:fs");
               const { resources } = require(process.argv[1]);
