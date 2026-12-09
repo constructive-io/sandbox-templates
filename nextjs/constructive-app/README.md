@@ -35,7 +35,7 @@ eval "$(pgpm env)"
 createdb constructive
 pgpm admin-users bootstrap --database constructive --yes
 pgpm admin-users add --database constructive --test --yes
-pgpm deploy --yes --database constructive --package constructive-local
+PGOPTIONS='-c constructive.base_domain=constructive.test' pgpm deploy --yes --database constructive --package constructive-local
 
 # 2. In the constructive repo (constructive/graphql/server) — GraphQL server
 pnpm install

@@ -57,7 +57,10 @@ if [ ! -d "$CONSTRUCTIVE_DB_DIR" ]; then
   echo "  !! Set CONSTRUCTIVE_DB_DIR=/path/to/constructive-db and re-run."
   exit 1
 fi
-(cd "$CONSTRUCTIVE_DB_DIR" && pgpm deploy --yes --database "$PLATFORM_DB" --package constructive-local)
+# constructive-db's routing seed takes its base domain from the deploy connection;
+# constructive-local rewrites the seeded hosts to *.localhost.
+(cd "$CONSTRUCTIVE_DB_DIR" && PGOPTIONS="${PGOPTIONS:+$PGOPTIONS }-c constructive.base_domain=${CONSTRUCTIVE_BASE_DOMAIN:-constructive.test}" \
+  pgpm deploy --yes --database "$PLATFORM_DB" --package constructive-local)
 
 # 5. Pre-flight check: GraphQL server must be running
 echo ""
