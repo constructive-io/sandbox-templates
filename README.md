@@ -123,7 +123,7 @@ eval "$(pgpm env)"
 createdb constructive
 pgpm admin-users bootstrap --yes
 pgpm admin-users add --test --yes
-pgpm deploy --yes --database constructive --package constructive-local
+PGOPTIONS='-c constructive.base_domain=constructive.test' pgpm deploy --yes --database constructive --package constructive-local
 ```
 
 In constructive repo:
