@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"test": "node --experimental-strip-types --test \"shared/**/__tests__/*.test.ts\" \"scripts/**/__tests__/*.test.ts\"",
-		"typecheck": "tsc --noEmit -p tsconfig.json",
+		"typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.endpoints.json",
 		"compose": "node --experimental-strip-types scripts/compose.ts"
 	},
 	"devDependencies": {
