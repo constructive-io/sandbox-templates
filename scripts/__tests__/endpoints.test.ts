@@ -207,7 +207,7 @@ describe('the build endpoints', () => {
 
 	it('fails when the project has no entry in projects.json', () => {
 		makeProject(root);
-		writeProjectsFixture(root, {});
+		writeProjectsFixture(root, { projects: [] });
 		writeSettingsFixture(root);
 
 		assert.throws(
@@ -279,23 +279,6 @@ describe('the build endpoints', () => {
 		assert.throws(
 			() => resolveBuildEndpoints(appDirOf(root)),
 			/projects\.json is not valid JSON, so the project store cannot be read/,
-		);
-	});
-
-	it('fails when the store is in the old keyed-object form', () => {
-		makeProject(root);
-		writeProjectsFixture(root, {
-			[ENDPOINTS_FIXTURE_PROJECT_ID]: {
-				id: ENDPOINTS_FIXTURE_PROJECT_ID,
-				name: ENDPOINTS_FIXTURE_PROJECT,
-				apis: [{ network: ENDPOINTS_FIXTURE_NETWORK, app: ENDPOINTS_FIXTURE_ID }],
-			},
-		});
-		writeSettingsFixture(root);
-
-		assert.throws(
-			() => resolveBuildEndpoints(appDirOf(root)),
-			/is in the old keyed-object form, so project .* cannot resolve its database\. Open Constructive Desktop to migrate the store\./,
 		);
 	});
 
@@ -404,7 +387,7 @@ describe('the build endpoints', () => {
 
 	it('does not trust a cache when the store exists but lacks the project entry', () => {
 		makeProject(root);
-		writeProjectsFixture(root, {});
+		writeProjectsFixture(root, { projects: [] });
 		writeSettingsFixture(root, 'ci');
 		const appDir = appDirOf(root);
 		writeCacheFile(appDir, suppliedContext({ databaseId: ENDPOINTS_FIXTURE_ID, network: 'ci' }));

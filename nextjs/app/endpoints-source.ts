@@ -108,12 +108,6 @@ function readProjects(projectId: string): JsonObject {
 		throw new Error(`No project store at ${file}, so project ${projectId} cannot resolve its database. ${PROJECT_LINK_HELP}`);
 	}
 	const root = readObject(file, 'the project store cannot be read');
-	if (!Object.hasOwn(root, 'projects')) {
-		if (Object.keys(root).length === 0) return { projects: [] };
-		throw new Error(
-			`The project store at ${file} is in the old keyed-object form, so project ${projectId} cannot resolve its database. Open Constructive Desktop to migrate the store.`,
-		);
-	}
 	if (!Array.isArray(root.projects)) throw new Error(`${file} has a projects value that is not a list, so the project store cannot be read.`);
 	return root;
 }
