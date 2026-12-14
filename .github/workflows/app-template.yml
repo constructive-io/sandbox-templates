@@ -5,6 +5,8 @@ on:
     paths:
       - 'shared/**'
       - 'nextjs/app/**'
+      - 'vite/app/**'
+      - 'tanstack/app/**'
       - 'scripts/**'
       - 'package.json'
       - 'tsconfig.json'
@@ -14,17 +16,36 @@ on:
     paths:
       - 'shared/**'
       - 'nextjs/app/**'
+      - 'vite/app/**'
+      - 'tanstack/app/**'
       - 'scripts/**'
       - 'package.json'
       - 'tsconfig.json'
       - '.github/workflows/app-template.yml'
 
 jobs:
-  nextjs-app:
+  app-template:
+    name: ${{ matrix.framework }} (${{ matrix.template }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - framework: nextjs
+            template: nextjs/app
+            artifact: nextjs-app
+            out_dir: out
+          - framework: vite
+            template: vite/app
+            artifact: vite-app
+            out_dir: dist
+          - framework: tanstack
+            template: tanstack/app
+            artifact: tanstack-app
+            out_dir: dist
     env:
-      APP_DIR: ${{ github.workspace }}/../composed-app
+      APP_DIR: ${{ github.workspace }}/../composed-${{ matrix.framework }}-app
       FIXTURES: ${{ github.workspace }}/shared/gen/__tests__/__fixtures__
       # The blocks commit whose registry items this template is built against.
       # The registry is built from it and served locally, so CI never depends
@@ -75,8 +96,8 @@ jobs:
       - name: Type-check the generator and scripts
         run: pnpm typecheck
 
-      - name: Compose nextjs/app
-        run: node --experimental-strip-types scripts/compose.ts --template nextjs/app --out "$APP_DIR" --registry-url "$BLOCKS_REGISTRY_URL"
+      - name: Compose ${{ matrix.template }}
+        run: node --experimental-strip-types scripts/compose.ts --template ${{ matrix.template }} --out "$APP_DIR" --registry-url "$BLOCKS_REGISTRY_URL"
 
       - name: Write the offline endpoint fixture
         run: node --experimental-strip-types scripts/write-endpoints-fixture.ts "$APP_DIR"
@@ -94,6 +115,8 @@ jobs:
       # app, which also exercises pruning the previous fixture's generated files.
       - name: Generate the SDK and resources from each fixture, then type-check
         working-directory: ${{ env.APP_DIR }}
+        env:
+          OUT_DIR: ${{ matrix.out_dir }}
         run: |
           set -euo pipefail
           for fixture in "$FIXTURES"/*/; do
@@ -104,42 +127,43 @@ jobs:
             if [ -f "$fixture/app-spec.json" ]; then spec=(--spec "$fixture/app-spec.json"); fi
             pnpm --silent gen:resources --meta "$fixture/meta.json" "${spec[@]}" > "$RUNNER_TEMP/gen-$name.json"
             pnpm lint:types
-            # Deploy publishes the static export: every list and record route must be in out/.
+            # Deploy publishes the static export: every list and record route must be in OUT_DIR/.
             pnpm build
             # shellcheck disable=SC2016
             node -e '
               const { existsSync } = require("node:fs");
               const { resources } = require(process.argv[1]);
-              const missing = resources.flatMap(({ route }) => [`out${route}/index.html`, `out${route}/view/index.html`]).filter((path) => !existsSync(path));
+              const outDir = process.env.OUT_DIR;
+              const missing = resources.flatMap(({ route }) => [`${outDir}${route}/index.html`, `${outDir}${route}/view/index.html`]).filter((p) => !existsSync(p));
               if (missing.length) { console.error("missing from the static export:", missing); process.exit(1); }
             ' "$RUNNER_TEMP/gen-$name.json"
             echo "::endgroup::"
           done
 
-      - name: Pack pre-composed nextjs/app tarball
+      - name: Pack pre-composed ${{ matrix.template }} tarball
         run: |
           node --experimental-strip-types scripts/pack-template.ts \
-            --template nextjs/app \
-            --out "$RUNNER_TEMP/nextjs-app.tgz" \
+            --template ${{ matrix.template }} \
+            --out "$RUNNER_TEMP/${{ matrix.artifact }}.tgz" \
             --registry-url "$BLOCKS_REGISTRY_URL"
 
       - name: Verify pre-composed tarball (unpack, frozen install, type-check, build)
         env:
-          UNPACKED_DIR: ${{ github.workspace }}/../unpacked-app
+          UNPACKED_DIR: ${{ github.workspace }}/../unpacked-${{ matrix.framework }}-app
         run: |
           set -euo pipefail
-          META="$RUNNER_TEMP/nextjs-app.meta.json"
+          META="$RUNNER_TEMP/${{ matrix.artifact }}.meta.json"
           SHA="$(node -e 'console.log(require(process.argv[1]).sha256)' "$META")"
           node --experimental-strip-types scripts/unpack-template.ts \
-            --archive "$RUNNER_TEMP/nextjs-app.tgz" \
+            --archive "$RUNNER_TEMP/${{ matrix.artifact }}.tgz" \
             --out "$UNPACKED_DIR" \
             --sha256 "$SHA" \
             --force
           node -e '
             const { existsSync, readFileSync } = require("node:fs");
             const dir = process.argv[1];
-            if (existsSync(`${dir}/node_modules`) || existsSync(`${dir}/.next`)) {
-              console.error("pre-composed tarball must not contain node_modules or .next");
+            if (existsSync(`${dir}/node_modules`) || existsSync(`${dir}/.next`) || existsSync(`${dir}/dist`)) {
+              console.error("pre-composed tarball must not contain node_modules, .next, or dist");
               process.exit(1);
             }
             const marker = JSON.parse(readFileSync(`${dir}/.constructive/compose.json`, "utf8"));
@@ -157,8 +181,36 @@ jobs:
       - name: Upload pre-composed template artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nextjs-app-precomposed
+          name: ${{ matrix.artifact }}-precomposed
           path: |
-            ${{ runner.temp }}/nextjs-app.tgz
-            ${{ runner.temp }}/nextjs-app.meta.json
+            ${{ runner.temp }}/${{ matrix.artifact }}.tgz
+            ${{ runner.temp }}/${{ matrix.artifact }}.meta.json
           retention-days: 14
+
+  publish-templates:
+    name: publish pre-composed template release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [app-template]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish rolling templates-latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ls -la release-assets
+          if gh release view templates-latest --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload templates-latest release-assets/* --clobber --repo "${{ github.repository }}"
+          else
+            gh release create templates-latest release-assets/* \
+              --repo "${{ github.repository }}" \
+              --title "Pre-composed App Templates (latest)" \
+              --notes "Rolling pre-composed Option B tarballs (nextjs-app, vite-app, tanstack-app) with SHA-256 manifests."
+          fi

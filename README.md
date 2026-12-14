@@ -5,11 +5,13 @@ Boilerplate templates for Constructive applications.
 ## Templates
 
 - **nextjs/constructive-app** — Next.js frontend boilerplate with auth, org management, and GraphQL SDK integration
-- **nextjs/app** — composed CRUD app template: a thin Next.js shell over shared layers, with screens generated from the database's `_meta` (see below)
+- **nextjs/app** — composed CRUD app template: a thin Next.js App Router shell (`out/`) over shared layers, with screens generated from the database's `_meta`
+- **vite/app** — composed CRUD app template: a thin Vite + React 19 + React Router shell (`dist/`) over `shared/app` + `shared/spa`, emitting per-route static HTML stubs for Constructive static hosting
+- **tanstack/app** — composed CRUD app template: a thin Vite + React 19 + TanStack Router shell (`dist/`) over `shared/app` + `shared/spa`, with type-safe routes and per-route static HTML stubs
 
-## Composed app template (`nextjs/app`)
+## Composed app templates (`nextjs/app`, `vite/app`, `tanstack/app`)
 
-This template isn't copied as-is. `scripts/compose.ts` assembles it from framework-generic layers plus a thin framework shell, installs the UI from the blocks registry, and the generator writes the resource screens from the database's `_meta`. A TanStack Start shell would add `tanstack/app` and an emitter next to the Next.js ones; the shared layers stay as they are.
+These templates aren't copied as-is. `scripts/compose.ts` assembles each from framework-generic layers (`shared/app`, plus `shared/spa` for Vite/TanStack) and a thin framework shell, installs the UI from the blocks registry, and the generator (`shared/gen/emitters/{nextjs,vite,tanstack}.ts`) writes the resource screens from the database's `_meta`.
 
 ```text
 shared/

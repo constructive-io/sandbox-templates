@@ -40,7 +40,7 @@ import {
 } from './compose-lib.ts';
 
 const COMPOSE_SCRIPT = resolve(import.meta.dirname, 'compose.ts');
-const FORBIDDEN_NAMES = new Set(['node_modules', '.next', 'out', '.git', '.DS_Store']);
+const FORBIDDEN_NAMES = new Set(['node_modules', '.next', 'out', 'dist', '.git', '.DS_Store']);
 // 2020-01-01T00:00:00Z — stable across POSIX/macOS/Linux when SOURCE_DATE_EPOCH is unset.
 const DEFAULT_EPOCH_SEC = 1_577_836_800;
 
@@ -254,6 +254,7 @@ async function main() {
 		const meta: TemplateArchiveMeta = {
 			template: marker.template,
 			framework: marker.framework,
+			...(marker.outDir ? { outDir: marker.outDir } : {}),
 			templateSha: marker.templateSha,
 			registryUrl: marker.registryUrl,
 			registryIndexHash: marker.registryIndexHash,
