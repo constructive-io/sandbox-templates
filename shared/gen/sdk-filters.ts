@@ -25,7 +25,18 @@ export function parseFilterFields(inputTypes: string): FilterFields {
 }
 
 // Filter inputs with the case-insensitive `includesInsensitive` operator search uses.
-const TEXT_FILTERS = new Set(['StringFilter', 'StringTrgmFilter']);
+// PostGraphile 5.3+ (@constructive-io/graphql-server >= 5.41.0) also serves
+// ConstructiveInternalType*Filter inputs for string-backed `@pgpm/types` domains,
+// all of which expose `includesInsensitive`.
+const TEXT_FILTERS = new Set([
+	'StringFilter',
+	'StringTrgmFilter',
+	'ConstructiveInternalTypeEmailFilter',
+	'ConstructiveInternalTypeUrlFilter',
+	'ConstructiveInternalTypeHostnameFilter',
+	'ConstructiveInternalTypeOriginFilter',
+	'ConstructiveInternalTypeAttachmentFilter',
+]);
 
 /** Narrows search fields and dashboard filters to what the API accepts. */
 export function applyFilterFields(model: AppModel, filters: FilterFields) {
