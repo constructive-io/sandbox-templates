@@ -148,6 +148,7 @@ jobs:
               process.exit(1);
             }
           ' "$UNPACKED_DIR"
+          node --experimental-strip-types scripts/write-endpoints-fixture.ts "$UNPACKED_DIR"
           cd "$UNPACKED_DIR"
           pnpm install --frozen-lockfile --prefer-offline
           pnpm lint:types
