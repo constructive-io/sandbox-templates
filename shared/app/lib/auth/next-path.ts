@@ -6,6 +6,16 @@
 // resolves to this origin.
 
 const UNSAFE = /[\\\u0000-\u001f\u007f]/;
+const AUTH_ROUTES = new Set([
+	'/sign-in',
+	'/sign-up',
+	'/login',
+	'/register',
+	'/forgot-password',
+	'/reset-password',
+	'/check-email',
+	'/verify-email',
+]);
 
 function decoded(value: string): string {
 	try {
@@ -25,5 +35,7 @@ export function nextPath(value: string | null | undefined, origin = globalThis.l
 		return '/';
 	}
 	if (url.origin !== new URL(origin).origin || !url.pathname.startsWith('/')) return '/';
+	const cleanPath = url.pathname.replace(/(.)\/$/, '$1');
+	if (AUTH_ROUTES.has(cleanPath)) return '/';
 	return `${url.pathname}${url.search}${url.hash}`;
 }

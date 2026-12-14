@@ -48,7 +48,7 @@ export const SHADCN_VERSION = '4.13.1';
 const REPO_ROOT = resolve(import.meta.dirname, '..');
 const GEN_SOURCE = 'shared/gen';
 const GEN_TARGET = 'scripts/gen';
-const SKIPPED_NAMES = new Set(['__tests__', 'node_modules', '.next', 'layer.json', 'template.json', '.DS_Store']);
+const SKIPPED_NAMES = new Set(['__tests__', 'node_modules', '.next', 'dist', 'layer.json', 'template.json', '.DS_Store']);
 
 type Step = { step: string; ms: number };
 
@@ -132,8 +132,8 @@ function sourcesOf(template: string, manifest: TemplateManifest): Array<{ from: 
 	if (manifest.gen) {
 		const genDir = join(REPO_ROOT, GEN_SOURCE);
 		for (const file of listFiles(genDir)) {
-			// Only the template's own emitter ships with the app.
-			if (file.startsWith('emitters/') && file !== `emitters/${manifest.gen.emitter}.ts`) continue;
+			// Only the template's own emitter (plus shared `_*.ts` emitter helpers) ships with the app.
+			if (file.startsWith('emitters/') && !file.startsWith('emitters/_') && file !== `emitters/${manifest.gen.emitter}.ts`) continue;
 			sources.push({ from: join(GEN_SOURCE, file), to: `${GEN_TARGET}/${file}` });
 		}
 	}
@@ -268,7 +268,8 @@ async function compose(out: string, finalOut: string, { template, manifest, regi
 	});
 
 	await timed(steps, 'write components.json', () => {
-		writeFileSync(join(out, 'components.json'), `${JSON.stringify(componentsJson(registryUrl), null, 2)}\n`);
+		const config = componentsJson(registryUrl, { rsc: manifest.rsc, tailwindCss: manifest.tailwindCss });
+		writeFileSync(join(out, 'components.json'), `${JSON.stringify(config, null, 2)}\n`);
 	});
 
 	const pinned = readJson<Record<string, unknown>>(join(out, 'package.json'));
@@ -315,6 +316,7 @@ async function compose(out: string, finalOut: string, { template, manifest, regi
 		composedAt: new Date().toISOString(),
 		template: manifest.name,
 		framework: manifest.framework,
+		outDir: manifest.outDir ?? (manifest.framework === 'nextjs' ? 'out' : 'dist'),
 		shadcn: SHADCN_VERSION,
 	};
 	mkdirSync(join(out, '.constructive'), { recursive: true });

@@ -1,0 +1,11 @@
+{
+	"name": "vite-app",
+	"framework": "vite",
+	"rsc": false,
+	"tailwindCss": "src/index.css",
+	"outDir": "dist",
+	"layers": ["shared/app", "shared/spa", "vite/app"],
+	"gen": { "emitter": "vite" },
+	"registry": { "@constructive": "https://constructive-io.github.io/blocks/r/{name}.json" },
+	"blocks": ["constructive-theme", "workspace-kit", "resource-kit", "auth-pages", "dashboard-tiles", "scope-panels", "workspace-switcher"]
+}

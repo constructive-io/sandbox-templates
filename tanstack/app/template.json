@@ -1,0 +1,11 @@
+{
+	"name": "tanstack-app",
+	"framework": "tanstack",
+	"rsc": false,
+	"tailwindCss": "src/index.css",
+	"outDir": "dist",
+	"layers": ["shared/app", "shared/spa", "tanstack/app"],
+	"gen": { "emitter": "tanstack" },
+	"registry": { "@constructive": "https://constructive-io.github.io/blocks/r/{name}.json" },
+	"blocks": ["constructive-theme", "workspace-kit", "resource-kit", "auth-pages", "dashboard-tiles", "scope-panels", "workspace-switcher"]
+}

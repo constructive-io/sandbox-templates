@@ -14,6 +14,12 @@ export type TemplateManifest = {
 	/** Directories copied in order; a later layer overwrites an earlier one. */
 	layers: string[];
 	gen?: { emitter: string };
+	/** Whether shadcn components.json enables React Server Components (true for Next.js, false for Vite/TanStack). */
+	rsc?: boolean;
+	/** Path to the Tailwind v4 CSS entry file for shadcn components.json. Defaults to `src/app/globals.css`. */
+	tailwindCss?: string;
+	/** Static production build output directory relative to app root (e.g. `out` for Next.js, `dist` for Vite/TanStack). */
+	outDir?: string;
 	registry: Record<string, string>;
 	blocks: string[];
 };
@@ -36,6 +42,7 @@ export type ComposeMarker = {
 	composedAt: string;
 	template: string;
 	framework: string;
+	outDir?: string;
 	shadcn: string;
 	/** True when the app directory was packaged as a pre-composed template tarball. */
 	precomposed?: boolean;
@@ -45,6 +52,7 @@ export type ComposeMarker = {
 export type TemplateArchiveMeta = {
 	template: string;
 	framework: string;
+	outDir?: string;
 	templateSha: string;
 	registryUrl: string;
 	registryIndexHash: string;
@@ -127,15 +135,15 @@ export function assertToolchain(options: ToolchainCheckOptions = {}): { pnpmPath
 	return { pnpmPath: assertPnpm(options.envPath, options.purpose) };
 }
 
-export function componentsJson(registryUrl: string) {
+export function componentsJson(registryUrl: string, options: { rsc?: boolean; tailwindCss?: string } = {}) {
 	return {
 		$schema: 'https://ui.shadcn.com/schema.json',
 		style: 'base-nova',
-		rsc: true,
+		rsc: options.rsc ?? true,
 		tsx: true,
 		tailwind: {
 			config: '',
-			css: 'src/app/globals.css',
+			css: options.tailwindCss ?? 'src/app/globals.css',
 			baseColor: 'neutral',
 			cssVariables: true,
 			prefix: '',
