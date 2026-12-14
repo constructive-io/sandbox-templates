@@ -34,6 +34,7 @@ import { parseArgs } from 'node:util';
 
 import {
 	applyTemplatePins,
+	assertToolchain,
 	componentsJson,
 	type ComposeMarker,
 	type LayerConfig,
@@ -170,12 +171,8 @@ async function registryIndexHash(registryUrl: string, contentHash: string): Prom
 	return createHash('sha256').update(Buffer.from(await index.arrayBuffer())).digest('hex');
 }
 
-function which(command: string): string {
-	for (const dir of (process.env.PATH ?? '').split(delimiter)) {
-		const candidate = join(dir, command);
-		if (dir && existsSync(candidate)) return candidate;
-	}
-	throw new Error(`${command} is not on PATH.`);
+function shellQuote(value: string): string {
+	return `'${value.replace(/'/g, `'\\''`)}'`;
 }
 
 /**
@@ -183,12 +180,13 @@ function which(command: string): string {
  * Without an install, a `pnpm` shim first on PATH turns its `pnpm add` into
  * `pnpm add --lockfile-only`, so dependencies land in package.json and the lockfile only.
  */
-function lockfileOnlyPath(): { env: NodeJS.ProcessEnv; cleanup: () => void } {
+function lockfileOnlyPath(pnpmPath: string): { env: NodeJS.ProcessEnv; cleanup: () => void } {
 	const dir = mkdtempSync(join(tmpdir(), 'compose-pnpm-'));
 	const shim = join(dir, 'pnpm');
+	const quotedPnpm = shellQuote(pnpmPath);
 	writeFileSync(
 		shim,
-		`#!/bin/sh\nif [ "$1" = add ]; then shift; exec "${which('pnpm')}" add --lockfile-only "$@"; fi\nexec "${which('pnpm')}" "$@"\n`,
+		`#!/bin/sh\nif [ "$1" = add ]; then shift; exec ${quotedPnpm} add --lockfile-only "$@"; fi\nexec ${quotedPnpm} "$@"\n`,
 	);
 	chmodSync(shim, 0o755);
 	return {
@@ -212,6 +210,7 @@ async function main() {
 	if (!values.template || !values.out) {
 		throw new Error('Usage: compose --template <dir> --out <dir> [--registry-url <url>] [--no-install] [--force]');
 	}
+	const { pnpmPath } = assertToolchain({ purpose: 'compose the app template' });
 	const install = !values['no-install'];
 	const template = values.template.replace(/\/$/, '');
 	const out = resolve(values.out);
@@ -230,7 +229,7 @@ async function main() {
 	rmSync(work, { recursive: true, force: true });
 	mkdirSync(work, { recursive: true });
 	try {
-		await compose(work, finalOut, { template, manifest, registryUrl, install, started });
+		await compose(work, finalOut, { template, manifest, registryUrl, install, pnpmPath: pnpmPath!, started });
 	} catch (error) {
 		rmSync(work, { recursive: true, force: true });
 		throw error;
@@ -242,10 +241,11 @@ type ComposeOptions = {
 	manifest: TemplateManifest;
 	registryUrl: string;
 	install: boolean;
+	pnpmPath: string;
 	started: number;
 };
 
-async function compose(out: string, finalOut: string, { template, manifest, registryUrl, install, started }: ComposeOptions) {
+async function compose(out: string, finalOut: string, { template, manifest, registryUrl, install, pnpmPath, started }: ComposeOptions) {
 	const steps: Step[] = [];
 	const sources = sourcesOf(template, manifest);
 
@@ -272,7 +272,7 @@ async function compose(out: string, finalOut: string, { template, manifest, regi
 	});
 
 	const pinned = readJson<Record<string, unknown>>(join(out, 'package.json'));
-	const shim = install ? null : lockfileOnlyPath();
+	const shim = install ? null : lockfileOnlyPath(pnpmPath);
 	try {
 		await timed(steps, `shadcn add (${manifest.blocks.length} blocks)`, () =>
 			run(

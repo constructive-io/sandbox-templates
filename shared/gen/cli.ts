@@ -7,9 +7,10 @@
 // carry GENERATED_HEADER on their first line; files without it belong to the
 // app and are never touched.
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import { assertAppSpec, type AppSpec } from './app-spec.ts';
@@ -41,12 +42,24 @@ async function loadEmitter(name: string): Promise<Emitter> {
 	if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`Invalid emitter name "${name}".`);
 	const path = join(import.meta.dirname, 'emitters', `${name}.ts`);
 	if (!existsSync(path)) throw new Error(`No emitter "${name}" (looked for ${path}).`);
-	const module = (await import(path)) as { emitter?: Emitter };
+	const module = (await import(pathToFileURL(path).href)) as { emitter?: Emitter };
 	if (!module.emitter) throw new Error(`${path} does not export an emitter.`);
 	return module.emitter;
 }
 
+function assertMinNodeVersion() {
+	const match = /^(\d+)\.(\d+)\.(\d+)/.exec(process.versions.node);
+	if (!match) return;
+	const [major, minor] = [Number(match[1]), Number(match[2])];
+	if (major < 22 || (major === 22 && minor < 19)) {
+		throw new Error(
+			`Node.js >= 22.19.0 is required for gen:resources (found v${process.versions.node}).`,
+		);
+	}
+}
+
 async function main() {
+	assertMinNodeVersion();
 	const { values } = parseArgs({
 		options: {
 			meta: { type: 'string' },
@@ -58,6 +71,9 @@ async function main() {
 	});
 	if (!values.meta) throw new Error('Usage: gen:resources --meta <meta.json> [--spec <app-spec.json>]');
 	const root = resolve(values.root);
+	if (!existsSync(root) || !statSync(root).isDirectory()) {
+		throw new Error(`App root does not exist or is not a directory: ${root}`);
+	}
 
 	const tables = parseMetaDocument(readJson(resolve(values.meta), '_meta document'));
 	let spec: AppSpec | undefined;

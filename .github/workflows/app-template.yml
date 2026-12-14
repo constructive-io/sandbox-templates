@@ -115,3 +115,50 @@ jobs:
             ' "$RUNNER_TEMP/gen-$name.json"
             echo "::endgroup::"
           done
+
+      - name: Pack pre-composed nextjs/app tarball
+        run: |
+          node --experimental-strip-types scripts/pack-template.ts \
+            --template nextjs/app \
+            --out "$RUNNER_TEMP/nextjs-app.tgz" \
+            --registry-url "$BLOCKS_REGISTRY_URL"
+
+      - name: Verify pre-composed tarball (unpack, frozen install, type-check, build)
+        env:
+          UNPACKED_DIR: ${{ github.workspace }}/../unpacked-app
+        run: |
+          set -euo pipefail
+          META="$RUNNER_TEMP/nextjs-app.meta.json"
+          SHA="$(node -e 'console.log(require(process.argv[1]).sha256)' "$META")"
+          node --experimental-strip-types scripts/unpack-template.ts \
+            --archive "$RUNNER_TEMP/nextjs-app.tgz" \
+            --out "$UNPACKED_DIR" \
+            --sha256 "$SHA" \
+            --force
+          node -e '
+            const { existsSync, readFileSync } = require("node:fs");
+            const dir = process.argv[1];
+            if (existsSync(`${dir}/node_modules`) || existsSync(`${dir}/.next`)) {
+              console.error("pre-composed tarball must not contain node_modules or .next");
+              process.exit(1);
+            }
+            const marker = JSON.parse(readFileSync(`${dir}/.constructive/compose.json`, "utf8"));
+            if (marker.precomposed !== true) {
+              console.error("expected .constructive/compose.json precomposed === true");
+              process.exit(1);
+            }
+          ' "$UNPACKED_DIR"
+          node --experimental-strip-types scripts/write-endpoints-fixture.ts "$UNPACKED_DIR"
+          cd "$UNPACKED_DIR"
+          pnpm install --frozen-lockfile --prefer-offline
+          pnpm lint:types
+          pnpm build
+
+      - name: Upload pre-composed template artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-app-precomposed
+          path: |
+            ${{ runner.temp }}/nextjs-app.tgz
+            ${{ runner.temp }}/nextjs-app.meta.json
+          retention-days: 14

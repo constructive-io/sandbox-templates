@@ -5,7 +5,9 @@
 	"scripts": {
 		"test": "node --experimental-strip-types --test \"shared/**/__tests__/*.test.ts\" \"scripts/**/__tests__/*.test.ts\"",
 		"typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.endpoints.json",
-		"compose": "node --experimental-strip-types scripts/compose.ts"
+		"compose": "node --experimental-strip-types scripts/compose.ts",
+		"pack-template": "node --experimental-strip-types scripts/pack-template.ts",
+		"unpack-template": "node --experimental-strip-types scripts/unpack-template.ts"
 	},
 	"devDependencies": {
 		"@constructive-io/data": "0.11.1",
