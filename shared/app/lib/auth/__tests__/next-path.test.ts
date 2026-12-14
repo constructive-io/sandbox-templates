@@ -28,4 +28,10 @@ describe('nextPath', () => {
 		];
 		for (const value of bypasses) assert.equal(nextPath(value, ORIGIN), '/', JSON.stringify(value));
 	});
+
+	it('never traps sign-in by redirecting back to an auth page', () => {
+		for (const value of ['/sign-in', '/sign-in/', '/sign-in?next=%2Fsign-in', '/sign-up', '/login', '/register']) {
+			assert.equal(nextPath(value, ORIGIN), '/', JSON.stringify(value));
+		}
+	});
 });

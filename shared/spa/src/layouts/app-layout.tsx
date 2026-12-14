@@ -10,6 +10,17 @@ import { useAppNavigate, useAppPathname } from '@/components/router-adapter';
 import { ScopeFeaturesProvider } from '@/components/scope-features';
 import { resourceIcons, resources } from '@/resources';
 
+const AUTH_PATHS = new Set([
+	'/sign-in',
+	'/sign-up',
+	'/login',
+	'/check-email',
+	'/verify-email',
+	'/forgot-password',
+	'/reset-password',
+	'/register',
+]);
+
 /** Everything under the app layout needs a session; without one, go sign in and come back. */
 export function AppLayout({ children }: { children: React.ReactNode }) {
 	const session = useSession();
@@ -20,6 +31,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 	React.useEffect(() => {
 		if (session.status !== 'anonymous') return;
 		const clean = pathname.replace(/(.)\/$/, '$1');
+		// TanStack Router updates location state before unmounting the outgoing layout during transitions.
+		if (AUTH_PATHS.has(clean)) return;
 		const back = `${clean}${window.location.search}`;
 		router.replace(back === '/' ? '/sign-in' : `/sign-in?next=${encodeURIComponent(back)}`);
 	}, [session.status, pathname, router]);
