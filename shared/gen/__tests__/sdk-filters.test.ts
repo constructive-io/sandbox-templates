@@ -56,4 +56,37 @@ describe('narrowing to the generated filter inputs', () => {
 		applyFilterFields(app, parseFilterFields('export interface OtherFilter {\n  a?: StringFilter;\n}'));
 		assert.deepEqual(app.resources[0].searchFields, ['fullName', 'email', 'phone']);
 	});
+
+	it('keeps ConstructiveInternalType*Filter domain columns in searchFields and dashboard filters', () => {
+		const inputTypes = `
+export interface PartnerFilter {
+  email?: ConstructiveInternalTypeEmailFilter;
+  website?: ConstructiveInternalTypeUrlFilter;
+  host?: ConstructiveInternalTypeHostnameFilter;
+  origin?: ConstructiveInternalTypeOriginFilter;
+  brochure?: ConstructiveInternalTypeAttachmentFilter;
+}
+`;
+		const app: AppModel = {
+			app: { name: 'Partners' },
+			resources: [
+				{
+					name: 'partners',
+					filterType: 'PartnerFilter',
+					searchFields: ['email', 'website', 'host', 'origin', 'brochure'],
+				} as ResourceIR,
+			],
+			nav: ['partners'],
+			dashboard: [{ kind: 'count', resource: 'partners', label: 'Partners', filters: { email: 'a@b.com' } }],
+			scopes: { workspace: null, access: [], panels: {} },
+			junctions: [],
+			skipped: [],
+			gaps: [],
+			warnings: [],
+		};
+		applyFilterFields(app, parseFilterFields(inputTypes));
+		assert.deepEqual(app.resources[0].searchFields, ['email', 'website', 'host', 'origin', 'brochure']);
+		assert.deepEqual(app.dashboard[0], { kind: 'count', resource: 'partners', label: 'Partners', filters: { email: 'a@b.com' } });
+		assert.deepEqual(app.warnings, []);
+	});
 });

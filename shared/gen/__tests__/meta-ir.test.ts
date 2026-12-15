@@ -713,3 +713,60 @@ describe('AppSpec overlay', () => {
 		assert.ok(app.warnings.some((w) => w.includes('not-an-icon')));
 	});
 });
+
+describe('ConstructiveInternalType* string domain scalars (@constructive-io/graphql-server >= 5.41.0)', () => {
+	it('keeps email, url, hostname, origin, and attachment columns visible, editable, and searchable', () => {
+		const table: MetaTable = {
+			name: 'Partner',
+			tableName: 'partners',
+			query: { all: 'partners', one: 'partner', create: 'createPartner', update: 'updatePartner', delete: 'deletePartner' },
+			constraints: { primaryKey: { name: 'partners_pkey', fields: [{ name: 'id' }] } },
+			fields: [
+				column('id', 'UUID', 'uuid', { isPrimaryKey: true, hasDefault: true }),
+				column('contactEmail', 'ConstructiveInternalTypeEmail', 'email'),
+				column('website', 'ConstructiveInternalTypeUrl', 'url'),
+				column('domainHost', 'ConstructiveInternalTypeHostname', 'hostname'),
+				column('allowedOrigin', 'ConstructiveInternalTypeOrigin', 'origin'),
+				column('brochure', 'ConstructiveInternalTypeAttachment', 'attachment', {
+					file: { kind: 'attachment', isMultiple: false, filesType: null, bucketKey: null, isPublic: null },
+				}),
+			],
+		};
+
+		const { resources } = buildMetaModel([table]);
+		const partners = resource(resources, 'partners');
+
+		assert.equal(field(partners, 'contactEmail').input, 'email');
+		assert.equal(field(partners, 'contactEmail').hidden, false);
+		assert.equal(field(partners, 'contactEmail').selectable, true);
+		assert.equal(field(partners, 'website').input, 'url');
+		assert.equal(field(partners, 'domainHost').input, 'text');
+		assert.equal(field(partners, 'allowedOrigin').input, 'url');
+		assert.equal(field(partners, 'brochure').input, 'url');
+		assert.equal(field(partners, 'brochure').hidden, false);
+		assert.equal(field(partners, 'brochure').selectable, true);
+		assert.deepEqual(partners.searchFields, ['contactEmail', 'website', 'domainHost', 'allowedOrigin', 'brochure']);
+	});
+
+	it('keeps pre-5.41.0 String-typed domain columns visible while leaving them out of searchFields', () => {
+		const table: MetaTable = {
+			name: 'LegacyContact',
+			tableName: 'legacy_contacts',
+			query: { all: 'legacyContacts', one: 'legacyContact', create: 'createLegacyContact', update: 'updateLegacyContact', delete: 'deleteLegacyContact' },
+			constraints: { primaryKey: { name: 'legacy_contacts_pkey', fields: [{ name: 'id' }] } },
+			fields: [
+				column('id', 'UUID', 'uuid', { isPrimaryKey: true, hasDefault: true }),
+				column('name', 'String', 'text'),
+				column('email', 'String', 'email'),
+				column('brochure', 'String', 'attachment'),
+			],
+		};
+
+		const { resources } = buildMetaModel([table]);
+		const legacy = resource(resources, 'legacy-contacts');
+		assert.equal(field(legacy, 'email').input, 'email');
+		assert.equal(field(legacy, 'email').hidden, false);
+		assert.equal(field(legacy, 'brochure').input, 'url');
+		assert.deepEqual(legacy.searchFields, ['name']);
+	});
+});

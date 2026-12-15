@@ -297,6 +297,14 @@ function fieldLabel(name: string, isForeignKey: boolean): string {
 	return humanize(name);
 }
 
+const DOMAIN_TEXT_SCALARS = new Set([
+	'ConstructiveInternalTypeEmail',
+	'ConstructiveInternalTypeUrl',
+	'ConstructiveInternalTypeHostname',
+	'ConstructiveInternalTypeOrigin',
+	'ConstructiveInternalTypeAttachment',
+]);
+
 /** Input for a plain column (not a relation, not an enum); `null` when the UI can't edit or show it. */
 function scalarInput(field: MetaField): { input: FieldInput; big?: boolean } | null {
 	if (field.file?.kind === 'image') return { input: 'image' };
@@ -324,9 +332,17 @@ function scalarInput(field: MetaField): { input: FieldInput; big?: boolean } | n
 			return { input: 'uuid' };
 		case 'JSON':
 			return { input: 'json' };
+		case 'ConstructiveInternalTypeEmail':
+			return { input: 'email' };
+		case 'ConstructiveInternalTypeUrl':
+		case 'ConstructiveInternalTypeOrigin':
+		case 'ConstructiveInternalTypeAttachment':
+			return { input: 'url' };
+		case 'ConstructiveInternalTypeHostname':
+			return { input: 'text' };
 		case 'String': {
 			if (pgType === 'email' || EMAIL_NAME.test(field.name)) return { input: 'email' };
-			if (pgType === 'url' || pgType === 'origin' || URL_NAME.test(field.name)) return { input: 'url' };
+			if (pgType === 'url' || pgType === 'origin' || pgType === 'attachment' || URL_NAME.test(field.name)) return { input: 'url' };
 			if (LONG_TEXT_NAME.test(field.name)) return { input: 'textarea' };
 			return { input: 'text' };
 		}
@@ -534,7 +550,10 @@ function buildResource(info: TableInfo): ResourceIR {
 			readOnly: readOnlySystem || neverWritable,
 			hidden: hiddenSystem,
 			gqlType: field.type?.gqlType,
-			textFilter: field.type?.gqlType === 'String' && !isArray && TEXT_PG_TYPES.has((field.type?.pgType ?? 'text').toLowerCase()),
+			textFilter:
+				!isArray &&
+				((field.type?.gqlType === 'String' && TEXT_PG_TYPES.has((field.type?.pgType ?? 'text').toLowerCase())) ||
+					DOMAIN_TEXT_SCALARS.has(field.type?.gqlType ?? '')),
 			selectable: true,
 			...(metaValues !== undefined ? { metaValues } : {}),
 		};
