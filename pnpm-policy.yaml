@@ -1,0 +1,138 @@
+# Supply-chain policy for this repository and its composed app templates
+# (nextjs/app, vite/app, and tanstack/app via shared/spa).
+#
+# It generates the `Managed by pnpm-policy` block in:
+#   - pnpm-workspace.yaml
+#   - nextjs/app/pnpm-workspace.yaml
+#   - shared/spa/pnpm-workspace.yaml
+#
+# Edit this file, then run:
+#   pnpm run policy        # regenerate all three pnpm-workspace.yaml files
+#   pnpm run policy:check  # CI: fail on drift or expired waivers
+#
+# Because this repository and its templates ship no committed pnpm-lock.yaml
+# (composed apps resolve their own lockfile at compose time), first-party
+# unscoped packages are claimed explicitly under `packages:` instead of via
+# lockfile intersection. `pnpm test` verifies every `packages:` entry against
+# the pinned `@constructive-io/pnpm-policy` inventory and every standing
+# Graphile v5 entry under `exceptions:` against `@constructive-io/pnpm-policy-graphile`.
+
+# Third-party releases wait two days. Most compromised releases are discovered
+# and yanked well inside that window, while our own packages skip the wait.
+minimumReleaseAge: 2d
+
+# Transitive dependencies must come from the registry, not from git or a URL.
+blockExoticSubdeps: true
+
+# Scopes we own outright, emitted as `@scope/*` globs so packages published
+# there skip the wait immediately without needing a refresh.
+scopes:
+  - "@constructive-db"
+  - "@constructive-io"
+  - "@launchql"
+  - "@pgpm"
+  - "@pgpmjs"
+  - "@pgsql"
+
+# First-party unscoped (and non-globbed scoped) packages published by
+# Constructive and resolved by this repo or its app templates (primarily
+# transitively through @constructive-io/graphql-codegen). Every name here is
+# verified against `@constructive-io/pnpm-policy/inventory.json` by `pnpm test`.
+packages:
+  - 12factor-env
+  - "@agentic-kit/metering"
+  - "@inquirerer/utils"
+  - appstash
+  - csv-to-pg
+  - find-and-require-package-json
+  - genomic
+  - git-changed
+  - gql-ast
+  - graphile-bucket-provisioner-plugin
+  - graphile-bulk-mutations
+  - graphile-connection-filter
+  - graphile-history
+  - graphile-i18n
+  - graphile-llm
+  - graphile-ltree
+  - graphile-meta
+  - graphile-pg-aggregates
+  - graphile-plugin-utils
+  - graphile-postgis
+  - graphile-presigned-url-plugin
+  - graphile-realtime-subscriptions
+  - graphile-schema
+  - graphile-search
+  - graphile-settings
+  - graphile-storage-registry
+  - inflekt
+  - inquirerer
+  - komoji
+  - libpg-query
+  - mime-bytes
+  - nested-obj
+  - pg-cache
+  - pg-env
+  - pg-query-context
+  - pg-seed
+  - pgsql-client
+  - pgsql-deparser
+  - pgsql-parser
+  - pgsql-seed
+  - plpgsql-deparser
+  - plpgsql-parser
+  - pnpm-policy
+  - query-spec
+  - yamlize
+  - yanse
+
+# Dependencies allowed to run install scripts in composed apps. The value is
+# the reason. Note: nextjs/app and shared/spa also carry legacy
+# `onlyBuiltDependencies` / `ignoredBuiltDependencies` lists for pnpm < 10.26,
+# kept in sync by `pnpm test`.
+allowBuilds:
+  esbuild: native binary, downloaded at install time
+  sharp: libvips bindings
+  unrs-resolver: native resolver binary
+
+denyBuilds:
+  "@launchql/protobufjs": postinstall only warns on a version-scheme mismatch, no native build
+
+# Standing exceptions for the benjie Graphile v5 stack: their versions are
+# pinned exactly by @constructive-io/graphql-codegen and its graphile-*
+# dependencies, so they only move when we deliberately bump a Constructive
+# release. Every entry here is verified against
+# `@constructive-io/pnpm-policy-graphile/inventory.json` by `pnpm test`.
+exceptions:
+  - package: "@dataplan/json"
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: "@dataplan/pg"
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: "@graphile-contrib/pg-many-to-many"
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: "@graphile/lru"
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: grafast
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: grafserv
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: graphile-build
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: graphile-build-pg
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: graphile-config
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: graphile-utils
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: pg-introspection
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: pg-sql2
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: postgraphile
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: ruru
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: ruru-types
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - package: tamedevil
+    reason: benjie graphile v5 stack; version pinned exactly by our @constructive-io deps

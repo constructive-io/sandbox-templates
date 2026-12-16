@@ -9,6 +9,8 @@ on:
       - 'tanstack/app/**'
       - 'scripts/**'
       - 'package.json'
+      - 'pnpm-policy.yaml'
+      - 'pnpm-workspace.yaml'
       - 'tsconfig.json'
       - '.github/workflows/app-template.yml'
   push:
@@ -20,6 +22,8 @@ on:
       - 'tanstack/app/**'
       - 'scripts/**'
       - 'package.json'
+      - 'pnpm-policy.yaml'
+      - 'pnpm-workspace.yaml'
       - 'tsconfig.json'
       - '.github/workflows/app-template.yml'
 
@@ -95,6 +99,9 @@ jobs:
 
       - name: Type-check the generator and scripts
         run: pnpm typecheck
+
+      - name: Check supply-chain policy
+        run: pnpm run policy:check
 
       - name: Compose ${{ matrix.template }}
         run: node --experimental-strip-types scripts/compose.ts --template ${{ matrix.template }} --out "$APP_DIR" --registry-url "$BLOCKS_REGISTRY_URL"

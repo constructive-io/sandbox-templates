@@ -5,14 +5,19 @@
 	"scripts": {
 		"test": "node --experimental-strip-types --test \"shared/**/__tests__/*.test.ts\" \"scripts/**/__tests__/*.test.ts\"",
 		"typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.endpoints.json",
+		"policy": "pnpm-policy generate --cwd . --config pnpm-policy.yaml && pnpm-policy generate --cwd nextjs/app --config pnpm-policy.yaml && pnpm-policy generate --cwd shared/spa --config pnpm-policy.yaml",
+		"policy:check": "pnpm-policy check --cwd . --config pnpm-policy.yaml && pnpm-policy check --cwd nextjs/app --config pnpm-policy.yaml && pnpm-policy check --cwd shared/spa --config pnpm-policy.yaml",
 		"compose": "node --experimental-strip-types scripts/compose.ts",
 		"pack-template": "node --experimental-strip-types scripts/pack-template.ts",
 		"unpack-template": "node --experimental-strip-types scripts/unpack-template.ts"
 	},
 	"devDependencies": {
 		"@constructive-io/data": "0.11.1",
+		"@constructive-io/pnpm-policy": "0.5.1",
+		"@constructive-io/pnpm-policy-graphile": "0.2.2",
 		"@types/node": "^24.10.1",
 		"ajv": "8.17.1",
+		"pnpm-policy": "0.6.2",
 		"typescript": "^5.9.3"
 	}
 }

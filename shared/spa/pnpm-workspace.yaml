@@ -1,19 +1,91 @@
-# The composed app is its own pnpm root: these settings apply to its install.
+
+# Managed by pnpm-policy — run `pnpm-policy generate` after editing pnpm-policy.yaml.
+
+# A third-party release must be 2d old before it can be installed.
+# Most malicious releases are found and yanked well inside that window.
 minimumReleaseAge: 2880
-# The data runtime ships with each template release, through the npm-publish approval gate. Only it: the
-# rest of the scope depends on packages that the same release publishes outside it.
+
+# Exempt from the wait: 6 scope glob(s), 46 first-party package(s), 16 exception(s).
+# First-party membership comes from the names claimed in pnpm-policy.yaml.
 minimumReleaseAgeExclude:
-  - '@constructive-io/data'
+  - "@constructive-db/*"
+  - "@constructive-io/*"
+  - "@launchql/*"
+  - "@pgpm/*"
+  - "@pgpmjs/*"
+  - "@pgsql/*"
+  - 12factor-env
+  - "@agentic-kit/metering"
+  - "@inquirerer/utils"
+  - appstash
+  - csv-to-pg
+  - find-and-require-package-json
+  - genomic
+  - git-changed
+  - gql-ast
+  - graphile-bucket-provisioner-plugin
+  - graphile-bulk-mutations
+  - graphile-connection-filter
+  - graphile-history
+  - graphile-i18n
+  - graphile-llm
+  - graphile-ltree
+  - graphile-meta
+  - graphile-pg-aggregates
+  - graphile-plugin-utils
+  - graphile-postgis
+  - graphile-presigned-url-plugin
+  - graphile-realtime-subscriptions
+  - graphile-schema
+  - graphile-search
+  - graphile-settings
+  - graphile-storage-registry
+  - inflekt
+  - inquirerer
+  - komoji
+  - libpg-query
+  - mime-bytes
+  - nested-obj
+  - pg-cache
+  - pg-env
+  - pg-query-context
+  - pg-seed
+  - pgsql-client
+  - pgsql-deparser
+  - pgsql-parser
+  - pgsql-seed
+  - plpgsql-deparser
+  - plpgsql-parser
+  - pnpm-policy
+  - query-spec
+  - yamlize
+  - yanse
+  - "@dataplan/json" # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - "@dataplan/pg" # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - "@graphile-contrib/pg-many-to-many" # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - "@graphile/lru" # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - grafast # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - grafserv # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - graphile-build # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - graphile-build-pg # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - graphile-config # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - graphile-utils # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - pg-introspection # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - pg-sql2 # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - postgraphile # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - ruru # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - ruru-types # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
+  - tamedevil # benjie graphile v5 stack; version pinned exactly by our @constructive-io deps
 
 overrides:
   graphql: 16.13.0
 
-# pnpm 10.26+ reads allowBuilds; earlier pnpm 10 reads the two lists below it.
+# Install scripts: true runs them, false means reviewed and not needed.
 allowBuilds:
-  esbuild: true
-  sharp: true
-  unrs-resolver: true
-  '@launchql/protobufjs': false
+  "@launchql/protobufjs": false # postinstall only warns on a version-scheme mismatch, no native build
+  esbuild: true # native binary, downloaded at install time
+  sharp: true # libvips bindings
+  unrs-resolver: true # native resolver binary
 
 onlyBuiltDependencies:
   - esbuild
@@ -22,3 +94,6 @@ onlyBuiltDependencies:
 
 ignoredBuiltDependencies:
   - '@launchql/protobufjs'
+
+# Transitive dependencies must come from the registry, not from git or a URL.
+blockExoticSubdeps: true
