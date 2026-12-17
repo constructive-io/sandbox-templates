@@ -9,10 +9,9 @@ import { runtimeConfig } from '../runtime/config';
 import { failureKind, UNAVAILABLE_MESSAGE } from '../graphql/errors';
 import { graphqlRequest, type GraphQLError } from '../graphql/request';
 import { TokenManager } from './token-manager';
-import { runSignUp, type SignUpResult } from './register-invite';
+import { runInviteSignUp } from './register-invite';
 
 export type AuthResult = { ok: true } | { ok: false; message: string };
-export type { SignUpResult };
 
 export type CurrentUser = { id: string; username: string | null; displayName: string | null; email: string | null };
 
@@ -32,7 +31,7 @@ const MESSAGES: Record<string, string> = {
 	NETWORK: 'Could not reach the server. Check that the backend is running.',
 };
 
-function failed(errors: readonly GraphQLError[], fallback: string): { ok: false; message: string } {
+function failed(errors: readonly GraphQLError[], fallback: string): AuthResult {
 	// A deleted or suspended database answers every request this way, sign-in included.
 	if (failureKind(errors) === 'unavailable') return { ok: false, message: UNAVAILABLE_MESSAGE };
 	for (const error of errors) {
@@ -121,24 +120,24 @@ export async function signIn(input: { email: string; password: string; rememberM
 
 const SIGN_UP = `mutation SignUp($input: SignUpInput!) { signUp(input: $input) { clientMutationId } }`;
 
-export async function signUp({
-	inviteToken,
-	inviteType,
-	...account
-}: {
-	email: string;
-	password: string;
-	inviteToken?: string;
-	inviteType?: string;
-}): Promise<SignUpResult> {
-	const result = await runSignUp((input) => authRequest(SIGN_UP, { input }), {
-		...account,
-		inviteToken,
-		inviteType,
-	});
+export async function signUp(input: { email: string; password: string }): Promise<AuthResult> {
+	const result = await authRequest(SIGN_UP, { input });
 	if (!result.ok) return failed(result.errors, 'Sign-up failed.');
 	TokenManager.clear();
-	return { ok: true, inviteClaimed: result.inviteClaimed };
+	return { ok: true };
+}
+
+export async function registerWithInvite(
+	params: Pick<URLSearchParams, 'get'>,
+	values: { email: string; password: string },
+): Promise<{ result: AuthResult; joined: boolean }> {
+	const signUpResult = await runInviteSignUp(params, values, (input) => authRequest(SIGN_UP, { input }));
+	if (!signUpResult.ok) return { result: failed(signUpResult.errors, 'Sign-up failed.'), joined: false };
+	TokenManager.clear();
+	// Only an app invitation claimed during sign-up confirms the address at once;
+	// non-app invitations (org, data_room, ...) wait for email verification first.
+	const joined = signUpResult.inviteClaimed ? (await signIn({ ...values, rememberMe: false })).ok : false;
+	return { result: { ok: true }, joined };
 }
 
 const VERIFY_EMAIL = `mutation VerifyEmail($input: VerifyEmailInput!) { verifyEmail(input: $input) { result } }`;
