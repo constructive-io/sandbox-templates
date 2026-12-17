@@ -30,7 +30,35 @@ describe('nextPath', () => {
 	});
 
 	it('never traps sign-in by redirecting back to an auth page', () => {
-		for (const value of ['/sign-in', '/sign-in/', '/sign-in?next=%2Fsign-in', '/sign-up', '/login', '/register']) {
+		for (const value of [
+			'/sign-in',
+			'/sign-in/',
+			'/sign-in?next=%2Fsign-in',
+			'/sign-up',
+			'/login',
+			'/register',
+			'/register/',
+			'/register?email=bob%40example.com',
+			'/register?invite_token=',
+			'/register?invite_token=%20%20',
+		]) {
+			assert.equal(nextPath(value, ORIGIN), '/', JSON.stringify(value));
+		}
+	});
+
+	it('keeps /register when an invitation link carries an invite_token', () => {
+		const invite = '/register?invite_token=room-tok-123&email=bob%40example.com&type=data_room';
+		assert.equal(nextPath(invite, ORIGIN), invite);
+		const trailing = '/register/?invite_token=org-tok-123&type=org';
+		assert.equal(nextPath(trailing, ORIGIN), trailing);
+	});
+
+	it('still rejects off-site tricks that carry an invite_token', () => {
+		for (const value of [
+			'//evil.example/register?invite_token=tok',
+			'/\\evil.example/register?invite_token=tok',
+			'https://evil.example/register?invite_token=tok',
+		]) {
 			assert.equal(nextPath(value, ORIGIN), '/', JSON.stringify(value));
 		}
 	});

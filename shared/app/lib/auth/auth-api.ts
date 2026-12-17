@@ -9,8 +9,10 @@ import { runtimeConfig } from '../runtime/config';
 import { failureKind, UNAVAILABLE_MESSAGE } from '../graphql/errors';
 import { graphqlRequest, type GraphQLError } from '../graphql/request';
 import { TokenManager } from './token-manager';
+import { runSignUp, type SignUpResult } from './register-invite';
 
 export type AuthResult = { ok: true } | { ok: false; message: string };
+export type { SignUpResult };
 
 export type CurrentUser = { id: string; username: string | null; displayName: string | null; email: string | null };
 
@@ -21,6 +23,8 @@ const MESSAGES: Record<string, string> = {
 	ACCOUNT_DISABLED: 'This account is disabled.',
 	EMAIL_NOT_VERIFIED: 'Confirm your email first: open the link we emailed you, then sign in.',
 	ACCOUNT_EXISTS: 'An account with this email already exists. Sign in instead.',
+	INVITE_NOT_FOUND: 'This invitation is invalid or has expired.',
+	INVITE_LIMIT: 'This invitation has reached its usage limit.',
 	INVITE_EMAIL_NOT_FOUND: 'This invitation is for another email address.',
 	SIGN_UP_REQUIRES_INVITE: 'Only invited people can sign up. Ask for an invitation to this app.',
 	PASSWORD_INSECURE: 'Choose a stronger password.',
@@ -28,7 +32,7 @@ const MESSAGES: Record<string, string> = {
 	NETWORK: 'Could not reach the server. Check that the backend is running.',
 };
 
-function failed(errors: GraphQLError[], fallback: string): AuthResult {
+function failed(errors: readonly GraphQLError[], fallback: string): { ok: false; message: string } {
 	// A deleted or suspended database answers every request this way, sign-in included.
 	if (failureKind(errors) === 'unavailable') return { ok: false, message: UNAVAILABLE_MESSAGE };
 	for (const error of errors) {
@@ -119,20 +123,22 @@ const SIGN_UP = `mutation SignUp($input: SignUpInput!) { signUp(input: $input) {
 
 export async function signUp({
 	inviteToken,
+	inviteType,
 	...account
 }: {
 	email: string;
 	password: string;
 	inviteToken?: string;
-}): Promise<AuthResult> {
-	let result = await authRequest(SIGN_UP, { input: { ...account, inviteToken } });
-	// Sign-up claims app invitations only. Any other one waits in the account until the person accepts it.
-	if (!result.ok && inviteToken && result.errors.some((error) => error.extensions?.code === 'INVITE_NOT_FOUND')) {
-		result = await authRequest(SIGN_UP, { input: account });
-	}
+	inviteType?: string;
+}): Promise<SignUpResult> {
+	const result = await runSignUp((input) => authRequest(SIGN_UP, { input }), {
+		...account,
+		inviteToken,
+		inviteType,
+	});
 	if (!result.ok) return failed(result.errors, 'Sign-up failed.');
 	TokenManager.clear();
-	return { ok: true };
+	return { ok: true, inviteClaimed: result.inviteClaimed };
 }
 
 const VERIFY_EMAIL = `mutation VerifyEmail($input: VerifyEmailInput!) { verifyEmail(input: $input) { result } }`;

@@ -36,6 +36,13 @@ export function nextPath(value: string | null | undefined, origin = globalThis.l
 	}
 	if (url.origin !== new URL(origin).origin || !url.pathname.startsWith('/')) return '/';
 	const cleanPath = url.pathname.replace(/(.)\/$/, '$1');
-	if (AUTH_ROUTES.has(cleanPath)) return '/';
+	if (AUTH_ROUTES.has(cleanPath)) {
+		// An existing user signing in from an invitation link returns to `/register`
+		// to accept pending invitations; a bare `/register` still goes to `/`.
+		if (cleanPath === '/register' && url.searchParams.get('invite_token')?.trim()) {
+			return `${url.pathname}${url.search}${url.hash}`;
+		}
+		return '/';
+	}
 	return `${url.pathname}${url.search}${url.hash}`;
 }
