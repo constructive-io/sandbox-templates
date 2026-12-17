@@ -6,7 +6,8 @@ import { MailOpenIcon } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import { PendingInvites } from '@/blocks/scope-access/pending-invites';
-import { fetchCurrentUser, signIn, signOut, signUp } from '@/lib/auth/auth-api';
+import { fetchCurrentUser, registerWithInvite, signOut } from '@/lib/auth/auth-api';
+import { registerSignInHref } from '@/lib/auth/register-invite';
 import { useSession } from '@/lib/auth/session';
 import { AppErrorState } from '@/components/app-error';
 import { ScopeHostProvider } from '@/components/scope-features';
@@ -74,7 +75,7 @@ function Register() {
 	const session = useSession();
 	const [joined, setJoined] = React.useState(false);
 	const [error, setError] = React.useState<unknown>();
-	const email = params.get('email') ?? '';
+	const email = params.get('email')?.trim() ?? '';
 
 	if (session.status === 'loading') return null;
 
@@ -93,17 +94,15 @@ function Register() {
 		);
 	}
 
-	const signInParams = new URLSearchParams({ email, next: `/register?${params}` });
 	return (
 		<SignUpPanel
 			title='Accept your invitation'
 			description={null}
 			defaultEmail={email}
-			links={{ signIn: `/sign-in?${signInParams}` }}
+			links={{ signIn: registerSignInHref(params) }}
 			onSubmit={async (values) => {
-				const result = await signUp({ ...values, inviteToken: params.get('invite_token') ?? undefined });
-				// An app invitation confirms the address, so the password works at once. Otherwise an email is on its way.
-				if (result.ok && (await signIn({ ...values, rememberMe: false })).ok) setJoined(true);
+				const { result, joined: signedIn } = await registerWithInvite(params, values);
+				if (signedIn) setJoined(true);
 				return result;
 			}}
 		/>

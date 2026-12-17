@@ -17,25 +17,30 @@ const AUTH_ROUTES = new Set([
 	'/verify-email',
 ]);
 
-function decoded(value: string): string {
-	try {
-		return decodeURIComponent(value);
-	} catch {
-		return value;
-	}
-}
-
 export function nextPath(value: string | null | undefined, origin = globalThis.location?.origin ?? 'http://localhost'): string {
-	if (!value || !value.startsWith('/') || value.startsWith('//')) return '/';
-	if (UNSAFE.test(value) || UNSAFE.test(decoded(value)) || decoded(value).startsWith('//')) return '/';
+	if (!value || !value.startsWith('/') || value.startsWith('//') || UNSAFE.test(value)) return '/';
 	let url: URL;
 	try {
 		url = new URL(value, origin);
 	} catch {
 		return '/';
 	}
-	if (url.origin !== new URL(origin).origin || !url.pathname.startsWith('/')) return '/';
-	const cleanPath = url.pathname.replace(/(.)\/$/, '$1');
-	if (AUTH_ROUTES.has(cleanPath)) return '/';
+	if (url.origin !== new URL(origin).origin || !url.pathname.startsWith('/') || url.pathname.startsWith('//')) return '/';
+	let decodedPath: string;
+	try {
+		decodedPath = decodeURIComponent(url.pathname);
+	} catch {
+		return '/';
+	}
+	if (UNSAFE.test(decodedPath) || decodedPath.startsWith('//')) return '/';
+	const cleanPath = (decodedPath.replace(/\/+$/, '') || '/').toLowerCase();
+	if (AUTH_ROUTES.has(cleanPath)) {
+		// An existing user signing in from an invitation link returns to `/register`
+		// to accept pending invitations; a bare `/register` still goes to `/`.
+		if ((url.pathname === '/register' || url.pathname === '/register/') && url.searchParams.get('invite_token')?.trim()) {
+			return `${url.pathname}${url.search}${url.hash}`;
+		}
+		return '/';
+	}
 	return `${url.pathname}${url.search}${url.hash}`;
 }
