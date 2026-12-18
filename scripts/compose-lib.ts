@@ -64,10 +64,38 @@ export type TemplateArchiveMeta = {
 	sizeBytes: number;
 };
 
+const CVE_2026_143945_ADVISORY =
+	'https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability';
+
 export function parseNodeVersion(version: string): readonly [number, number, number] {
 	const match = /^v?(\d+)\.(\d+)\.(\d+)/.exec(version.trim());
 	if (!match) throw new Error(`Unable to parse Node.js version: ${version}`);
 	return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function isVulnerableCve2026143945(version: string): boolean {
+	const clean = version.trim().replace(/^v/, '');
+	const match = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/.exec(clean);
+	if (!match) return false;
+
+	const major = Number(match[1]);
+	const minor = Number(match[2]);
+	const patch = Number(match[3]);
+	const prerelease = match[4];
+
+	if (major === 26 && (minor < 15 || (minor === 15 && patch < 1))) {
+		return true;
+	}
+	if (major === 27 && minor === 0 && patch === 0 && prerelease) {
+		const alpha = /^alpha\.(\d+)\.(\d+)(?:\.(\d+))?$/.exec(prerelease);
+		if (alpha) {
+			const a0 = Number(alpha[1]);
+			const a1 = Number(alpha[2]);
+			const a2 = alpha[3] === undefined ? 0 : Number(alpha[3]);
+			return a0 === 0 && (a1 < 3 || (a1 === 3 && a2 === 0));
+		}
+	}
+	return false;
 }
 
 export function assertNodeVersion(
@@ -79,9 +107,15 @@ export function assertNodeVersion(
 	const ok =
 		major > minMajor ||
 		(major === minMajor && (minor > minMinor || (minor === minMinor && patch >= minPatch)));
+	const clean = version.trim().replace(/^v/, '');
 	if (!ok) {
 		throw new Error(
-			`Node.js >= ${minMajor}.${minMinor}.${minPatch} is required for --experimental-strip-types (found v${version.replace(/^v/, '')}). Upgrade Node.js (e.g. via mise, nvm, fnm, or https://nodejs.org).`,
+			`Node.js >= ${minMajor}.${minMinor}.${minPatch} is required for --experimental-strip-types (found v${clean}). Upgrade Node.js (e.g. via mise, nvm, fnm, or https://nodejs.org).`,
+		);
+	}
+	if (isVulnerableCve2026143945(version)) {
+		throw new Error(
+			`Node.js v${clean} is vulnerable to CVE-2026-143945 (V8 JSON.parse() memory corruption). Upgrade to Node.js >= 26.15.1 (or Node.js 22/24 LTS). Advisory: ${CVE_2026_143945_ADVISORY}`,
 		);
 	}
 }

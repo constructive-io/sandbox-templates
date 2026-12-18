@@ -67,11 +67,13 @@ describe('toolchain preflight', () => {
 	});
 	afterEach(() => rmSync(work, { recursive: true, force: true }));
 
-	it('accepts Node >= 22.19.0 and rejects older versions with an actionable message', () => {
+	it('accepts safe Node >= 22.19.0 and rejects older or CVE-2026-143945 vulnerable versions with actionable messages', () => {
 		assert.doesNotThrow(() => assertNodeVersion('22.19.0'));
 		assert.doesNotThrow(() => assertNodeVersion('v22.21.3'));
 		assert.doesNotThrow(() => assertNodeVersion('24.0.0'));
-		assert.doesNotThrow(() => assertNodeVersion('26.13.1'));
+		assert.doesNotThrow(() => assertNodeVersion('26.15.1'));
+		assert.doesNotThrow(() => assertNodeVersion('26.16.0'));
+		assert.doesNotThrow(() => assertNodeVersion('27.0.0-alpha.0.4.0'));
 		assert.throws(
 			() => assertNodeVersion('22.18.9'),
 			/Node\.js >= 22\.19\.0 is required for --experimental-strip-types \(found v22\.18\.9\)/,
@@ -80,6 +82,13 @@ describe('toolchain preflight', () => {
 			() => assertNodeVersion('20.19.0'),
 			/Node\.js >= 22\.19\.0 is required for --experimental-strip-types \(found v20\.19\.0\)/,
 		);
+		for (const vulnerable of ['26.0.0', '26.13.1', '26.15.0', 'v26.15.0', '27.0.0-alpha.0.0', '27.0.0-alpha.0.3', '27.0.0-alpha.0.3.0']) {
+			assert.throws(
+				() => assertNodeVersion(vulnerable),
+				/CVE-2026-143945.*26\.15\.1/,
+				`expected vulnerable Node.js ${vulnerable} to be rejected`,
+			);
+		}
 	});
 
 	it('assertPnpm throws an actionable install message when pnpm is missing from PATH', () => {
