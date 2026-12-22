@@ -206,30 +206,33 @@ export function ChildList({ parentId }: { parentId: string }) {
    - Rename the home row in `src/config/nav.ts`: `homeNav = { label: '<Screen name>', icon: <Icon> }`. Further domain screens go in `customNav`, right below it, so the domain screens come first in the sidebar.
    - The generated table pages stay under "Data". For the old dashboard as a secondary page, copy the file to `src/pages/overview.tsx`, delete the copy's first line (`// @generated …`) too, add `{ path: '/overview', component: OverviewPage }` to `customPages` and `{ label: 'Overview', href: '/overview', icon: … }` to `customNav`. Otherwise drop it.
 
-## Add an AI chat (database assistant)
+## Add AI chat or semantic search (agentic server)
 
-When the user asks to "chat with our database" or "add an AI chat" to an app (rather than building a dedicated chat-first app), build a **compact floating popover pinned to the bottom-right corner** — never a full-page chat route and never a form asking for an Anthropic/OpenAI API key:
+When the user asks to "chat with our database", "add an AI chat", or add **semantic search / embeddings** to an app:
 
-1. **Mount in `src/components/shell-overlay.tsx`.** Render a small bottom-right launcher button (`fixed bottom-4 right-4 z-50`) that toggles a compact popover window (about `w-[380px] h-[520px]`, responsive on narrow viewports) so the assistant stays accessible on every signed-in screen without editing `app-shell.tsx` or `layout.tsx`.
-2. **Back it with the Constructive agent module.** Persist conversations in `agent_thread` / `agent_message` (or `org_agent_thread` / `org_agent_message` on org-scoped blueprints) registered via `agent_module` on the database, and load existing threads and messages through `db` (typed SDK), never local-only state. If the server returns `404 Agent module not provisioned for this database`, surface that clearly instead of falling back to local state or direct provider calls.
-3. **Route inference through the Constructive agentic server.** Derive the API origin from `runtimeConfig.appEndpoint.replace(/\/graphql\/?$/, '')` and authenticate with `Authorization: Bearer ${TokenManager.read().token?.accessToken}`. Never call `api.anthropic.com`, `api.openai.com`, or any external LLM provider from the browser, and never render an API-key input.
-4. **Select org vs personal billing context automatically.** Read the active workspace with `useWorkspaceOrNull()` from `@/blocks/scope-access/workspace`:
+- **Chat UI shape:** Unless building a dedicated chat-first app, build a **compact floating popover pinned to the bottom-right corner** in `src/components/shell-overlay.tsx` (`fixed bottom-4 right-4 z-50`, about `w-[380px] h-[520px]`, responsive on narrow viewports) so it stays accessible on every signed-in screen without editing `app-shell.tsx` or the layouts.
+- **Agent module:** Persist conversations in `agent_thread` / `agent_message` (or `org_agent_thread` / `org_agent_message` on org-scoped blueprints) registered via `agent_module` on the database, and load existing threads and messages through `db` (typed SDK), never local-only state. If `/v1/threads` returns `404 Agent module not provisioned for this database`, surface that clearly instead of falling back to local state or direct provider calls.
+- **Agentic server endpoint (`runtimeConfig.agenticEndpoint`):** Route all browser AI chat and embedding requests through `runtimeConfig.agenticEndpoint` (from `@/lib/runtime/config`, plain typed per-environment JSON — never hardcode domains) with `Authorization: Bearer ${TokenManager.read().token?.accessToken}`. Never call `api.anthropic.com`, `api.openai.com`, or `generativelanguage.googleapis.com` from the browser, and never render an API-key input.
+- **Org vs personal billing context:** Read the active workspace with `useWorkspaceOrNull()` from `@/blocks/scope-access/workspace`:
 
 ```ts
 const workspace = useWorkspaceOrNull();
 const active = workspace?.active;
 const orgId = active && !active.personal ? active.id : null;
-const apiOrigin = runtimeConfig.appEndpoint.replace(/\/graphql\/?$/, '');
-const threadsBase = orgId ? `${apiOrigin}/v1/orgs/${orgId}/threads` : `${apiOrigin}/v1/threads`;
+const base = runtimeConfig.agenticEndpoint;
+const threadsBase = orgId ? `${base}/v1/orgs/${orgId}/threads` : `${base}/v1/threads`;
+const embedUrl = orgId ? `${base}/v1/orgs/${orgId}/embed` : `${base}/v1/embed`;
 
 // Create a thread: POST ${threadsBase} -> { id, mode, model, status, created_at }
 // Stream a reply:  POST ${threadsBase}/${threadId}/messages
 //   body: { messages: [{ role: 'user', content }], stream: true }
 //   SSE:  data: {"choices":[{"delta":{"content":"..."}}]} ... data: [DONE]
+// Generate embeddings (semantic search): POST ${embedUrl}
+//   body: { input: queryText } -> { object: 'list', data: [{ embedding: number[] }], model, usage }
 ```
 
-- When `orgId` is set, threads, RLS, quota checks, and Constructive inference billing attach to that organization; when `orgId` is `null`, they attach to the user's personal account.
-- Show the active billing context (`active.name` vs `Personal`) in the popover header, switch/reload threads when `orgId` changes, and surface HTTP `429` (`Token quota exceeded`) as a clear billing/quota notice.
+- When `orgId` is set, threads, RLS, quota checks, and Constructive inference/embedding billing attach to that organization; when `orgId` is `null`, they attach to the user's personal account.
+- Show the active billing context (`active.name` vs `Personal`) in the popover header, switch/reload threads when `orgId` changes, and surface HTTP `429` (`Token quota exceeded` / `Embedding quota exceeded`) as a clear billing/quota notice.
 
 ## Adding UI
 
