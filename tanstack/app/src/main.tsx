@@ -2,10 +2,11 @@ import './index.css';
 
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router';
+import { type AnyRoute, createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router';
 
 import { AppErrorBoundary } from '@/components/error-boundary';
 import { Providers } from '@/components/providers';
+import { orgRouted } from '@/components/router-adapter';
 import { AppLayout } from '@/layouts/app-layout';
 import { AuthGroupLayout } from '@/layouts/auth-layout';
 import AccessPage from '@/pages/access';
@@ -53,15 +54,22 @@ const registerRoute = createRoute({ getParentRoute: () => authLayoutRoute, path:
 
 const loginRoute = createRoute({ getParentRoute: () => rootRoute, path: '/login', component: LoginPage });
 
-const appLayoutRoute = createRoute({
-	getParentRoute: () => rootRoute,
-	id: 'app-layout',
-	component: () => (
-		<AppLayout>
-			<Outlet />
-		</AppLayout>
-	),
-});
+const AppLayoutOutlet = () => (
+	<AppLayout>
+		<Outlet />
+	</AppLayout>
+);
+
+// With a workspace switcher, every signed-in page lives under the organization it shows
+// (`/$orgId/deals`). A path without one, `/` included, renders the layout alone, which
+// sends it to the last organization the user had; a page missing under an organization
+// shows inside the shell.
+const appLayoutRoute: AnyRoute = orgRouted
+	? createRoute({ getParentRoute: () => rootRoute, path: '$orgId', component: AppLayoutOutlet, notFoundComponent: NotFoundPage })
+	: createRoute({ getParentRoute: () => rootRoute, id: 'app-layout', component: AppLayoutOutlet });
+const orgRedirectRoutes = orgRouted
+	? [createRoute({ getParentRoute: () => rootRoute, path: '/', component: AppLayoutOutlet })]
+	: [];
 
 const indexRoute = createRoute({ getParentRoute: () => appLayoutRoute, path: '/', component: DashboardPage });
 const accessRoute = createRoute({ getParentRoute: () => appLayoutRoute, path: '/access', component: AccessPage });
@@ -78,6 +86,7 @@ const routeTree = rootRoute.addChildren([
 		registerRoute,
 	]),
 	loginRoute,
+	...orgRedirectRoutes,
 	appLayoutRoute.addChildren([indexRoute, accessRoute, accountRoute, ...createResourceRoutes(appLayoutRoute)]),
 ]);
 
