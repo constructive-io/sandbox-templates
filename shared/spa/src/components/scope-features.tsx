@@ -15,20 +15,23 @@ import { activeWorkspaceId, setWorkspaceUser, subscribeWorkspace } from '@/block
 import { scopeFeatures } from '@/config/scopes';
 import { TokenManager } from '@/lib/auth/token-manager';
 import { useSession } from '@/lib/auth/session';
+import { switchOrgHref } from '@/lib/org-path';
 import { setScopeResolver } from '@/lib/resources/scope';
 import { runtimeConfig } from '@/lib/runtime/config';
+import { orgRouted, useAppNavigate, useAppOrgId, useAppPathname } from '@/components/router-adapter';
 
 const usesScopes = Boolean(scopeFeatures.workspace) || scopeFeatures.access.length > 0 || scopeFeatures.invitations;
 
 const accessToken = () => TokenManager.read().token?.accessToken ?? null;
 
 /**
- * Records keyed to the workspace scope follow the switcher. The store's user
- * and the resolver go in before the pages under it mount: React runs a child's
- * effects before its parent's, so a page's first list would otherwise load
- * with no workspace applied. When the workspace moves, the pages mount again
- * and every query refetches, so a page that read the workspace once while it
- * rendered (a custom page's query key) reads the new one.
+ * Records keyed to the workspace scope follow the active workspace: the
+ * organization the URL names (`/<orgId>/…`), which the switcher changes by
+ * navigating. The resolver goes in before the pages under it mount: React
+ * runs a child's effects before its parent's, so a page's first list would
+ * otherwise load with no workspace applied. When the workspace moves, the
+ * pages mount again and every query refetches, so a page that read the
+ * workspace once while it rendered (a custom page's query key) reads the new one.
  */
 function WorkspaceBinding({
 	scope,
@@ -40,30 +43,39 @@ function WorkspaceBinding({
 	children: React.ReactNode;
 }) {
 	const queryClient = useQueryClient();
+	const nav = useAppNavigate();
+	const routeOrgId = useAppOrgId();
+	const pathname = useAppPathname();
 	const [bound, setBound] = React.useState(false);
-	const activeId = React.useSyncExternalStore(
+	const storedId = React.useSyncExternalStore(
 		subscribeWorkspace,
 		() => activeWorkspaceId(scope),
 		() => null,
 	);
+	const activeId = orgRouted ? routeOrgId : storedId;
+	// Read when a query runs, which is after the pages under a new workspace mounted.
+	const activeRef = React.useRef(activeId);
+	activeRef.current = activeId;
+	const pathRef = React.useRef(pathname);
+	pathRef.current = pathname;
+
 	React.useEffect(() => {
 		setWorkspaceUser(userId);
-		setScopeResolver((wanted) => (wanted === scope ? activeWorkspaceId(scope) : null));
+		setScopeResolver((wanted) => (wanted === scope ? activeRef.current : null));
 		setBound(true);
-		let active = activeWorkspaceId(scope);
-		const unsubscribe = subscribeWorkspace(() => {
-			const next = activeWorkspaceId(scope);
-			if (next === active) return;
-			active = next;
-			void queryClient.invalidateQueries();
-		});
-		return () => {
-			unsubscribe();
-			setScopeResolver(null);
-		};
-	}, [scope, userId, queryClient]);
+		return () => setScopeResolver(null);
+	}, [scope, userId]);
+
+	const previous = React.useRef(activeId);
+	React.useEffect(() => {
+		if (previous.current === activeId) return;
+		previous.current = activeId;
+		void queryClient.invalidateQueries();
+	}, [activeId, queryClient]);
+
+	const onSelect = React.useCallback((id: string) => nav.push(switchOrgHref(id, pathRef.current)), [nav]);
 	return (
-		<WorkspaceProvider scope={scope}>
+		<WorkspaceProvider scope={scope} {...(orgRouted ? { activeId, onSelect } : {})}>
 			{bound ? <React.Fragment key={activeId ?? 'none'}>{children}</React.Fragment> : null}
 		</WorkspaceProvider>
 	);

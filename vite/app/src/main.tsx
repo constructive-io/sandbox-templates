@@ -6,6 +6,7 @@ import { BrowserRouter, Outlet, Route, Routes } from 'react-router';
 
 import { AppErrorBoundary } from '@/components/error-boundary';
 import { Providers } from '@/components/providers';
+import { orgRouted } from '@/components/router-adapter';
 import { AppLayout } from '@/layouts/app-layout';
 import { AuthGroupLayout } from '@/layouts/auth-layout';
 import AccessPage from '@/pages/access';
@@ -54,11 +55,16 @@ function App() {
 							<Route path='register' element={<RegisterPage />} />
 						</Route>
 						<Route path='login' element={<LoginPage />} />
-						<Route element={<AppLayoutRoute />}>
+						{/* With a workspace switcher, every signed-in page lives under the organization it
+						    shows (`/:orgId/deals`). A path without one, `/` included, renders the layout
+						    alone, which sends it to the last organization the user had. */}
+						{orgRouted ? <Route index element={<AppLayoutRoute />} /> : null}
+						<Route path={orgRouted ? ':orgId' : undefined} element={<AppLayoutRoute />}>
 							<Route index element={<DashboardPage />} />
 							<Route path='access' element={<AccessPage />} />
 							<Route path='account' element={<AccountPage />} />
 							{resourceRoutes}
+							{orgRouted ? <Route path='*' element={<NotFoundPage />} /> : null}
 						</Route>
 						<Route path='*' element={<NotFoundPage />} />
 					</Routes>
