@@ -482,5 +482,22 @@ describe('the build endpoints', () => {
 
 		assert.equal(runtime.adminEndpoint, 'https://admin.endpoints-fixture.invalid/graphql');
 		assert.equal(runtime.storageEndpoint, 'https://storage.endpoints-fixture.invalid/graphql');
+		assert.equal(runtime.agenticEndpoint, 'https://api.endpoints-fixture.invalid');
+	});
+
+	it('prefers an explicit agentic endpoint in the environment JSON when present', () => {
+		makeProject(root);
+		const endpoints = [
+			...endpointsFixture(),
+			{ name: 'agentic', url: 'https://agentic.endpoints-fixture.invalid/' },
+		];
+		writeProjectsFixture(root, projectStoreFixture([projectApiFixture(ENDPOINTS_FIXTURE_NETWORK, endpoints)]));
+		writeSettingsFixture(root);
+
+		const resolved = resolveBuildEndpoints(appDirOf(root));
+		const registry = createEndpointRegistry(['auth', 'app'] as const, resolved.data);
+		const runtime = runtimeConfigFromEndpoints(registry);
+
+		assert.equal(runtime.agenticEndpoint, 'https://agentic.endpoints-fixture.invalid');
 	});
 });
