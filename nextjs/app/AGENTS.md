@@ -12,6 +12,7 @@ A Next.js App Router app over a Constructive database. Most screens are generate
 - `src/lib/`: session and token (`lib/auth`), the ORM client `db`, `fetchAll` and `describeError` (`lib/graphql`), endpoints (`lib/runtime`), `ormSource` (`lib/resources`).
 - `src/app/(app)/error.tsx`, `src/app/error.tsx`, `src/app/global-error.tsx` and `src/app/not-found.tsx`: the error boundaries and the 404 page. A page that throws shows the error inside the shell with a "Try again" button (`src/components/app-error.tsx`), so you don't need a try/catch around a whole page.
 - `src/config/nav.ts`: the sidebar's first section, the home row (`homeNav`) and hand-written pages (`customNav`), above the generated "Data" pages.
+- `src/components/shell-overlay.tsx`: persistent floating overlay mounted inside the signed-in shell (defaults to `null`). Mount floating widgets like an AI chat popover here instead of editing `app-shell.tsx` or `layout.tsx`.
 - `src/graphql/sdk/{auth,app}`: the generated SDK. Never edit it; run `pnpm codegen` after a schema change.
 - `.constructive/`: `app-spec.json` (the AppSpec the app was built from), `meta.json` (the database's `_meta` at the last build) and `gen-state.json` (what the generator last wrote; don't edit it).
 
@@ -193,6 +194,31 @@ export function ChildList({ parentId }: { parentId: string }) {
    - Delete the first line (`// @generated …`) of `src/app/(app)/page.tsx`, so the generator leaves it alone, and build the domain screen in that file, at `/`. Don't redirect: the home row stays marked as the current page only at `/`. A route of its own with a `customNav` entry is not enough, since people land on `/`.
    - Rename the home row in `src/config/nav.ts`: `homeNav = { label: '<Screen name>', icon: <Icon> }`. Further domain screens go in `customNav`, right below it, so the domain screens come first in the sidebar.
    - The generated table pages stay under "Data". For the old dashboard as a secondary page, copy the file to `src/app/(app)/overview/page.tsx`, delete the copy's first line (`// @generated …`) too, and add `{ label: 'Overview', href: '/overview', icon: … }` to `customNav`. Otherwise drop it.
+
+## Add an AI chat (database assistant)
+
+When the user asks to "chat with our database" or "add an AI chat" to an app (rather than building a dedicated chat-first app), build a **compact floating popover pinned to the bottom-right corner** — never a full-page chat route and never a form asking for an Anthropic/OpenAI API key:
+
+1. **Mount in `src/components/shell-overlay.tsx`.** Render a small bottom-right launcher button (`fixed bottom-4 right-4 z-50`) that toggles a compact popover window (about `w-[380px] h-[520px]`, responsive on narrow viewports) so the assistant stays accessible on every signed-in screen without editing `app-shell.tsx` or `layout.tsx`.
+2. **Back it with the Constructive agent module.** Persist conversations in `agent_thread` / `agent_message` (or `org_agent_thread` / `org_agent_message` on org-scoped blueprints) registered via `agent_module` on the database, and load existing threads and messages through `db` (typed SDK), never local-only state. If the server returns `404 Agent module not provisioned for this database`, surface that clearly instead of falling back to local state or direct provider calls.
+3. **Route inference through the Constructive agentic server.** Derive the API origin from `runtimeConfig.appEndpoint.replace(/\/graphql\/?$/, '')` and authenticate with `Authorization: Bearer ${TokenManager.read().token?.accessToken}`. Never call `api.anthropic.com`, `api.openai.com`, or any external LLM provider from the browser, and never render an API-key input.
+4. **Select org vs personal billing context automatically.** Read the active workspace with `useWorkspaceOrNull()` from `@/blocks/scope-access/workspace`:
+
+```ts
+const workspace = useWorkspaceOrNull();
+const active = workspace?.active;
+const orgId = active && !active.personal ? active.id : null;
+const apiOrigin = runtimeConfig.appEndpoint.replace(/\/graphql\/?$/, '');
+const threadsBase = orgId ? `${apiOrigin}/v1/orgs/${orgId}/threads` : `${apiOrigin}/v1/threads`;
+
+// Create a thread: POST ${threadsBase} -> { id, mode, model, status, created_at }
+// Stream a reply:  POST ${threadsBase}/${threadId}/messages
+//   body: { messages: [{ role: 'user', content }], stream: true }
+//   SSE:  data: {"choices":[{"delta":{"content":"..."}}]} ... data: [DONE]
+```
+
+- When `orgId` is set, threads, RLS, quota checks, and Constructive inference billing attach to that organization; when `orgId` is `null`, they attach to the user's personal account.
+- Show the active billing context (`active.name` vs `Personal`) in the popover header, switch/reload threads when `orgId` changes, and surface HTTP `429` (`Token quota exceeded`) as a clear billing/quota notice.
 
 ## Adding UI
 
