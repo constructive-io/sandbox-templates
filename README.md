@@ -9,6 +9,16 @@ Boilerplate templates for Constructive applications.
 - **vite/app** — composed CRUD app template: a thin Vite + React 19 + React Router shell (`dist/`) over `shared/app` + `shared/spa`, emitting per-route static HTML stubs for Constructive static hosting
 - **tanstack/app** — composed CRUD app template: a thin Vite + React 19 + TanStack Router shell (`dist/`) over `shared/app` + `shared/spa`, with type-safe routes and per-route static HTML stubs
 
+## Which template
+
+| App | Template | Why |
+| --- | --- | --- |
+| Signed-in data app: records, dashboards, internal tools, team or organization apps | `tanstack/app` | A client router with typed routes. With a workspace switcher, the URL names the organization (`/<orgId>/deals`), and the site's SPA fallback serves deep links. Constructive Desktop builds every app from it. |
+| Public content site: landing page, marketing, docs, blog | `nextjs/app` | A static export pre-renders every page to HTML, for search engines and a fast first load. It can't serve a path whose values aren't known at build time, such as an organization's id, so it has no workspace routes. |
+| Both | One of each | Publish the public pages and the signed-in app as two sites. |
+
+`vite/app` (React Router) has the same screens and organization routes as `tanstack/app`, with untyped routes. `nextjs/constructive-app` and `nextjs/constructive-sso` are hand-written starters that predate the composed templates.
+
 ## Composed app templates (`nextjs/app`, `vite/app`, `tanstack/app`)
 
 These templates aren't copied as-is. `scripts/compose.ts` assembles each from framework-generic layers (`shared/app`, plus `shared/spa` for Vite/TanStack) and a thin framework shell, installs the UI from the blocks registry, and the generator (`shared/gen/emitters/{nextjs,vite,tanstack}.ts`) writes the resource screens from the database's `_meta`.
