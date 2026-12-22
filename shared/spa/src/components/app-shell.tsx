@@ -30,6 +30,7 @@ import {
 	type WorkspaceTheme,
 } from '@/components/ui/workspace-kit';
 import { RouterLink, useAppNavigate, useAppPathname } from '@/components/router-adapter';
+import { ShellOverlay } from '@/components/shell-overlay';
 import { ScopeWorkspaceSwitcher } from '@/components/scope-features';
 import { useTheme } from '@/components/theme-provider';
 import { appConfig } from '@/config/app';
@@ -206,6 +207,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 	return (
 		<WorkspaceShell sidebar={sidebar} className='h-dvh'>
 			{children}
+			<ShellOverlay />
 		</WorkspaceShell>
 	);
 }

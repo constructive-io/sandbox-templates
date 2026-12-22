@@ -31,6 +31,13 @@ function readGeneratedStaticRoutes(root: string): string[] {
 			}
 		}
 	}
+	// The hand-written pages, `path: '/<slug>'` in `customPages`.
+	const customPath = path.join(root, 'src', 'routes.custom.tsx');
+	if (existsSync(customPath)) {
+		for (const token of readFileSync(customPath, 'utf8').matchAll(/\bpath:\s*['"](\/[a-zA-Z0-9/_-]*)['"]/g)) {
+			if (token[1] && token[1] !== '/') routes.add(token[1]);
+		}
+	}
 	return [...routes].sort();
 }
 
@@ -79,6 +86,8 @@ export default defineConfig({
 	},
 	server: {
 		host: '127.0.0.1',
+		// The desktop picks the port and passes it as PORT.
+		...(process.env.PORT ? { port: Number(process.env.PORT), strictPort: true } : {}),
 		allowedHosts: true,
 	},
 	build: {

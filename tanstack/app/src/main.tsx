@@ -21,6 +21,7 @@ import ResetPasswordPage from '@/pages/reset-password';
 import SignInPage from '@/pages/sign-in';
 import SignUpPage from '@/pages/sign-up';
 import VerifyEmailPage from '@/pages/verify-email';
+import { customPages } from '@/routes.custom';
 import { createResourceRoutes } from '@/routes.generated';
 
 const rootRoute = createRootRoute({
@@ -74,6 +75,9 @@ const orgRedirectRoutes = orgRouted
 const indexRoute = createRoute({ getParentRoute: () => appLayoutRoute, path: '/', component: DashboardPage });
 const accessRoute = createRoute({ getParentRoute: () => appLayoutRoute, path: '/access', component: AccessPage });
 const accountRoute = createRoute({ getParentRoute: () => appLayoutRoute, path: '/account', component: AccountPage });
+const customRoutes = customPages.map((page) =>
+	createRoute({ getParentRoute: () => appLayoutRoute, path: page.path, component: page.component }),
+);
 
 const routeTree = rootRoute.addChildren([
 	authLayoutRoute.addChildren([
@@ -87,7 +91,13 @@ const routeTree = rootRoute.addChildren([
 	]),
 	loginRoute,
 	...orgRedirectRoutes,
-	appLayoutRoute.addChildren([indexRoute, accessRoute, accountRoute, ...createResourceRoutes(appLayoutRoute)]),
+	appLayoutRoute.addChildren([
+		indexRoute,
+		accessRoute,
+		accountRoute,
+		...customRoutes,
+		...createResourceRoutes(appLayoutRoute),
+	]),
 ]);
 
 const router = createRouter({

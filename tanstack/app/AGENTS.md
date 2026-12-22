@@ -1,30 +1,255 @@
 # AGENTS.md
 
-A Vite + React 19 + TanStack Router app over a Constructive database. Most screens are generated from the database's `_meta`; change the app by editing generated resource configs (`src/resources/<resource>.ts`) rather than rewriting screens from scratch.
+A Vite + React 19 + TanStack Router app over a Constructive database. It builds to a static single-page app (`dist/`). Most screens are generated from the database's `_meta`; you change the app by editing those generated configs, not by writing screens from scratch.
 
 ## Where things live
 
-- `src/resources/<resource>.ts`: one config per table (labels, fields, inputs, columns, forms, search, sort). Delete its first line (`// @generated ...`) before hand-editing so later generator runs keep your edits.
-- `src/resources/index.ts`: resource registry and sidebar order.
-- `src/routes.generated.tsx`: generated TanStack Router route definitions (`/<resource>` and `/<resource>/view/?id=<id>`) plus `STATIC_ROUTES`.
-- `src/pages/dashboard.tsx`: dashboard screen; `src/config/app.ts` holds app name and tagline.
-- `src/pages/{sign-in,sign-up,register,check-email,verify-email,forgot-password,reset-password,login,access,account,not-found}.tsx`: auth, access, and account screens.
-- `src/components/ui/`: installed Constructive Blocks source (`resource-kit`, `auth-pages`, `dashboard-tiles`, `workspace-kit`, primitives).
-- `src/lib/`: session and token (`lib/auth`), ORM client `db` (`lib/graphql`), runtime endpoints (`lib/runtime`), `ormSource` (`lib/resources`).
-- `src/graphql/sdk/{auth,app}`: generated SDK — run `pnpm codegen` after schema changes.
+- `src/resources/<resource>.ts`: one config per table: labels, fields, input types, select options, list columns, form order, search fields, default sort. **Edit this first** for any change to a list, form or detail view, and **delete its first line (`// @generated …`) before you edit**, so the file is yours and later generator runs leave it alone.
+- `src/resources/index.ts`: the resource registry and the sidebar order.
+- `src/routes.generated.tsx`: the generated list and record routes. A record opens at `/<resource>/view/?id=<id>`. `src/pages/dashboard.tsx` is the dashboard; `src/config/app.ts` holds the app name and tagline.
+- `src/routes.custom.tsx`: your pages inside the signed-in shell (`customPages`). `src/main.tsx` holds the route tree; never edit it.
+- `src/pages/`: sign-in, sign-up, register (invitations), check-email, verify-email, forgot-password, reset-password, access, account and not-found. `/login` forwards to sign-in.
+- `src/components/ui/`: installed blocks source (`resource-kit`, `auth-pages`, `dashboard-tiles`, `workspace-kit`, primitives). It is yours to edit.
+- `src/lib/`: session and token (`lib/auth`), the ORM client `db`, `fetchAll` and `describeError` (`lib/graphql`), endpoints (`lib/runtime`), `ormSource` (`lib/resources`).
+- `src/components/error-boundary.tsx` and `src/pages/not-found.tsx`: the error boundaries and the 404 page. A page that throws shows the error inside the shell with a "Try again" button (`src/components/app-error.tsx`), so you don't need a try/catch around a whole page.
+- `src/config/nav.ts`: the sidebar's first section, the home row (`homeNav`) and hand-written pages (`customNav`), above the generated "Data" pages.
+- `src/components/shell-overlay.tsx`: persistent floating overlay mounted inside the signed-in shell (defaults to `null`). Mount floating widgets like an AI chat popover here instead of editing `app-shell.tsx` or the layouts.
+- `src/graphql/sdk/{auth,app}`: the generated SDK. Never edit it; run `pnpm codegen` after a schema change.
+- `.constructive/`: `app-spec.json` (the AppSpec the app was built from), `meta.json` (the database's `_meta` at the last build) and `gen-state.json` (what the generator last wrote; don't edit it).
 
-## Organizations in the URL
+## Generated files
 
-With `ui.workspace` in the AppSpec (`src/config/scopes.ts` has a `workspace` scope), the URL names the active organization: every signed-in page lives under `/<orgId>/` (`/<orgId>/deals`, `/<orgId>/deals/view/?id=<id>`), and the personal workspace's id is the user's own id. The workspace switcher navigates to another organization; it never keeps the choice in memory alone.
+- For photos or attachments on a record, ask the desktop agent for AppSpec fields with `type: "image"` or `type: "file"`; don't substitute a URL field. The generated control uploads into the column's tenant storage and the record view shows the image or a download link. Don't install a separate dropzone for a generated form. The app reads the separate storage API from the endpoints embedded in its project entry, never by rewriting another host.
 
-- Keep writing app paths (`/deals`, `/<slug>`) in links, `customNav` and `useAppNavigate()`: `RouterLink` and `useAppNavigate()` from `src/components/router-adapter.tsx` add the current organization, and `useAppPathname()` returns the path under it. Never build an `<a href>` or `window.location` URL by hand for an in-app page; it drops the organization.
-- Read the organization with `useAppOrgId()`. Records whose AppSpec default is `"$scope:org"` and the filtered lists follow it already.
-- A path without an organization (`/`, an old `/deals` link) opens under the last organization the user had, else their personal workspace. Deep links need the site's SPA fallback, which the desktop's Deploy turns on.
+A generated file starts with `// @generated by gen:resources — delete this line to take ownership (body sha256:…)`. `pnpm gen:resources --meta <meta.json> [--spec <app-spec.json>]` rewrites a file only while that line is there, and removes generated files of tables that no longer exist. To customize a generated file by hand, delete that first line, then edit; the generator will leave it alone from then on. If you forget and edit below the line, the hash no longer matches: the generator leaves the file alone and lists it under `files.modified`, but the file stops following the database until you take it over. Prefer small edits to the resource config over replacing a page.
 
-## Commands
+## Change this app
 
-- `pnpm dev`: Vite dev server
-- `pnpm lint:types`: TypeScript check (`tsc --noEmit`)
-- `pnpm codegen`: Regenerate typed auth + app GraphQL SDKs
-- `pnpm gen:resources --meta .constructive/meta.json --spec .constructive/app-spec.json`: Regenerate resource configs, dashboard, and TanStack routes (`--emitter tanstack`)
-- `pnpm build`: Production static build into `dist/` (with per-route `<route>/index.html` and `404.html` stubs for Constructive static site hosting)
+- **Data model or generated screens** (a new table, column or link; labels, select options, list columns, form order, sidebar order, dashboard tiles): these come from the AppSpec, not the code. The desktop writes `.constructive/app-spec.json` from the live database, so don't edit it: ask the desktop agent, which calls `plan_app` with the changed spec. `plan_app` applies only the difference to the database (a curated blueprint grows through `backend.extend`), then runs codegen and the generator. Don't change the database schema from inside the app.
+- **Code** (a custom page, a domain block, the home screen, a config you own): edit files you own, run `pnpm lint:types`, then check the screen in `pnpm dev`.
+- **Re-running the generator** is safe: `pnpm gen:resources --meta .constructive/meta.json --spec .constructive/app-spec.json` (`--dry-run` prints the summary without writing). It adds the files of new tables, rewrites untouched generated files, deletes untouched files of tables that are gone, and never touches `src/config/nav.ts` or a file you own. Run `pnpm codegen` first when the schema changed. Then read `hints` in the summary: each names a file you own or edited that misses something new, e.g. "src/pages/dashboard.tsx is yours; add the new resource donations to it by hand if needed". A hint shows once, on the run that brings the change.
+- **Never edit a `@generated` file in place.** Delete its first line, so the file is yours, then edit it.
+
+## Teams, organizations and access (opt-in, from the AppSpec)
+
+People who sign up to the app may work alone or in teams. The database models a team as a membership scope: `app` (everyone who uses the app), `org` (an organization) and any entity type a blueprint adds (`data_room`, `team`, …). Each has members, invitations, profiles and capabilities, and row-level security decides what each member sees. These screens come from the AppSpec, like the rest, and only when it asks for them:
+
+- `ui.workspace: { "scope": "org" }`: a switcher in the sidebar between the user's personal workspace and the organizations they belong to, with "New organization" for users the app lets create one. A field whose hint is `"default": "$scope:org"` is filled with the active workspace on create, and lists show the active workspace's records only.
+- `ui.access: ["app", "org"]`: an Access page. `app` manages who may use the app (approving sign-ups when the app approves new members by hand); `org` manages the active organization's members, invitations and profiles.
+- `ui.resources.<entity table>.panels: { "scope": "data_room", "show": ["members", "files"] }`: the entity's people and files on its record page, for an entity type's table (a data room's members and documents).
+- Any of these also shows the invitations waiting for the signed-in user on the dashboard, accepted in the app.
+
+**The URL names the organization.** With `ui.workspace`, every signed-in page lives under the active workspace's id: `/<orgId>/`, `/<orgId>/deals`, `/<orgId>/deals/view/?id=<id>`. The personal workspace's id is the user's own id. The switcher navigates to another organization, so a link, the back button, a reload and a second tab each keep their organization. Never keep the active organization in React state or storage of your own.
+
+- Keep writing app paths (`/deals`, `/<slug>`) in links, `customNav`, `customPages` and navigation. `RouterLink` and `useAppNavigate()` from `@/components/router-adapter` add the current organization, and `useAppPathname()` returns the path under it. Never build an `<a href>` or a `window.location` URL by hand for a page of the app: it drops the organization.
+- `useAppOrgId()` returns the organization the URL names. Records whose hint is `"$scope:org"` and the filtered lists follow it already.
+- A path without an organization (`/`, an old `/deals` link) opens under the last organization the user had, else their personal workspace.
+
+The screens come from the `scope-panels` and `workspace-switcher` blocks under `src/blocks/scope-access/`, wired in `src/components/scope-features.tsx`, `src/components/entity-panels.tsx` and `src/pages/access.tsx`. Every signed-in page is behind `src/components/approval-gate.tsx`: a member the app hasn't approved yet sees why instead of screens that would refuse every write.
+
+## Add a custom page
+
+For a view the resources don't cover (a calendar, a report, a staffing board), add a page file, its route and one sidebar entry. Never open or edit `src/components/app-shell.tsx`, the layouts (`src/layouts/`), `src/main.tsx` or generated files, and don't open the kit, block or SDK sources to learn them: everything you need is below and in each item's docs. Placeholders: `<model>` is the ORM accessor from `src/resources/<resource>.ts` (`ormSource(db.<model>, …)`), `<resource>` its registry name, `<binding>` the name that file exports (`work-orders` exports `workOrders`), `<queryAll>` the plural key `findMany` returns, `<FIELD>` a field in CONSTANT_CASE.
+
+**1. The page** `src/pages/<slug>.tsx`, a default export. Every page in `customPages` is behind sign-in and inside the shell. Put a record's id in the query string (`/<slug>/?id=<id>`) and read it with `useAppSearchParams().get('id')` from `@/components/router-adapter`, as the generated record pages do. A path segment of your own such as `/<slug>/$id` is not supported.
+
+```tsx
+import { useQuery } from '@tanstack/react-query';
+import { CalendarDaysIcon, InboxIcon } from 'lucide-react';
+
+import { db } from '@/lib/graphql/db';
+import { AppErrorState } from '@/components/app-error';
+import { DashboardGrid, StatTile } from '@/components/ui/dashboard-tiles';
+import { EmptyState, TableSurface, tableHeadClass, tableRowClass, ViewFrame } from '@/components/ui/workspace-kit';
+
+export default function UpcomingPage() {
+	const { data, isPending, error, refetch } = useQuery({
+		// Under resource-kit's key for the resource, so creates and edits there refresh this view.
+		queryKey: ['resource-kit', '<resource>', 'upcoming'],
+		queryFn: () =>
+			db.<model>
+				.findMany({
+					select: { id: true, <field>: true, <relation>: { select: { <labelField>: true } } },
+					where: { <field>: { greaterThanOrEqualTo: new Date().toISOString() } },
+					orderBy: ['<FIELD>_ASC'],
+					first: 50,
+				})
+				.unwrap(),
+	});
+	const rows = data?.<queryAll>.nodes ?? [];
+	return (
+		<ViewFrame icon={CalendarDaysIcon} title='Upcoming'>
+			{error ? (
+				<AppErrorState error={error} retry={() => void refetch()} />
+			) : (
+				<>
+					<DashboardGrid>
+						<StatTile label='Upcoming' value={data?.<queryAll>.totalCount ?? 0} loading={isPending} />
+					</DashboardGrid>
+					{!isPending && rows.length === 0 ? (
+						<EmptyState icon={InboxIcon} title='Nothing upcoming' />
+					) : (
+						<TableSurface>
+							<thead className={tableHeadClass}>
+								<tr><th>When</th><th>Where</th></tr>
+							</thead>
+							<tbody>
+								{rows.map((row) => (
+									<tr key={row.id} className={tableRowClass}>
+										<td>{row.<field> ? new Date(row.<field>).toLocaleString() : '—'}</td>
+										<td>{row.<relation>?.<labelField> ?? '—'}</td>
+									</tr>
+								))}
+							</tbody>
+						</TableSurface>
+					)}
+				</>
+			)}
+		</ViewFrame>
+	);
+}
+```
+
+**2. The route:** append the page to `customPages` in `src/routes.custom.tsx`. Write its path as a string literal: the desktop reads the paths from this file to check every page.
+
+```ts
+import UpcomingPage from '@/pages/upcoming';
+
+export const customPages: CustomPage[] = [{ path: '/<slug>', component: UpcomingPage }];
+```
+
+**3. The sidebar:** append one entry to `customNav` in `src/config/nav.ts`. The shell lists these right below home, above the generated "Data" pages.
+
+```ts
+import { CalendarDaysIcon } from 'lucide-react';
+
+export const customNav: CustomNavEntry[] = [{ label: 'Upcoming', href: '/<slug>', icon: CalendarDaysIcon }];
+```
+
+**4. Reading and writing rows** with `db` from `@/lib/graphql/db` (it sends the session token):
+- `findMany({ select, where, orderBy, first, offset })` returns `{ <queryAll>: { nodes, totalCount, pageInfo } }`. `.unwrap()` throws on errors; `.execute()` returns `{ ok, data, errors }`.
+- `where` takes per-field operators (`equalTo`, `in`, `greaterThan`, `lessThanOrEqualTo`, `isNull`, `includesInsensitive` on text) plus `and`, `or`, `not`. `orderBy` takes `<FIELD>_ASC`/`_DESC`. Your editor's types list them all. Search and filter only on the fields the generated filter type lists: not every column is in it.
+- A related record's label: select the belongs-to object, `<relation>: { select: { <labelField>: true } }`, then read `row.<relation>?.<labelField>`. Has-many: `<children>: { select: { … }, first: 20 }`, then `.nodes`.
+- **The API caps a page at 1000 rows: `first` above 1000 fails the whole request** ("The requested page size is too large"). For whole tables, use `fetchAll`, which pages by cursor and returns every row, typed by your `select`:
+  `const rows = await fetchAll((page) => db.<model>.findMany({ select: { id: true }, where, ...page }));` (import from `@/lib/graphql/fetch-all`).
+- A view shows one state at a time. When a query fails, show only `<AppErrorState error={error} retry={() => void refetch()} />` (from `@/components/app-error`) in place of the view's content, as the example does: never zeros, an empty state or skeletons next to the error.
+- Show a failed write with `describeError(error)` (from `@/lib/graphql/errors`), never `error.message`: it turns an unavailable database, a screen the database changed under, or an ended session into one sentence, and keeps the server's text for the rest. React Query doesn't retry those three.
+- Writes: `db.<model>.create({ data, select: { id: true } })`, `.update({ where: { id }, data, select: { id: true } })` and `.delete({ where: { id }, select: { id: true } })`, each with `.unwrap()`. Then `queryClient.invalidateQueries({ queryKey: ['resource-kit', '<resource>'] })` (from `useQueryClient()`).
+- Show a field the way the generated screens do with `FieldValue` from `@/components/ui/resource-kit` and the resource's config: `import { <binding> } from '@/resources/<resource>';`, then `<FieldValue resource={<binding>} field={<binding>.fields.<field>} row={row} />`. A select or enum column then shows its option's label and tone ("Scheduled", not "scheduled"). Never print the raw value or write your own label or tone map. For a belongs-to field, select the related record's id and label in your query (`<relation>: { select: { id: true, <labelField>: true } }`) and pass them, or the field shows as empty: `relation={row.<relation> ? { id: row.<relation>.id, label: row.<relation>.<labelField> ?? null } : null}`. It works on any page in `customPages`, whose layout provides the kit's context.
+- Show dates and times in the user's locale and time zone, as the kit's formatters do: `new Date(value).toLocaleString()` (or `dateFormat` from `@/lib/intl`), never the raw ISO string. A date-only value (`2026-10-19`) is a calendar day, so format it with `timeZone: 'UTC'`, or it shows as the day before west of UTC.
+- The signed-in user's id: `currentUserId()` from `@/lib/auth/token-manager`.
+- JSON columns are typed as objects. To write an array to one, cast it: `<jsonField>: [{ type: 'text', text }] as unknown as Record<string, unknown>`.
+
+**5. Building blocks** (props in braces). For any item's full API, run `pnpm dlx shadcn@4.13.1 view @constructive/<item>` and read its `docs`; don't open the kit's source.
+- `@/components/ui/workspace-kit`:
+  - **Views:**
+    - `ViewFrame {icon, title, actions?, maxWidth?}`: the page frame, a 48px header over a scrolling column. Use one per page.
+    - `SectionHeading {title, description?, actions?}`.
+    - `SearchField {label, value, onChange}`.
+    - `FilterGroup {label, value, options: {value, label, count?}[], onChange}`: filter pills.
+    - `Segmented {label, value, options: {value, label}[], onChange}`.
+    - `TooltipIconButton {label}`.
+  - **Surfaces:**
+    - `Panel {title?, description?, actions?, footer?}`: a card section.
+    - `TableSurface {minWidth?}`: a table card. Put `tableHeadClass` on `<thead>` and `tableRowClass` on each `<tr>`.
+    - `EmptyState {icon, title, description?, action?}`.
+    - `KeyValueList {items: {label, value}[]}`.
+    - `ToneBadge {tone}`, where tone is neutral, primary, info, success, warning, danger, violet or amber.
+    - `MiddleTruncate {text, tail?}`.
+    - Also `StatusBadge`, `IconTile` and `Bezel`.
+  - **Helpers:** `formatCount`, `plural`, `nameList`, `focusRingClass`. For diagrams, the canvas pieces (`useCanvasViewport`, `CanvasSurface`, `NodeShell`, `CanvasWire`).
+  - **Shell and nav** (`WorkspaceShell`, `SidebarFrame`, `NavSection`, `NavRow`) already frame the app in `app-shell.tsx`. Add pages through `customNav` instead.
+- `@/components/ui/dashboard-tiles`:
+  - `DashboardGrid` lays tiles out in 1–4 columns.
+  - `StatTile {label, value, hint?, href?, icon?, loading?}`.
+  - `ResourceCountTile {resource, label?, filters?}`.
+  - `RecentRecords {resource, title?, limit?, filters?, sort?}`.
+- `@/components/ui/resource-kit`: `ResourcePage {resource}` and `RecordDetail {resource, id}` are the generated screens. Embed them for a filtered copy of a list.
+- `@/components/ui/button`: `Button {variant?: default | outline | ghost | destructive, size?: sm | default}`.
+- The generated React Query hooks (`use<Model>Query`, `useCreate<Model>Mutation`) from `@sdk/app` work too.
+
+## Use a domain block
+
+For an app's primary screen (a chat, a board, a calendar), prefer a ready-made block from the `@constructive` registry over hand-built markup. The block draws; you feed it rows and handle its callbacks.
+
+1. **Find one:** the desktop's `search_blocks` tool, or `pnpm dlx shadcn@4.13.1 search @constructive -q "<words>"`. Search for every primary screen, boards, pipelines and schedules included, and compose from the pieces in "Add a custom page" only when nothing fits.
+2. **Read its API:** `pnpm dlx shadcn@4.13.1 view @constructive/<name>` prints the item; its `docs` field lists the components and props. Don't open the block's or the kit's sources to learn them.
+3. **Install:** `pnpm dlx shadcn@4.13.1 add @constructive/<name>`. Never add `--overwrite`: it replaces files you may have edited under `src/components/ui/`.
+4. **Wire it to data** with `db`, react-query and `fetchAll`. Map rows to the block's props, and call a mutation from its callback, then invalidate. For example, a parent row and its children feeding a presentational list with a submit callback:
+
+```tsx
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
+import { db } from '@/lib/graphql/db';
+import { fetchAll } from '@/lib/graphql/fetch-all';
+
+export function ChildList({ parentId }: { parentId: string }) {
+	const queryClient = useQueryClient();
+	const { data: rows = [] } = useQuery({
+		queryKey: ['resource-kit', '<child resource>', 'of', parentId],
+		queryFn: () =>
+			fetchAll((page) =>
+				db.<child>.findMany({ select: { id: true, <field>: true }, where: { <parentKey>: { equalTo: parentId } }, orderBy: ['CREATED_AT_ASC'], ...page }),
+			),
+	});
+	const add = useMutation({
+		mutationFn: (text: string) => db.<child>.create({ data: { <parentKey>: parentId, <field>: text }, select: { id: true } }).unwrap(),
+		onSuccess: () => queryClient.invalidateQueries({ queryKey: ['resource-kit', '<child resource>'] }),
+	});
+	// Replace the markup with the block's components, passing `rows` and `add.mutate` to its props.
+	return <ul>{rows.map((row) => <li key={row.id}>{row.<field>}</li>)}<li><button onClick={() => add.mutate('New')}>Add</button></li></ul>;
+}
+```
+
+5. **Make it the home page.** When the block is what the app is for (conversations in an agent app, a board in a task app), it is the screen people land on:
+   - Delete the first line (`// @generated …`) of `src/pages/dashboard.tsx`, so the generator leaves it alone, and build the domain screen in that file, at `/`. Don't redirect: the home row stays marked as the current page only at `/`. A route of its own with a `customNav` entry is not enough, since people land on `/`.
+   - Rename the home row in `src/config/nav.ts`: `homeNav = { label: '<Screen name>', icon: <Icon> }`. Further domain screens go in `customNav`, right below it, so the domain screens come first in the sidebar.
+   - The generated table pages stay under "Data". For the old dashboard as a secondary page, copy the file to `src/pages/overview.tsx`, delete the copy's first line (`// @generated …`) too, add `{ path: '/overview', component: OverviewPage }` to `customPages` and `{ label: 'Overview', href: '/overview', icon: … }` to `customNav`. Otherwise drop it.
+
+## Add an AI chat (database assistant)
+
+When the user asks to "chat with our database" or "add an AI chat" to an app (rather than building a dedicated chat-first app), build a **compact floating popover pinned to the bottom-right corner** — never a full-page chat route and never a form asking for an Anthropic/OpenAI API key:
+
+1. **Mount in `src/components/shell-overlay.tsx`.** Render a small bottom-right launcher button (`fixed bottom-4 right-4 z-50`) that toggles a compact popover window (about `w-[380px] h-[520px]`, responsive on narrow viewports) so the assistant stays accessible on every signed-in screen without editing `app-shell.tsx` or `layout.tsx`.
+2. **Back it with the Constructive agent module.** Persist conversations in `agent_thread` / `agent_message` (or `org_agent_thread` / `org_agent_message` on org-scoped blueprints) registered via `agent_module` on the database, and load existing threads and messages through `db` (typed SDK), never local-only state. If the server returns `404 Agent module not provisioned for this database`, surface that clearly instead of falling back to local state or direct provider calls.
+3. **Route inference through the Constructive agentic server.** Derive the API origin from `runtimeConfig.appEndpoint.replace(/\/graphql\/?$/, '')` and authenticate with `Authorization: Bearer ${TokenManager.read().token?.accessToken}`. Never call `api.anthropic.com`, `api.openai.com`, or any external LLM provider from the browser, and never render an API-key input.
+4. **Select org vs personal billing context automatically.** Read the active workspace with `useWorkspaceOrNull()` from `@/blocks/scope-access/workspace`:
+
+```ts
+const workspace = useWorkspaceOrNull();
+const active = workspace?.active;
+const orgId = active && !active.personal ? active.id : null;
+const apiOrigin = runtimeConfig.appEndpoint.replace(/\/graphql\/?$/, '');
+const threadsBase = orgId ? `${apiOrigin}/v1/orgs/${orgId}/threads` : `${apiOrigin}/v1/threads`;
+
+// Create a thread: POST ${threadsBase} -> { id, mode, model, status, created_at }
+// Stream a reply:  POST ${threadsBase}/${threadId}/messages
+//   body: { messages: [{ role: 'user', content }], stream: true }
+//   SSE:  data: {"choices":[{"delta":{"content":"..."}}]} ... data: [DONE]
+```
+
+- When `orgId` is set, threads, RLS, quota checks, and Constructive inference billing attach to that organization; when `orgId` is `null`, they attach to the user's personal account.
+- Show the active billing context (`active.name` vs `Personal`) in the popover header, switch/reload threads when `orgId` changes, and surface HTTP `429` (`Token quota exceeded`) as a clear billing/quota notice.
+
+## Adding UI
+
+The blocks registry is configured in `components.json`. Add an item with:
+
+```bash
+pnpm dlx shadcn@4.13.1 add @constructive/<item>
+pnpm dlx shadcn@4.13.1 search @constructive --query "<what you need>"
+```
+
+## Checks
+
+- `pnpm lint:types`: type-check. Run it after every change.
+- `pnpm dev`: dev server on `$PORT`.
+- `pnpm build`: the static single-page app in `dist/`, what Deploy publishes.
+- Link the project before `pnpm codegen` or `pnpm build`. The build reads the project id from `.constructive/project.json`, follows it to the project entry in the shared store's `projects.json`, then reads the endpoints embedded in that entry's apis item for the network. A test setup supplies these with `CONSTRUCTIVE_STASH_DIR` and `CONSTRUCTIVE_NETWORK`.
+
+## Keep
+
+- The token storage keys in `src/lib/auth/token-manager.ts`: the desktop signs the owner in through them.
+- The `data-app-error` attribute on the error states (`src/components/app-error.tsx`, `src/pages/not-found.tsx`): the desktop's render check fails a page that shows one.
+- The project's `.constructive/project.json` holds only its project id and local config. Its database links and their endpoints live in the shared store (`~/.constructive/config/projects.json`): each apis item embeds the endpoints of its database, never in the project. The build reads those endpoints into `node_modules/.cache/constructive/endpoints.json`; `CONSTRUCTIVE_NETWORK` selects the network. Don't hard-code URLs or add an endpoints file.
+- The routes the database's emails link to, with the query parameters they read: `/verify-email` (`email_id`, `verification_token`), `/reset-password` (`role_id`, `reset_token`), `/register` (`invite_token`, `email`, `type`), `/forgot-password` and `/login`. Moving or deleting one breaks the link in that email.
