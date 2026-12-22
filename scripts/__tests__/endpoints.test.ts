@@ -489,7 +489,7 @@ describe('the build endpoints', () => {
 		makeProject(root);
 		const endpoints = [
 			...endpointsFixture(),
-			{ name: 'agentic', url: 'https://agentic.endpoints-fixture.invalid/' },
+			{ name: 'agentic', kind: 'rest', url: 'https://agentic.endpoints-fixture.invalid/' },
 		];
 		writeProjectsFixture(root, projectStoreFixture([projectApiFixture(ENDPOINTS_FIXTURE_NETWORK, endpoints)]));
 		writeSettingsFixture(root);
