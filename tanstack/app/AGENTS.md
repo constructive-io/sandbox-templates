@@ -243,6 +243,14 @@ pnpm dlx shadcn@4.13.1 add @constructive/<item>
 pnpm dlx shadcn@4.13.1 search @constructive --query "<what you need>"
 ```
 
+## Sites and deploy
+
+- **Account site**: every database starts with one locked site (`isLocked: true`), named after the database. It serves the database's auth pages and is the origin its emails link to. It has no bucket; never upload app files to it or delete it.
+- **App site**: `constructive app deploy` publishes this app to a separate site with its own bucket and hostname. It creates that site with `sitesProvisionStaticSite` on the first deploy and reuses it afterwards.
+- **Repairing auth pages**: the generated `sitesEnsureAuthRoutes` mutation (input `siteId`) adds back the auth routes a site is missing and leaves existing ones alone. `platformSitesEnsureAuthRoutes` does the same for the platform's own sites. Both need permission to manage sites; call them through the generated SDK or CLI, never handwritten GraphQL.
+- **`constructive app apply --spec @app-spec.json`** builds the app from an AppSpec: database, schema, sample rows (when an app owner is signed in), generated SDK and screens. It does not deploy.
+- **`constructive app seed`** inserts only the AppSpec's sample rows, using the app owner sign-in from `constructive app login`. It skips tables that already have rows.
+
 ## Checks
 
 - `pnpm lint:types`: type-check. Run it after every change.
