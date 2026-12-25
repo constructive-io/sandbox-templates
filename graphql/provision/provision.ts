@@ -27,16 +27,7 @@ interface ProvisionResult {
   relations: string[];
 }
 
-// ---------------------------------------------------------------------------
-// Internal compatibility shim for granteeName vs roleName
-// ---------------------------------------------------------------------------
-// Some SDK versions use `roleName` while others use `granteeName` for grant
-// targets in secureTableProvision. This shim tries the standard API first,
-// then falls back to the low-level ORM if the field name is rejected.
-// Consumers of this template never see this — they just provide
-// grantRoles/grantPrivileges in their config.
-// ---------------------------------------------------------------------------
-async function createSecuredTableWithShim(
+async function createSecuredTable(
   apiClient: ReturnType<typeof platform.createClient>,
   databaseId: string,
   tableDef: typeof config.tables[number],
@@ -48,119 +39,31 @@ async function createSecuredTableWithShim(
     membership_type: 2,
   };
 
-  try {
-    // Standard API path
-    const res = await apiClient.secureTableProvision.create({
+  const res = await apiClient.secureTableProvision.create({
+    data: {
+      databaseId,
+      tableName: tableDef.name,
+      nodes: { [tableDef.nodeType]: { useRls: true, grants: { grantRoles: tableDef.grantRoles, grantPrivileges: grantPrivileges }, policies: { policyType: tableDef.policyType, permissive: true, data: policyData } } },
+    } as any,
+    select: { id: true, tableId: true, outFields: true, tableName: true } as any,
+  }).execute();
+
+  const provision = (res as any).createSecureTableProvision.secureTableProvision;
+  const tableId = provision.tableId;
+
+  // Compose additional modules (e.g., DataTimestamps)
+  for (const comp of tableDef.compose ?? []) {
+    await apiClient.secureTableProvision.create({
       data: {
         databaseId,
-        tableName: tableDef.name,
-        nodes: { [tableDef.nodeType]: { useRls: true, grants: { grantRoles: tableDef.grantRoles, grantPrivileges: grantPrivileges }, policies: { policyType: tableDef.policyType, permissive: true, data: policyData } } },
-      } as any,
-      select: { id: true, tableId: true, outFields: true, tableName: true } as any,
-    }).execute();
-
-    const provision = (res as any).createSecureTableProvision.secureTableProvision;
-    const tableId = provision.tableId;
-
-    // Compose additional modules (e.g., DataTimestamps)
-    for (const comp of tableDef.compose ?? []) {
-      await apiClient.secureTableProvision.create({
-        data: {
-          databaseId,
-          tableId,
-          nodes: { [comp.nodeType]: { include_id: false, ...(comp.nodeData ?? {}) } } as any,
-        } as any,
-        select: { id: true } as any,
-      }).execute();
-    }
-
-    return { name: tableDef.name, tableId };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : String(err);
-
-    // Compatibility fallback: if roleName/granteeName field mismatch
-    if (message.includes('roleName') || message.includes('granteeName')) {
-      console.warn(`  Compatibility shim active for table "${tableDef.name}" — retrying with adjusted field names`);
-
-      // Use low-level ORM path: create table, grants, and policies separately
-      // 1. Create table with fields only (no grants/policies)
-      const res = await apiClient.secureTableProvision.create({
-        data: {
-          databaseId,
-          tableName: tableDef.name,
-          nodes: { [tableDef.nodeType]: { useRls: true } } as any,
-        } as any,
-        select: { id: true, tableId: true, outFields: true } as any,
-      }).execute();
-
-      const provision = (res as any).createSecureTableProvision.secureTableProvision;
-      const tableId = provision.tableId;
-
-      // 2. Create grants using low-level tableGrant (tries both field names)
-      for (const [priv, scope] of tableDef.grantPrivileges) {
-        for (const role of tableDef.grantRoles) {
-          const grantData: Record<string, unknown> = {
-            tableId,
-            privilege: priv,
-          };
-          // Try granteeName first, fall back to roleName
-          try {
-            grantData.granteeName = role;
-            await apiClient.tableGrant.create({
-              data: grantData as any,
-              select: { id: true } as any,
-            }).execute();
-          } catch {
-            delete grantData.granteeName;
-            grantData.roleName = role;
-            await apiClient.tableGrant.create({
-              data: grantData as any,
-              select: { id: true } as any,
-            }).execute();
-          }
-        }
-      }
-
-      // 3. Create policy (tries both field names)
-      const policyBase: Record<string, unknown> = {
         tableId,
-        privilege: 'all',
-        permissive: true,
-        policyType: tableDef.policyType,
-        data: policyData,
-      };
-      try {
-        policyBase.granteeName = 'authenticated';
-        await apiClient.policy.create({
-          data: policyBase as any,
-          select: { id: true } as any,
-        }).execute();
-      } catch {
-        delete policyBase.granteeName;
-        policyBase.roleName = 'authenticated';
-        await apiClient.policy.create({
-          data: policyBase as any,
-          select: { id: true } as any,
-        }).execute();
-      }
-
-      // 4. Compose additional modules
-      for (const comp of tableDef.compose ?? []) {
-        await apiClient.secureTableProvision.create({
-          data: {
-            databaseId,
-            tableId,
-            nodes: { [comp.nodeType]: { include_id: false, ...(comp.nodeData ?? {}) } } as any,
-          } as any,
-          select: { id: true } as any,
-        }).execute();
-      }
-
-      return { name: tableDef.name, tableId };
-    }
-
-    throw err;
+        nodes: { [comp.nodeType]: { include_id: false, ...(comp.nodeData ?? {}) } } as any,
+      } as any,
+      select: { id: true } as any,
+    }).execute();
   }
+
+  return { name: tableDef.name, tableId };
 }
 
 async function main(): Promise<void> {
@@ -340,7 +243,7 @@ async function main(): Promise<void> {
 
   for (const tableDef of config.tables) {
     try {
-      const tableResult = await createSecuredTableWithShim(apiDb, databaseId, tableDef);
+      const tableResult = await createSecuredTable(apiDb, databaseId, tableDef);
       createdTables.push(tableResult);
       console.log(`  Created table: ${tableResult.name} (id=${tableResult.tableId})`);
     } catch (err: unknown) {
