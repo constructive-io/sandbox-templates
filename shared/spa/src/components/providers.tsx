@@ -1,7 +1,9 @@
 import * as React from 'react';
+import { ConstructiveClientProvider as AppClientProvider } from '@sdk/app';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { configureSdk } from '@/lib/graphql/configure-sdk';
+import { db } from '@/lib/graphql/db';
 import { isRetryable } from '@/lib/graphql/errors';
 import { ThemeProvider } from '@/components/theme-provider';
 
@@ -16,7 +18,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
 	);
 	return (
 		<ThemeProvider>
-			<QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+			<QueryClientProvider client={queryClient}>
+				<AppClientProvider client={db}>{children}</AppClientProvider>
+			</QueryClientProvider>
 		</ThemeProvider>
 	);
 }

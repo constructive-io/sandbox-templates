@@ -200,8 +200,42 @@ export function ChildList({ parentId }: { parentId: string }) {
 When the user asks to "chat with our database", "add an AI chat", or add **semantic search / embeddings** to an app:
 
 - **Chat UI shape:** Unless building a dedicated chat-first app, build a **compact floating popover pinned to the bottom-right corner** in `src/components/shell-overlay.tsx` (`fixed bottom-4 right-4 z-50`, about `w-[380px] h-[520px]`, responsive on narrow viewports) so it stays accessible on every signed-in screen without editing `app-shell.tsx` or `layout.tsx`.
-- **RAG search for document / database Q&A (preferred when available):** When the generated SDK exposes `db.query.ragQuery` (from `graphile-llm` on `@hasChunks` / `SearchUnified` tables, e.g. `data_room` documents), call `db.query.ragQuery` directly so the backend embeds the question, searches chunks under RLS, and returns a grounded answer with `sources` — no `agent_module` or `/v1/threads` needed for document Q&A. When using multi-turn threads or tables without `@hasChunks`, retrieve relevant rows first via the typed SDK (`unifiedSearch`, `vectorEmbedding: { text }`, or `db.<model>.findMany`) and include that context in the message sent to the agentic server.
-- **Agent module (multi-turn conversations):** Persist multi-turn conversations in `agent_thread` / `agent_message` (or `org_agent_thread` / `org_agent_message` on org-scoped blueprints) registered via `agent_module` on the database, and load existing threads and messages through `db` (typed SDK), never local-only state. If `/v1/threads` returns `404 Agent module not provisioned for this database`, surface that clearly instead of falling back to local state or direct provider calls.
+- **Generated React Query hooks & RAG search (preferred when available):** `Providers` already mounts `@sdk/app`'s `<ConstructiveClientProvider client={db}>` alongside `QueryClientProvider`, so generated React Query hooks from `@sdk/app` work directly in any client component with no extra client setup. When the generated SDK exposes `useRagQueryQuery` / `fetchRagQueryQuery` (from `graphile-llm` on `@hasChunks` / `SearchUnified` tables, e.g. `data_room` documents), use those generated hooks directly so the backend embeds the question, searches chunks under RLS, and returns a grounded `answer` with `sources` (`content`, `similarity`, `tableName`, `parentId`, `artifactId`) — no `agent_module` or `/v1/threads` needed for document Q&A. Select `parentId` and `artifactId` on `sources` so citations link back to the source record/file (and `file.artifact(kind)` when resolving extracted file artifacts).
+
+```tsx
+import { useMutation } from '@tanstack/react-query';
+import { fetchRagQueryQuery, useRagQueryQuery } from '@sdk/app';
+
+// Event-driven chat turn (popover composer submit):
+const ask = useMutation({
+	mutationFn: (prompt: string) =>
+		fetchRagQueryQuery({
+			variables: { prompt, contextLimit: 5 },
+			selection: {
+				fields: {
+					answer: true,
+					tokensUsed: true,
+					sources: { select: { content: true, similarity: true, tableName: true, parentId: true, artifactId: true } },
+				},
+			},
+		}),
+});
+
+// Or declarative Q&A / cached lookup with the generated React Query hook:
+const { data, isFetching, error } = useRagQueryQuery({
+	variables: { prompt: submittedPrompt, contextLimit: 5 },
+	selection: {
+		fields: {
+			answer: true,
+			sources: { select: { content: true, similarity: true, tableName: true, parentId: true, artifactId: true } },
+		},
+	},
+	enabled: submittedPrompt.length > 0,
+});
+```
+
+- **Semantic search & embeddings:** Prefer the generated hooks and typed SDK over raw `fetch`: use `use<Model>sQuery` (or `db.<model>.findMany`) with `where: { unifiedSearch }` or `where: { vectorEmbedding: { text } }`, and `useEmbedTextQuery` / `fetchEmbedTextQuery` when `graphile-llm` is active. Only call `POST ${embedUrl}` directly when raw client-side embedding vectors are explicitly required without `graphile-llm`. When using multi-turn threads or tables without `@hasChunks`, retrieve relevant rows first via the generated hooks / typed SDK and include that context in the message sent to the agentic server.
+- **Agent module (multi-turn conversations):** Persist multi-turn conversations in `agent_thread` / `agent_message` (or `org_agent_thread` / `org_agent_message` on org-scoped blueprints) registered via `agent_module` on the database, and load existing threads and messages through the generated hooks (`useAgentThreadsQuery` / `useAgentMessagesQuery` or `useOrgAgentThreadsQuery` / `useOrgAgentMessagesQuery`) or `db`, never local-only state. If `/v1/threads` returns `404 Agent module not provisioned for this database`, surface that clearly instead of falling back to local state or direct provider calls.
 - **Agentic server endpoint (`runtimeConfig.agenticEndpoint`):** Route all browser AI chat and embedding requests through `runtimeConfig.agenticEndpoint` (from `@/lib/runtime/config`, plain typed per-environment JSON — never hardcode domains) with `Authorization: Bearer ${TokenManager.read().token?.accessToken}`. Never call `api.anthropic.com`, `api.openai.com`, or `generativelanguage.googleapis.com` from the browser, and never render an API-key input.
 - **Org vs personal billing context:** Read the active workspace with `useWorkspaceOrNull()` from `@/blocks/scope-access/workspace`:
 
