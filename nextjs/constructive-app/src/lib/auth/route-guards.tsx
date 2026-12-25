@@ -177,13 +177,3 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
 
 	return <>{children}</>;
 }
-
-// Legacy exports for backward compatibility (deprecated)
-export const ProtectedRoute = RouteGuard;
-export const GuestRoute = RouteGuard;
-export const RouteProtectionWrapper = RouteGuard;
-export const AuthenticationWrapper = RouteGuard;
-
-// Legacy utility functions for backward compatibility
-export const shouldProtectRoute = (pathname: string): boolean => getRouteAccessType(pathname) === 'protected';
-export const shouldBeGuestOnly = (pathname: string): boolean => getRouteAccessType(pathname) === 'guest-only';
