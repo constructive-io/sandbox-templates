@@ -168,6 +168,8 @@ export const customNav: CustomNavEntry[] = [{ label: 'Upcoming', href: '/<slug>'
 - `@/components/ui/button`: `Button {variant?: default | outline | ghost | destructive, size?: sm | default}`.
 - The generated React Query hooks (`use<Model>Query`, `useCreate<Model>Mutation`) from `@sdk/app` work too.
 
+**Page Context:** To tell the desktop agent what a page shows, import `PageContextScope` and `pageContext` from `@constructive-io/data/page-context` (requires `@constructive-io/data` 0.11.2+). Wrap the page in `<PageContextScope>` and spread `pageContext.*` helpers (e.g. `view`, `collection`, `record`, `field`, `action`) onto the matching elements. The helpers emit `data-page-context-*` attributes; leave `data-testid` for tests.
+
 ## Use a domain block
 
 For an app's primary screen (a chat, a board, a calendar), prefer a ready-made block from the `@constructive` registry over hand-built markup. The block draws; you feed it rows and handle its callbacks.
