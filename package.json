@@ -12,7 +12,7 @@
 		"unpack-template": "node --experimental-strip-types scripts/unpack-template.ts"
 	},
 	"devDependencies": {
-		"@constructive-io/data": "0.11.1",
+		"@constructive-io/data": "0.11.2",
 		"@constructive-io/pnpm-policy": "0.5.1",
 		"@constructive-io/pnpm-policy-graphile": "0.2.2",
 		"@types/node": "^24.10.1",
