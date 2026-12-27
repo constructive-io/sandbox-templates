@@ -28,7 +28,7 @@
     "typescript": "^5.8.0"
   },
   "dependencies": {
-    "@constructive-io/fetch": "^1.0.0",
+    "@constructive-io/fetch": "^1.2.3",
     "@constructive-io/sdk": "^0.23.1",
     "pg": "^8.13.0"
   }

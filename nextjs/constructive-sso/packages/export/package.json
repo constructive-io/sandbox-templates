@@ -8,7 +8,7 @@
     "build": "echo 'No build required'"
   },
   "dependencies": {
-    "@constructive-io/fetch": "^1.1.1",
+    "@constructive-io/fetch": "^1.2.3",
     "@constructive-io/node": "^0.10.12",
     "@pgpmjs/core": "^6.24.0",
     "@pgpmjs/export": "link:../../../../../constructive/pgpm/export/dist",
