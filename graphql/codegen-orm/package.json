@@ -28,7 +28,7 @@
   },
   "keywords": [],
   "devDependencies": {
-    "@constructive-io/graphql-codegen": "^4.45.1",
+    "@constructive-io/graphql-codegen": "^5.34.0",
     "@types/node": "^22.15.0",
     "copyfiles": "^2",
     "rimraf": "^5",
@@ -37,8 +37,8 @@
   },
   "dependencies": {
     "@0no-co/graphql.web": "^1.2.0",
-    "@constructive-io/graphql-query": "^3.26.1",
-    "@constructive-io/graphql-types": "^3.11.0",
+    "@constructive-io/graphql-query": "^4.30.1",
+    "@constructive-io/graphql-types": "^3.41.2",
     "gql-ast": "^3.10.0",
     "graphql": "^16.14.0"
   }

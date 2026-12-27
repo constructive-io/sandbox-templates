@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@constructive-io/fetch": "^1.1.1",
+    "@constructive-io/fetch": "^1.2.3",
     "@constructive-io/node": "^0.10.12",
     "dotenv": "^16.5.0",
     "pg": "^8.21.0"

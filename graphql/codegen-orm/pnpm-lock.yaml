@@ -12,11 +12,11 @@ importers:
         specifier: ^1.2.0
         version: 1.2.0(graphql@16.14.0)
       '@constructive-io/graphql-query':
-        specifier: ^3.26.1
-        version: 3.26.1(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(@types/node@22.19.19)(grafserv@1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(pg-sql2@5.0.1)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.1)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
+        specifier: ^4.30.1
+        version: 4.30.1(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(@types/node@22.19.19)(grafserv@1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(pg-sql2@5.0.2)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.2)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
       '@constructive-io/graphql-types':
-        specifier: ^3.11.0
-        version: 3.11.0
+        specifier: ^3.41.2
+        version: 3.41.2
       gql-ast:
         specifier: ^3.10.0
         version: 3.10.0
@@ -25,8 +25,8 @@ importers:
         version: 16.14.0
     devDependencies:
       '@constructive-io/graphql-codegen':
-        specifier: ^4.45.1
-        version: 4.45.1(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(grafserv@1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(pg-sql2@5.0.1)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.1)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
+        specifier: ^5.34.0
+        version: 5.34.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(@types/node@22.19.19)(grafserv@1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(pg-sql2@5.0.2)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.2)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
       '@types/node':
         specifier: ^22.15.0
         version: 22.19.19
@@ -45,6 +45,9 @@ importers:
 
 packages:
 
+  12factor-env@1.35.1:
+    resolution: {integrity: sha512-Gcf0/+wJTD1LliVixoxGZNDAF5MSR8u2DK/ovv/q1w2yCC4FYtD3DlJ7XY6mbIki5jY0s5je2pJOwvaANEvdHg==}
+
   '@0no-co/graphql.web@1.2.0':
     resolution: {integrity: sha512-/1iHy9TTr63gE1YcR5idjx8UREz1s0kFhydf3bBLCXyqjhkIc6igAzTOx3zPifCwFR87tsh/4Pa9cNts6d2otw==}
     peerDependencies:
@@ -52,6 +55,17 @@ packages:
     peerDependenciesMeta:
       graphql:
         optional: true
+
+  '@0no-co/graphql.web@1.3.4':
+    resolution: {integrity: sha512-imSwulOeDQodRy/olQmVEo2PiY6ntjkZ9eiGdw6lMYylh/tay9b7MusyJBmEnkL8GiKRKr6ltr+D42mY5bd8Bg==}
+    peerDependencies:
+      graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+    peerDependenciesMeta:
+      graphql:
+        optional: true
+
+  '@agentic-kit/metering@0.7.1':
+    resolution: {integrity: sha512-aKepjVNhqpT+HFueNg72oIkICFtnFvBydntZ9NbP/GO1z93qxMvxVOuB4qgNA/hzcAaPwjoWCboX02EBK/fnRg==}
 
   '@aws-crypto/crc32@5.2.0':
     resolution: {integrity: sha512-nLbCWqQNgUiwwtFsen1AdzAtvuLRsQS8rYgMuxCrdKf9kOssamGLuPwyTY9wyYblNr9+1XM8v6zoDTPPSIeANg==}
@@ -203,17 +217,20 @@ packages:
     resolution: {integrity: sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==}
     engines: {node: '>=6.9.0'}
 
-  '@constructive-io/bucket-provisioner@0.11.1':
-    resolution: {integrity: sha512-3euuilPE2rIsB1RLeLOLSHlWEnNYTfUSpP1PHIBJ8lLnIoAqs+FL2vcYr3ZP6hpuy0uDh5lCJr0AO4oCjN7NxQ==}
+  '@constructive-io/bucket-provisioner@0.34.2':
+    resolution: {integrity: sha512-RBMm2aElq9THbIRu1kOjXGNm6dQyrK8dWz9ylNRcJN8UZrFsXBzcEh0acBPlBDnjaIU1YLmPNWRzuGwnD6h2/g==}
 
-  '@constructive-io/content-type-stream@2.17.0':
-    resolution: {integrity: sha512-aSESj1qxK7YJCKfOSmcn7UYkW5PWG2pjLIw9Dy/W0P2wVj/k/K6sdHX3ypF040A7JzAQ3jwefbqCTDt7ivkVNQ==}
+  '@constructive-io/coerce@0.7.1':
+    resolution: {integrity: sha512-shkja0Pms1DlittcQ7HU/wrC3DhGgyP/WBEo5RJkcVQwpNf/P4NUvxqlWRwTp8bJ0dxdbtGNrNenN2gvqPhcdg==}
 
-  '@constructive-io/fetch@1.1.1':
-    resolution: {integrity: sha512-kpus6sqQwMUTBNpqYvSejG27HJXDucV+BQUNUg3T5U92Qy94Q6of7OhbovICteDMmgcRKCdc5S2e2pXnIY8L5A==}
+  '@constructive-io/errors@0.32.1':
+    resolution: {integrity: sha512-Vt84UuFcsPGuXwf1kR+E3gfqlbuzdu5i/MSm/ZHW0fQiIMgWs3nHBiJDKeLvCRBrQJvCTwJfmRWp0f/Sxi3OWw==}
 
-  '@constructive-io/graphql-codegen@4.45.1':
-    resolution: {integrity: sha512-G9qTV1Vof+c9boy89ij1ipFuzXLZMDzbWpUWJWHrWZ+5/1KsDxGkJ/8sRyJFI8VKlp5s+iVpU6zOu8iilkt/Pw==}
+  '@constructive-io/fetch@1.2.3':
+    resolution: {integrity: sha512-7Z84KX/dQCT8Ub4H5u6ZzO+g1DV7NsfWfrrU7ISdxQWkEmKMdgKEaR6SK7mZIL86EC22hDCTQPDh949+zsOwbw==}
+
+  '@constructive-io/graphql-codegen@5.34.0':
+    resolution: {integrity: sha512-Z1LNjY/KWKS3JHiiLqzHuhhXGx+jGph6sAcn5CMbkgkbkISkII9L2xVlQ+yQHWz4qd6Qq4Lq9TPwJoMr+mm7Yg==}
     hasBin: true
     peerDependencies:
       '@tanstack/react-query': ^5.0.0
@@ -224,40 +241,40 @@ packages:
       react:
         optional: true
 
-  '@constructive-io/graphql-env@3.12.0':
-    resolution: {integrity: sha512-5f60zB8Imgh+ulNC2IilCru271l6U1TjLkMKG7R02g+YSKtusIdw+yQ9eS+I6/ZDu9XoiKtWd3KrHK3j2vfnGQ==}
+  '@constructive-io/graphql-env@3.42.2':
+    resolution: {integrity: sha512-RkVgLSWGK5puh6elSAcA6diTFabB3P8fq00tTaSjWQrQqGEqLvyqlmqDoSgi0JUc2tULvvIE+ny8rFIaQSMMfQ==}
 
-  '@constructive-io/graphql-query@3.26.1':
-    resolution: {integrity: sha512-DNWAai39xAFNWfO+gHYCLMOyE+rWSml+sUpLUsJcZl/jrnpKyW+rpERGLG/4FU5dgt2lLNsffbxaFNQQ2Tiw+A==}
+  '@constructive-io/graphql-query@4.30.1':
+    resolution: {integrity: sha512-sbzUkLUCA5utyYPHoLlP3nqmu7SnEkocwAb4EvyJoqfeCL8xW4fp9AyAUlmTDqoj3rIu57jjOw0FgNXPQE/uCw==}
 
-  '@constructive-io/graphql-types@3.11.0':
-    resolution: {integrity: sha512-dILvtETSEtnN8TfuCKzs4GL03MGfvJEGm47waHDr1HgWWSqIMILGtYqe0pm6oJq7y+51L2exSLML1zPI8q3qYw==}
+  '@constructive-io/graphql-types@3.41.2':
+    resolution: {integrity: sha512-AKl1o+gyyO+5MDTwLOvA3JgudTkazQdgu2V3L9vKcQ7Fg9p52S9nS0gRsZQ28RFEJpnmdhTFWuYoBUBLFXipfg==}
 
-  '@constructive-io/s3-streamer@2.25.0':
-    resolution: {integrity: sha512-45NtDUBal59kpaOyDP93poBVCP+YO01/ZG7/2olEPwOj8mq4lE41Gi0DOmh0LnDs54iNxDnA6t/xxiM2WxgWGQ==}
+  '@constructive-io/llm-env@0.19.2':
+    resolution: {integrity: sha512-pY3d0o4G2q87YedjyyuxPsy1mDAMMwtXJ9gEUPhYSjgzq6Yu/7jVLtT9exEC6DC4lgd5/KpNeZ2Oim/NAte8Lg==}
 
-  '@constructive-io/s3-utils@2.17.1':
-    resolution: {integrity: sha512-5FL+VH1apjUCDGnOGzHEPLjpMpwoefSxxocP+78UqX5YGbMyEqPPwG9ZPYIt56QHHNd5SgZKVtrIH3jFTPYKog==}
+  '@constructive-io/s3-utils@2.36.1':
+    resolution: {integrity: sha512-y2P2+Y7X76/dsh0sRJ7+QUE1p8SB0+Eyv3PDgvDz80nU2Xf3vNEE4DJh9NZ7GFT8aadLpOQ+2PrV1UJqEHygMg==}
 
-  '@constructive-io/upload-names@2.16.0':
-    resolution: {integrity: sha512-fAtIKwGzxzxZAk+eKPX7RxBrIaA6lEXNWVmYi1mjE5YMdBA6i6aGjRInXcPrW/MRo7jMPispQhEqLPkL8rBEsA==}
+  '@constructive-io/upload-names@2.33.1':
+    resolution: {integrity: sha512-qvfLmVj4Jyy6xU04lqYppjEquLiQslOmK2xXm3GhphNarUlNLvGbb8Tm0j3XFXkw23j+DpQXLQMJqMBNd2IIaw==}
 
-  '@dataplan/json@1.0.0':
-    resolution: {integrity: sha512-mSBzlhKTZWeXYq/j8U+8/9sVToeVQW4TYfTaEwZvE6fFHJTIzBK38dgOPTN+Vp/Wk7iiRT+GYd8RWE6aMFpNDg==}
+  '@dataplan/json@1.0.2':
+    resolution: {integrity: sha512-bk2joNsWI3AVI949RpER3VBr59p1c1d/AHeg4XxPSMQE5NYfkb7Vv8L3l4TaIivewE2heduj6Fi3U53tAvny7Q==}
     engines: {node: '>=22'}
     peerDependencies:
       grafast: ^1.0.0-rc.8
 
-  '@dataplan/pg@1.0.3':
-    resolution: {integrity: sha512-DdgPF+Mg8KntTAC5lW/4w34s74NLCgBgpbw3+PtBhi2QC66acD7noVWZAgzUx/ATouLE9gUiKqHnva89vcNEjA==}
+  '@dataplan/pg@1.3.0':
+    resolution: {integrity: sha512-EEhoiHGyRlXCdrggrMW8laswB4PQ8Pa/53OOJUVNC9JKeLhCNHRMhHUVLpVOLUH0DUT07WtmiTvzNTrS0V+6hw==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@dataplan/json': ^1.0.0
-      grafast: ^1.0.2
+      '@dataplan/json': ^1.0.2
+      grafast: ^1.3.0
       graphile-config: ^1.0.0-rc.5
       graphql: ^16.9.0
       pg: ^8.7.1
-      pg-sql2: ^5.0.1
+      pg-sql2: ^5.0.2
     peerDependenciesMeta:
       pg:
         optional: true
@@ -449,8 +466,8 @@ packages:
     resolution: {integrity: sha512-aPu/oPWIsljTmlj58UNy95+JzXwHrClQA51bvfZUgj3l7kaUiwCCBYCFql2nSrMwdlFgexphs3faJbHiqsEDrw==}
     engines: {node: '>=10'}
 
-  '@graphile/lru@5.0.0':
-    resolution: {integrity: sha512-NeRBDdUd/l4H284HrYL2/wNHv/FmW5stAMPFAiBZanLHwq9J3suZTtyN5CwTxUFA/vgqzu0B1/9XtIEaJYEKig==}
+  '@graphile/lru@5.0.2':
+    resolution: {integrity: sha512-I/poggJeE6tUsIiATvJtBVzx7oRzfnK6hwVxSuR3Z9vNXW7WNxwbFuRshfiLEl+VYh034H9ZweCH+p7woc7lNw==}
     engines: {node: '>=22'}
 
   '@graphiql/plugin-doc-explorer@0.4.2':
@@ -500,8 +517,8 @@ packages:
       react: ^18 || ^19 || ^19.0.0-rc
       react-dom: ^18 || ^19 || ^19.0.0-rc
 
-  '@inquirerer/utils@3.3.7':
-    resolution: {integrity: sha512-L1M/fwb9VqbYQLorOWw2hgZk2LW4dZ4YsvIj3SJQWNPMmdcDDHDE2wkFK+KT/kh23aGUS7ISM/b0TIiyKeeQQA==}
+  '@inquirerer/utils@3.4.3':
+    resolution: {integrity: sha512-RbpopnhOwFpj+ksbtUgk9nTK9iixQNmOG3ZdsyqFztRCkBU6E1DGBz23nuYQ7Cege7/n2niiRh0nhp2p4/CSHQ==}
 
   '@internationalized/date@3.12.1':
     resolution: {integrity: sha512-6IedsVWXyq4P9Tj+TxuU8WGWM70hYLl12nbYU8jkikVpa6WXapFazPUcHUMDMoWftIDE2ILDkFFte6W2nFCkRQ==}
@@ -658,29 +675,62 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@pgpmjs/core@6.20.1':
-    resolution: {integrity: sha512-9PuYPMnum4FXFf9V0TVpUXqNaLE7AxKffe+kER4GrXoz6ueF//RbUN8hkUZO3pJvKq2Rz8r05ysEeTHq1XrpoA==}
+  '@pgpmjs/ast@0.18.2':
+    resolution: {integrity: sha512-Z0XvH0ljRLKQXirwjhzUMn69kkMDGpSNlqzWNpq7CnypxGZq/2qrTF98hsj+AOEapu6BSAm00zjN0Qzl6EK/Rw==}
 
-  '@pgpmjs/env@2.24.0':
-    resolution: {integrity: sha512-83o+SukQO02/DHsQclVpwm61QFiQPqQLliDZJX4fa+svtRoMLc1vC2B002WG8BpU29kbzpTe6mODNUX4im73Fg==}
+  '@pgpmjs/bundle@0.21.2':
+    resolution: {integrity: sha512-r2o7QSeBAt0LTspz5zQAQHzc97iQU8gYN9q4G3UXsKm+zAMWvzwUW3O0/z+DCaApiIay2WrmoKmFHneR2fxMug==}
 
-  '@pgpmjs/logger@2.11.0':
-    resolution: {integrity: sha512-OFZwb9d3/GqPvwJqtRhk+D6XrVOAi9WC6J7N13MxRVWCeCz8Sl1V19ff0FwGu7A2QQtQfnxpu48r9qeTv3EmYw==}
+  '@pgpmjs/core@7.38.2':
+    resolution: {integrity: sha512-xUPcc9BqgWMVzPBdywaxfgHu7zFClu6QFm3SHfPlD2dERHGsawy6tR5idyXnGKK8N/ku9v7v/aeAwJ0Y4JzDNA==}
 
-  '@pgpmjs/server-utils@3.12.0':
-    resolution: {integrity: sha512-pzJiUGXrMHbUJ1CHE0X8t+TLdCaG2aX77p3Wxjuib4rn88cgSz8wN/yHPgKofncZTMCmZaUh4ZdaUJp01AkT4w==}
+  '@pgpmjs/diff@0.12.2':
+    resolution: {integrity: sha512-iFQoAM/BFKE+hK5QD3devNiOTpwguLNMiYoT/O9llQ8k3jOQvWEWZd2cK6WRKFNQ9kxYAMoiPtQq8SnVd8XOYg==}
 
-  '@pgpmjs/types@2.28.0':
-    resolution: {integrity: sha512-XYCcWnxkIrZEHF2oxxtU1yMeMa4bfw5za5CsDnMx0uasdtG0Y5YwDqruuv0uzYdz0id927LMb6svE38vrmPTIg==}
+  '@pgpmjs/env@2.50.1':
+    resolution: {integrity: sha512-aXGnzu+2fkgMynSVDCDn8FcR3/ko+rhKCfK1d4gETQfQKkzSSK+XoEKkPidVEdEPOdaoOJawRGxVN3CeeD4GKw==}
 
-  '@pgsql/quotes@17.1.0':
-    resolution: {integrity: sha512-J/H+LcrENBpYgL45WW6aTjb5Yk4tX4+AmB2/k8KZa+Zh3wiCtqmNIag+HZz5HmWaF6EZK9ZGC95NBD1fs+rUvg==}
+  '@pgpmjs/logger@2.28.1':
+    resolution: {integrity: sha512-vRZL1Efu7ewxGXo6noDhuGpYV6o6NftNPdtzAIqqj8nznwXilgb23MQCfY3qagesMycBKgcWLoZyWq3akNO35g==}
 
-  '@pgsql/types@17.6.2':
-    resolution: {integrity: sha512-1UtbELdbqNdyOShhrVfSz3a1gDi0s9XXiQemx+6QqtsrXe62a6zOGU+vjb2GRfG5jeEokI1zBBcfD42enRv0Rw==}
+  '@pgpmjs/naming-spec@0.7.1':
+    resolution: {integrity: sha512-9zRaM9tCCj1DU+8M4U9IpL8qKSaQnMtGJr2MNm9nGTu9pgDcpGciRh6ul7YqrJFsK7aMiZN+/jhyUmm1HAnuHg==}
 
-  '@pgsql/utils@17.8.17':
-    resolution: {integrity: sha512-JAbRaKBdH0c6GbSgiepwdsis9AG9Kgz9sdmL5e+iBYFZRsFBGKoe1jnxJ0tAMjWYcLus2qeDN6gqQaPYtx1EOg==}
+  '@pgpmjs/server-utils@3.32.1':
+    resolution: {integrity: sha512-J1wjC0prw3h99XKy2EyJDpcn/5v1+7O808VUKQJ/8H+u4sMgTIjs1zngVzb10VCzyamjQQAk6+sxa4+mYOsaoQ==}
+
+  '@pgpmjs/slice@0.23.2':
+    resolution: {integrity: sha512-TTPPpfaFTPLpXoafVN1bxnslP/89OPjh8GnZQBT3cIPnXrENbF9fvtEc8H/0Zd7v+4LbAE172v6xPOIYyFlPew==}
+
+  '@pgpmjs/transform@0.34.2':
+    resolution: {integrity: sha512-xcxrGaESZVaDsJT0KnD8D846bvakfvCe4Fclkp3Pmoccvmh3ljkA9Kw+CESe4JM0BymIPkXDRcDLPY1Odn8jzg==}
+
+  '@pgpmjs/traverse@0.18.2':
+    resolution: {integrity: sha512-qE26zdAAbnOJLhTq4Hg0p5DNNYPac1nfIqZXy96NqIZBBk9GkdXy+NG29cTjPb97XVYuxAOw59fIf9ez5+eC4w==}
+
+  '@pgpmjs/types@2.60.1':
+    resolution: {integrity: sha512-QVcHYrO6MYyXwDO+YzZH6nrsSwfEun8kb7NyoutFD0udfO+4TYOpQSZSUvN7seKSy2meacMMshQ9hFwDmPwDAg==}
+
+  '@pgsql/quotes@18.2.7':
+    resolution: {integrity: sha512-XChWDlMX4VxrlfDcO78loHJre5fHDN+u14gUK9scvUX3ZqX7ZuCEqdulnBr/6MNBRkb764zBkXxKDtdkGur0wQ==}
+
+  '@pgsql/scripts@18.5.18':
+    resolution: {integrity: sha512-Xraju1vJrTO4Do6+sDUm7YMIPdbtdR8fyYzEFwFFCGXe2P2ePpG3cwoeK9fjcFbT6VtXqBtoUJvcin+esheb0w==}
+
+  '@pgsql/semantics@18.2.18':
+    resolution: {integrity: sha512-hP9cWHeLwCJXDZ4J0nED2Bdc5EDtzU/FkIQL8/7/dqNInS6miuB5Be2s83X+JsDB5aGAKGNYtyTXARdrC6BMWA==}
+
+  '@pgsql/transform@18.18.18':
+    resolution: {integrity: sha512-g5GBXg4mIaw35gXsKrRrIBvQ+f/CELAShNdPjG+5FHfR+lxWmkuebZnlLEhFh54kxnMeE5lMFgEIIjTI9qUqOw==}
+
+  '@pgsql/traverse@18.8.18':
+    resolution: {integrity: sha512-vJaxx5vWoXPYO4kJE+E5Onm1vOqblpdCt+EjJoQm2nUPeGJExSHuTuycDtX0fBSunqALtzZMEnXWJaYwrNzt0g==}
+
+  '@pgsql/types@18.0.0':
+    resolution: {integrity: sha512-jtAY4JU7jdVYZ/Vv3zlZqVP+FRWZokyCLKPPCnAApiaJAElpyyiMC3HRiquBu29kSrVs+rkqZD50SUIb/zyEGw==}
+
+  '@pgsql/utils@18.3.18':
+    resolution: {integrity: sha512-RH+6bCYKQo3g/dH8pAKF6ZNdKK5BoIwV+LUenZzVr8/YYZfmKzkqDnPslZO+PqpA6/COVIapQkcVdozctP2yAw==}
 
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
@@ -1046,6 +1096,9 @@ packages:
   '@smithy/core@3.24.4':
     resolution: {integrity: sha512-3UNRKEyQyAgVgM0LGlerCLm+ChZWZ1GPfde+jBEW6bm6bSBGU1p0EbblaUV3unbhwvidjLA5Zs3sOs7mnZwvAw==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.3.4':
     resolution: {integrity: sha512-vKW0MEFRU4Y3MkVZUkpJm+g9qyPGLCXhc0YLggUdSdBB4g7IaSSsCE75P9rBXyWHrXY1UYSQUl8/DwsTR7QciA==}
@@ -1103,6 +1156,9 @@ packages:
   '@types/semver@7.7.1':
     resolution: {integrity: sha512-FmgJfu+MOcQ370SD0ev7EI8TlCAfKYU+B4m5T3yXc1CiRN94g/SZPtsCkk506aUDtlMnFZvasDwHHUcZUEaYuA==}
 
+  accept-language-parser@1.5.0:
+    resolution: {integrity: sha512-QhyTbMLYo0BBGg1aWbeMG4ekWtds/31BrEU+DONOg/7ax23vxpL03Pb7/zBmha2v7vdD3AyzZVWBVGEZxKOXWw==}
+
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
     engines: {node: '>= 0.6'}
@@ -1126,8 +1182,8 @@ packages:
     resolution: {integrity: sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==}
     engines: {node: '>=12'}
 
-  appstash@0.7.0:
-    resolution: {integrity: sha512-UExc8kEseReJRbllAkQ/qeW+jHb4iVFR8bLfggSLvSO7LwiVjQWfnQxN+ToLkVBKqMbIENrLUTvynMSEC73xUg==}
+  appstash@0.11.0:
+    resolution: {integrity: sha512-q5gPP/TL8LPJvZ3zanErFHZL8Miv1ibROpyWvSnQBqoA/2NFaM7XAnGaEyOauQqa4GEQlZCSlRCFaRf4LOureQ==}
 
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
@@ -1162,6 +1218,10 @@ packages:
   brace-expansion@5.0.6:
     resolution: {integrity: sha512-kLpxurY4Z4r9sgMsyG0Z9uzsBlgiU/EFKhj/h91/8yHu0edo7XuixOIH3VcJ8kkxs6/jPzoI6U9Vj3WqbMQ94g==}
     engines: {node: 18 || 20 || >=22}
+
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
+    engines: {node: 20 || >=22}
 
   buffer-equal-constant-time@1.0.1:
     resolution: {integrity: sha512-zRpUiDwd/xk6ADqPMATG8vc9VPrkck7T07OIx0gnjmJAnHnTVXNQG3vfvWNuiZIkwu9KrKdA1iJKfsfTVxE6NA==}
@@ -1253,8 +1313,8 @@ packages:
     engines: {node: '>= 10'}
     hasBin: true
 
-  csv-to-pg@3.17.1:
-    resolution: {integrity: sha512-wE+KjSePDmfXf5vwi6gb3Smfdt/SNWSCe92dwSErENyx+yhZFGB0ZRv8EkYlLt344GfwEzN5uOdEqntMv/fzBw==}
+  csv-to-pg@4.18.1:
+    resolution: {integrity: sha512-Xw8ilpLgt6v59Fkb1ZTw9k1QZlsqfuwLAXAZUJj4P6wSlO5WDjNBMfr8ZS7XWMHVWzAXscYJQNtPAOwCZw0NiA==}
     hasBin: true
 
   debounce-promise@3.1.2:
@@ -1307,6 +1367,10 @@ packages:
     resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
     engines: {node: '>=0.12'}
 
+  envalid@8.2.0:
+    resolution: {integrity: sha512-CkPvea95dwMYE1wnKX5mQXkOpiMs9O+ncv8NqZy+gW7FuzpUp06KTdUHb18xFG8CqQHmfmRqGLF5DuGaBWNrSw==}
+    engines: {node: '>=18'}
+
   es-define-property@1.0.1:
     resolution: {integrity: sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==}
     engines: {node: '>= 0.4'}
@@ -1330,9 +1394,6 @@ packages:
 
   escape-html@1.0.3:
     resolution: {integrity: sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==}
-
-  etag-hash@2.17.0:
-    resolution: {integrity: sha512-m2n5Dn6A2/jYb/o6Uy7H/ELzqVQW5m38OSZSi4IoGAOL7T/FN5rPxJZqIsDdukKhcoqJMZZQdg7jf4fUxrbzpw==}
 
   etag@1.8.1:
     resolution: {integrity: sha512-aIL5Fx7mawVa300al2BnEE4iNvo1qETxLrPI/o05L7z6go7fCw1J6EQmbK4FmJ2AS7kgVF/KEZWufBfdClMcPg==}
@@ -1371,6 +1432,9 @@ packages:
 
   find-and-require-package-json@0.9.1:
     resolution: {integrity: sha512-jFpCL0XgjipSk109viUtfp+NyR/oW6a4Xus4tV3UYkmCbsjisEeZD1x5QnD1NDDK/hXas1WFs4yO13L4TPXWlQ==}
+
+  find-and-require-package-json@0.9.3:
+    resolution: {integrity: sha512-KPYJL0iWu6ERDRDVZERWMt02WdCZzgSAS9+3hvIhl8ckWRn9AznVWigUjP56nOHTxd426C+9ALv9cHIISY6RlQ==}
 
   follow-redirects@1.16.0:
     resolution: {integrity: sha512-y5rN/uOsadFT/JfYwhxRS5R7Qce+g3zG97+JrtFZlC9klX/W5hD7iiLzScI4nZqUS7DNUdhPgw4xI8W2LuXlUw==}
@@ -1418,8 +1482,8 @@ packages:
   function-bind@1.1.2:
     resolution: {integrity: sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==}
 
-  genomic@5.4.0:
-    resolution: {integrity: sha512-cv+4Izt1/Sn4sUUEOc5XOQThXqob8jd8sEuYAtQiknh/jdUE3TuVJrhKZrxZJCm1aUwDz33Dgf4Z5eqz5/HAQw==}
+  genomic@5.6.14:
+    resolution: {integrity: sha512-i15rzMkuU5WQ1h5fAIJbdjZslNYNEmJfJuQ65CNbF/qljoaihUEA4DVo/qGtQ0KG47ExUKmA7foI4eUpXainLA==}
 
   get-caller-file@2.0.5:
     resolution: {integrity: sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==}
@@ -1441,6 +1505,10 @@ packages:
     resolution: {integrity: sha512-mKZj9JLQrwMBtj5wxi6MH8Z5eSKaERpAwjg43dPtlGI1ZVEgH/qC7T8/6R2OBSUA+zzHBZgICsVJaEIV2tKTDA==}
     engines: {node: '>=6.0'}
 
+  git-changed@0.4.2:
+    resolution: {integrity: sha512-XmfCw8qWQsbTZyo/9dXIN95SGulH+yh7vBAJ1hmicSp2qXqgGzmQp1diI9BQ3iewTRzu7ah+JsrsNFEE948PMw==}
+    hasBin: true
+
   glob@10.5.0:
     resolution: {integrity: sha512-DfXN8DfhJ7NH3Oe7cFmu3NCu1wKbkReJ8TorzSAFbSKrlNaQSKfIzqYqVY8zlbs2NLBbWpRiU52GX2PbaBVNkg==}
     deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
@@ -1449,6 +1517,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -1461,8 +1530,11 @@ packages:
   gql-ast@3.10.0:
     resolution: {integrity: sha512-aaJHPCc8jPq1eGbQ/LvrB78u90ruML8kgwBEb0J5ZlD3ihGGgkRCU16H96GgWiO7IJ14jjQoHWZ0ugMNkg1dXA==}
 
-  grafast@1.0.2:
-    resolution: {integrity: sha512-E3PH6hfOfhlJxMmiBplWs3KDmJTIQr/iZ9hs4c73k3pLk9Tx2nSdVNBVIe7D1stejgPbyC6wRxLfXtJmDx2P7A==}
+  gql-ast@3.27.1:
+    resolution: {integrity: sha512-Jam6XaguBYAYqLhSctXkTbc2QAcBjYApH3kSQH6FN0PeSYstSWyeC7lO2zFbOL/+k97AQWLAiFtS1srt1Sargg==}
+
+  grafast@1.3.0:
+    resolution: {integrity: sha512-I05GnZH9obHtPGglroG2QDiBtWkvWsfxRFR+uj/7EeqB7dRwPXAtaJoRZUnbuTp8Rsxw9x6t7bzig3/DrmlbKw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@envelop/core': ^5.0.0
@@ -1471,14 +1543,14 @@ packages:
       '@envelop/core':
         optional: true
 
-  grafserv@1.0.0:
-    resolution: {integrity: sha512-9w0zwYSHS10DfHOAQhaCVvJnOFuk+YY+nZZqG0ZOqFbner3Zf4GvqfWlNETdmUQdB6dnISfGZCkIaSZt5R7wCQ==}
+  grafserv@1.0.4:
+    resolution: {integrity: sha512-zQs8zZb46QyUartjjILaSTwBjeWtX3yLHRtxg949VOb+V7yQ1HL940n6ar0zO+dHqxXRteBt7bBI6iwadL064w==}
     engines: {node: '>=22'}
     peerDependencies:
       '@envelop/core': ^5.0.0
       '@whatwg-node/server': ^0.9.64
       grafast: ^1.0.0-rc.8
-      graphile-config: ^1.0.0
+      graphile-config: ^1.1.3
       graphql: ^16.9.0
       h3: ^1.13.0
       hono: ^4.6.15
@@ -1495,19 +1567,19 @@ packages:
       ws:
         optional: true
 
-  graphile-bucket-provisioner-plugin@0.11.1:
-    resolution: {integrity: sha512-incgHowCBdOHgUGD8zx9qBiKlUJTgvB3LycYOFWJD7X4hiWQhiVkyg0Fgh2jkQfGjGJO+ansFbKNqMgy3A6n5g==}
+  graphile-bucket-provisioner-plugin@1.21.2:
+    resolution: {integrity: sha512-bW+if3eRq14ae7HwOyBPlAqs/AvzrLiW0o+958h3+vmM4tjkAuLnjEo4uU4czvHEijAKI+zMHlqGjBtJ45GNUA==}
     peerDependencies:
-      grafast: 1.0.2
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.0
-      graphql: 16.13.0
-      postgraphile: 5.0.3
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphile-utils: ^5.2.0
+      graphql: ^16.9.0
+      postgraphile: ^5.3.0
 
-  graphile-build-pg@5.0.2:
-    resolution: {integrity: sha512-8vkg1x5UcooFogPCp+3EUt6qqWX8NG01gANoVFUk9yK2c8DW+aQaF37LAaa96r9JR4FE0yeO2zk6WvOOemk2dg==}
+  graphile-build-pg@5.3.0:
+    resolution: {integrity: sha512-QNlEpwFWK/TzgJm2KbTuyUfIFdlhOhyv26haNkp8ljGJmjqxELcLbxa9fYzOE5GiDwsYlb0v81x1tdo2/GFglw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@dataplan/pg': ^1.0.0-rc.7
@@ -1522,145 +1594,194 @@ packages:
       pg:
         optional: true
 
-  graphile-build@5.0.2:
-    resolution: {integrity: sha512-ELhDDZ2Y3ZWmF+ZziEd9ytMxFnmBoCX4/1My2Jhifr1FUD9IzWFhzH2qAWKmTvDrIy7b6jc4SV23lWmTbiD3ZA==}
+  graphile-build@5.2.2:
+    resolution: {integrity: sha512-2d+yurDC5D236dv5rxZGH3gnXtwZdWwoDw0AFktwFKIwsC93cPzpG0pRAeZ/G5bz0ddGnrpmRLVCyTBbGD2/ow==}
     engines: {node: '>=22'}
     peerDependencies:
       grafast: ^1.0.0-rc.8
       graphile-config: ^1.0.0-rc.5
       graphql: ^16.9.0
 
-  graphile-bulk-mutations@0.4.1:
-    resolution: {integrity: sha512-iwdMcsI5/t1RkXA6P5ZcmFBNru8508r4z4FS53TQjfwfqusU0goWSkw639M1IZNPK2dvPNmX7X4X8Y169NcNug==}
+  graphile-bulk-mutations@1.22.3:
+    resolution: {integrity: sha512-q64HgnEdy3MnzMyjFTtHIy/LVIM7201ebqRB/imFsQ6dL30P/TXfMVhHNizAUYgEr8WgQaxCRYLDD2DPevaDRg==}
     peerDependencies:
-      '@dataplan/pg': 1.0.3
-      grafast: 1.0.2
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3
+      '@dataplan/pg': ^1.3.0
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
 
-  graphile-config@1.0.1:
-    resolution: {integrity: sha512-sVdSWNmetW/WZKVQ0Dii2kCu0Le6X6qwuBRecWg575iOMjbZgxo+b4oVeSOTtR6NTKuLsMYQBkzSaeoAKOPB+A==}
+  graphile-config@1.1.3:
+    resolution: {integrity: sha512-qiwlxPHdEdaVKa4/khNmaHVgdsvLi/irWkUdzrxOdSwPLMJBmjqRrkLwWH4OM9ojLCgZPu1GJkxBnf8oEnRsdQ==}
     engines: {node: '>=22'}
 
-  graphile-connection-filter@1.11.1:
-    resolution: {integrity: sha512-PNOFm3PMvqNIlqZf+1STvgdZqA30Syh0UsTdcGKE6A3eMo2dgu6DgZhMJsArTK7rU5oyHpziLsKp1PA7sKLDQw==}
+  graphile-connection-filter@2.22.3:
+    resolution: {integrity: sha512-nbktP2NFfdoMdOgAajuirlLvjjZMKwqyigOaOHuu03NzQ3+39D5JexA5kVSI621Y0cVljBQmYkseJ8LKmWxoGQ==}
     peerDependencies:
-      '@dataplan/pg': 1.0.3
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3
+      '@dataplan/pg': ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
 
-  graphile-ltree@1.8.1:
-    resolution: {integrity: sha512-EEycMK6dW/wWwUvkkjA/pkvRoweCQWjZJB5LRzMrbbPS7NDobUrKu7Kk0QvQ4Mv6fUwb1Ztb1pnhgGr3Hs8RjQ==}
+  graphile-history@1.14.3:
+    resolution: {integrity: sha512-wiKYf1ru5gwZOm0zD5LHsp7027ivKlsIg0TxLNhPK+sknf9CtMgTHHW3XrWnDEmvRp5eRV5ROW0lf4rVg17kRw==}
     peerDependencies:
-      '@dataplan/pg': 1.0.3
-      grafast: 1.0.2
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphile-connection-filter: ^1.11.1
-      graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3
+      '@dataplan/pg': ^1.3.0
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
+
+  graphile-i18n@2.23.3:
+    resolution: {integrity: sha512-2azqdVJoZtZ2PMUnc7AfqfwQ6NnP4FpcjAbfOP3FHYNw4vuZItKRCIF4Bfe7NrkrFv5fvfwnH09xyJ4NefBhjA==}
+    peerDependencies:
+      '@dataplan/pg': ^1.3.0
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
+
+  graphile-llm@1.31.3:
+    resolution: {integrity: sha512-IKuvN+SPMyQJApeGXnvClQ33hDuQUX/5IVVIokDnRcR76QxLOi6niEdZxEligE7QYBS0qeEpNfVB4bUumAVN1Q==}
+    peerDependencies:
+      '@dataplan/pg': ^1.3.0
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphile-search: ^2.0.0
+      graphile-utils: ^5.2.0
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
+    peerDependenciesMeta:
+      graphile-search:
+        optional: true
+      graphile-utils:
+        optional: true
+
+  graphile-ltree@2.22.3:
+    resolution: {integrity: sha512-a8lvg9frFOvtTkoSR9iUNAgd7AMT5zKG93OfiyHe4slxtTvqlyS+ja/q4lI/AKOXgt4Q/VH6ikGdWUxBQdH0MA==}
+    peerDependencies:
+      '@dataplan/pg': ^1.3.0
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphile-connection-filter: ^2.11.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
     peerDependenciesMeta:
       graphile-connection-filter:
         optional: true
 
-  graphile-pg-aggregates@1.4.1:
-    resolution: {integrity: sha512-HxO9ybHeOYjvTNAd4KBzsVHtVQzXYXU4ZVXrTO+4m0zQowb/ohm70cvepj15SHdjz2MYhjkBhUSsaxk7WWeb0A==}
+  graphile-meta@1.19.0:
+    resolution: {integrity: sha512-i/tljIoIDXzUmCXcZoD37/C784RORs0rnOiUmwyTjDjPQeQgp34p6LtdK7BkOc+aZjBnX+rcmTAg8PqiLSgqkQ==}
     peerDependencies:
-      '@dataplan/pg': 1.0.3
-      grafast: 1.0.2
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphile-connection-filter: ^1.11.1
-      graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphql: ^16.9.0
+      postgraphile: ^5.3.0
 
-  graphile-postgis@2.17.1:
-    resolution: {integrity: sha512-TAIh0NEDOkFmtkhoh/+s5ZKZcbwyQDYpmrndX94P+lcygAkjIuIMJznv4onIrAWAPXfXXNcsxhJMZQalj47gkw==}
+  graphile-pg-aggregates@2.22.3:
+    resolution: {integrity: sha512-ZbHfrDVMChogNdnLqhShW6Y9GF9nJjJln06xuZElIrE+DHQG2225LivpbBmNQ5P53fH9QImm1Pv1rnxMjTOW4g==}
     peerDependencies:
-      '@dataplan/pg': 1.0.3
-      grafast: 1.0.2
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphile-connection-filter: ^1.11.1
-      graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3
+      '@dataplan/pg': ^1.3.0
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphile-connection-filter: ^2.11.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
+
+  graphile-plugin-utils@1.16.1:
+    resolution: {integrity: sha512-Ia/FdnC7tD8z5xC3Vuy/i/cXZ9q2r3h1v/8IhWv2fEenZN7QncU/5SKMXJ5rJO/K3Ht18JmOHWqppmVlBaiL6w==}
+    peerDependencies:
+      '@dataplan/pg': ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
+
+  graphile-postgis@3.23.3:
+    resolution: {integrity: sha512-uRm6ukSk8yC5QEsO89nD9hGnUyq5Fe2zZtfvfMBJlWZXnVOAgUrKgLRXmvR6Uj/ztIN80BJo6Jns4spC8+o76Q==}
+    peerDependencies:
+      '@dataplan/pg': ^1.3.0
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphile-connection-filter: ^2.11.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
     peerDependenciesMeta:
       graphile-connection-filter:
         optional: true
 
-  graphile-presigned-url-plugin@0.19.1:
-    resolution: {integrity: sha512-wmMsjpULGAc3f2pdj6PsBkNEapGCN8HWFQG1w/pNS03f53H3lUTYPjjY59FO9N5thNcEwV4+N0Hp+zlegZrFUw==}
+  graphile-presigned-url-plugin@1.34.1:
+    resolution: {integrity: sha512-3lsBVGxPiR5p5WWFqpTbEkcdaek6VDsxAhgjHFmHPJQyAKC0FnxAp1tKJbH8fTSqcTOw3aD7OxZpuTqgNnjcCw==}
     peerDependencies:
-      grafast: 1.0.2
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.0
-      graphql: 16.13.0
-      postgraphile: 5.0.3
+      '@dataplan/pg': ^1.3.0
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphile-utils: ^5.2.0
+      graphql: ^16.9.0
+      postgraphile: ^5.3.0
 
-  graphile-realtime-subscriptions@0.7.1:
-    resolution: {integrity: sha512-OLBB6Th3kxR7TLr+l1C89EiJe8lQMHS0n+mJEsF2p4d+5TD4JCa39+6dVAnXJUTyfqzhWNTMog7DkLXEYT3dRQ==}
+  graphile-realtime-subscriptions@1.15.2:
+    resolution: {integrity: sha512-sQBDrwCmzVSqvhpy6GuoDSYAdcej3MatxMtBZbVf5yIj1nTAyBk14gQ2cMnaU17qOWXqcsopHWjsy3nqPG8mtA==}
     peerDependencies:
-      grafast: 1.0.2
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.0
-      graphql: 16.13.0
-      postgraphile: 5.0.3
+      grafast: ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphile-utils: ^5.2.0
+      graphql: ^16.9.0
+      postgraphile: ^5.3.0
 
-  graphile-schema@1.21.1:
-    resolution: {integrity: sha512-mzrK2EOimWtyFEjze/9hFvo19gY5ocDbXT0SNvS1FWA0KJMMpBbYV+yhEzvO1k0Z5OUC8AFpk1XWH7G1fNLyrw==}
+  graphile-schema@2.24.3:
+    resolution: {integrity: sha512-Oj/bIaYiLIAaaLUeE0OvvMxdMngyYgA6wocntM4IYmtEpOZ7tvCgzq5QIW/d23Cocann+2ZW8v3XOUBxUhGBmA==}
 
-  graphile-search@1.14.1:
-    resolution: {integrity: sha512-47iTRqMc8oGSVjQLV1t2iPCy1HzLYSg4OgbXLcdUgBrxcpsdloe/56geLG7CWmW50EoAgRzZgpBAp4cZQYmybg==}
+  graphile-search@2.24.3:
+    resolution: {integrity: sha512-HaWJ1caWnX2N8kAx/tgDMOcz7G8O+THn3d0Q9coFZdWZVtfzy2/e8rfbPWl9NbWCAfZr1UFxiiA3dtDk/pKMYg==}
     peerDependencies:
-      '@dataplan/pg': 1.0.3
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3
+      '@dataplan/pg': ^1.3.0
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
+      graphql: ^16.9.0
+      pg-sql2: ^5.0.2
+      postgraphile: ^5.3.0
 
-  graphile-settings@5.3.1:
-    resolution: {integrity: sha512-IgtOD6zLpOdoq7PhnptFxOuXcukiCAenRR/K+mZN6kvOh4FE8j6OM0JTihADZ+R71RjXi81AC7T4PYBiHA2nbQ==}
+  graphile-settings@6.36.3:
+    resolution: {integrity: sha512-kVytpWIrO0GwYnx0XPM26AFGT6RWKgoYzOysbvlQzDc3xdRkCQIIsizNs/kN/Dt9rckTJVDShdtfJ2sGroAu7A==}
 
-  graphile-sql-expression-validator@2.13.1:
-    resolution: {integrity: sha512-wfbFUd4mIFy2b6A4mKoWtqXYEkZFKJzb+0M6SRtjudDg3PYmWXrJjiQ4Gvhe9DsBs4ao7PcRu8GHG3j2seKHVg==}
-    peerDependencies:
-      grafast: 1.0.2
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphql: 16.13.0
+  graphile-storage-registry@0.6.1:
+    resolution: {integrity: sha512-pKPSOq1h0LzqkL5gm2W24hXCpYr7jrGCXE2GqfciatlN68+SXn0NQ+6K7tM/t02fj9KC6NWLptQE6xuGnAYugA==}
 
-  graphile-upload-plugin@2.11.1:
-    resolution: {integrity: sha512-fa2a+KEdzsz0Me1X72KrPMy9JgmbLtlt7W2Ubis0RvXwSbpEZr4MxNB5DXSVnuQPtPMfGSoMj2w6t56WbgcTOQ==}
-    peerDependencies:
-      graphile-build: 5.0.2
-      graphile-build-pg: 5.0.2
-      graphile-config: 1.0.1
-      graphql: 16.13.0
-      postgraphile: 5.0.3
-
-  graphile-utils@5.0.1:
-    resolution: {integrity: sha512-FtJgxL2BDv1B417sOCsNdu1e3yZkZY7jPMlMHTvzcJLc/7o9rDh+ucJGDmLiKe5Z4lS8KXxVRLZWbxC56/RHcw==}
+  graphile-utils@5.2.0:
+    resolution: {integrity: sha512-2+63rpuv8OFIqHkwpAKAxZM6XQdRMzPqDs7mZG1sNDvWs48tbgiFO8w3DF/yCiMzznp0bLjuoirJwR3AFCGWUg==}
     engines: {node: '>=22'}
     peerDependencies:
       '@dataplan/pg': ^1.0.0-rc.7
@@ -1742,8 +1863,8 @@ packages:
     resolution: {integrity: sha512-+Bg3+kg+J6JUWn8J6bzFmOWkTQ6L/NHfDRSYU+EVvuKHDxUDHAXgqixHfVlzuBQaPOTac8hn43aPhMNk6rMe3g==}
     engines: {node: '>=18.0.0'}
 
-  inflekt@0.7.1:
-    resolution: {integrity: sha512-iNsb7kpQeo7HUHayGI8Wbe9PC1TIJu15VfJU/Q6MADuhZh6skVifGrDsJp8t45xXg84ywvqnZwh4B6lN34nVTw==}
+  inflekt@0.8.3:
+    resolution: {integrity: sha512-d3TI5SQIAbbB/mfkQuQmaDkW9JwPUbGmD4gzyAvX232TGonUsw62lALA1eSBASPI5D685eDC7Z3gWCCTnNELxQ==}
 
   inflight@1.0.6:
     resolution: {integrity: sha512-k92I/b08q4wvFscXCLvqfsHCrjrF7yiXsQuIVvVE7N82W3+aqpzuUdBbfhWcy/FZR3/4IgflMgKLOsvPDrGCJA==}
@@ -1752,8 +1873,8 @@ packages:
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
 
-  inquirerer@4.8.1:
-    resolution: {integrity: sha512-X8cPy91JMH6EmUPUqgnxc+oYssHdQlitWR23youH2208F2enxElCKc6Mt/5H8KAupYDgOuRuyBO+SRaRXStj8A==}
+  inquirerer@4.10.1:
+    resolution: {integrity: sha512-kNI77JKGylrpeqtkzB0hgany2OVIXfJ2SycC5cb2QI4xtTgoZtRF4vJTwck4zTLl0gNHu/qRzZ8kg+jPZF2fXg==}
 
   interpret@3.1.1:
     resolution: {integrity: sha512-6xwYfHbajpoF0xLW+iwLkhwgvLoZDfjYfoFNu8ftMoXINzwuymNLd9u/KmwtdT2GbR+/Cz66otEGEVVUHX9QLQ==}
@@ -1831,11 +1952,11 @@ packages:
   jws@4.0.1:
     resolution: {integrity: sha512-EKI/M/yqPncGUUh44xz0PxSidXFr/+r0pA70+gIYhjv+et7yxM+s29Y+VGDkovRofQem0fs7Uvf4+YmAdyRduA==}
 
-  komoji@0.9.0:
-    resolution: {integrity: sha512-mbAwXYrQgSE9r618CzW7BHvQfKmDyvPoJFPzaWimEVfcaTyE9aqCvf5RbOwzP16ranN/4rmAuAme1GMrWRZ/sQ==}
+  komoji@0.9.3:
+    resolution: {integrity: sha512-+X5iBR2Ou92rE+myGboZdeSr6HzN7d661FD7W2jXmhBiebqTdvHFi/VdHsIOVmj7Hk9hFlUIDbjaUSiYvWuIvw==}
 
-  libpg-query@17.7.3:
-    resolution: {integrity: sha512-lHKBvoWRsXt/9bJxpAeFxkLu0CA6tELusqy3o1z6/DwGXSETxhKJDaNlNdrNV8msvXDLBhpg/4RE/fKKs5rYFA==}
+  libpg-query@18.3.0:
+    resolution: {integrity: sha512-JHoTTsuDC85VBQj74iUo61+k74dNU/ef/s3nTPnld7wX+jPUq8oNrAPi1g+CNtj0TK8YoRTQn9ROPGN4/RGVsQ==}
 
   linkify-it@5.0.1:
     resolution: {integrity: sha512-wVoTjP4Q6R0NW5hiZkVJaFZPWgtXfoGF+6LucL3/FtiNjmcHhYjEr5f1Kqjirc1nBW07J/ZuRFumqr2oqccEWg==}
@@ -1899,8 +2020,8 @@ packages:
       '@types/node':
         optional: true
 
-  mime-bytes@0.17.0:
-    resolution: {integrity: sha512-oKr234K3oiRbOLOQUtFYMnNV0czyZSHor8OQkwP1UJx+pTgWMiOc2qUcAE9v/iql857gwWLbYsYg0FAff6AzfQ==}
+  mime-bytes@0.35.1:
+    resolution: {integrity: sha512-utS8r7SV21orVhiB6obsr2ldYJKrodQRSFr8LSdLxvTtbvJMhUk3oTbaIykO+iz4imQTw/dQn+M3UG3scAPfeA==}
 
   mime-db@1.54.0:
     resolution: {integrity: sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==}
@@ -1912,6 +2033,10 @@ packages:
 
   minimatch@10.2.5:
     resolution: {integrity: sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==}
+    engines: {node: 18 || 20 || >=22}
+
+  minimatch@10.2.6:
+    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
   minimatch@3.1.5:
@@ -1956,8 +2081,8 @@ packages:
     resolution: {integrity: sha512-8Ofs/AUQh8MaEcrlq5xOX0CQ9ypTF5dl78mjlMNfOK08fzpgTHQRQPBxcPlEtIw0yRpws+Zo/3r+5WRby7u3Gg==}
     engines: {node: '>= 0.6'}
 
-  nested-obj@0.2.2:
-    resolution: {integrity: sha512-M1etu+T6Ai9Bo06L3K3nWD0ytZWltggBGsrxJlOGvMNGlCA4fokUVlbPKoWzsiiRX+PXq6Cb1xFEn4chiyC7MQ==}
+  nested-obj@0.2.3:
+    resolution: {integrity: sha512-Py9HdJ/qECkQHvryUaPcaIou6t+U/mkpT66jG8al7jh8Opt3wAuTSSXdPDyY8r1ljEH8a0EH6M4YR28b+RQ8zg==}
 
   noms@0.0.0:
     resolution: {integrity: sha512-lNDU9VJaOPxUmXcLb+HQFeUgQQPtMI24Gt6hgfuMHRJgMRHMF/qZ4HJD3GDru4sSw9IQl2jPjAYnQrdIeLbwow==}
@@ -2023,8 +2148,8 @@ packages:
   path-to-regexp@8.4.2:
     resolution: {integrity: sha512-qRcuIdP69NPm4qbACK+aDogI5CBDMi1jKe0ry5rSQJz8JVLsC7jV8XpiJjGRLLol3N+R5ihGYcrPLTno6pAdBA==}
 
-  pg-cache@3.11.0:
-    resolution: {integrity: sha512-2PKoYKbsIeFblbS3Nxh+7RiIudNNN8xfguqi7Z0zAtBBrSzwVFSpF+Kw07lm/iR2KSGksEIzq1Y5p6UvxJwnyw==}
+  pg-cache@3.33.1:
+    resolution: {integrity: sha512-XQeZN7HsrTPRy2kOtSTN55bgYOcDppqRohkM8tLDeSMQhbSeotCO0IMk4DSn0Ndd1nRsj3q0O/I8ZlOUalh2Vg==}
 
   pg-cloudflare@1.4.0:
     resolution: {integrity: sha512-Vo7z/6rrQYxpNRylp4Tlob2elzbh+N/MOQbxFVWCxS7oEx6jF53GTJFxK2WWpKuBRkmiin4Mt+xofFDjx09R0A==}
@@ -2035,15 +2160,15 @@ packages:
   pg-copy-streams@7.0.0:
     resolution: {integrity: sha512-zBvnY6wtaBRE2ae2xXWOOGMaNVPkXh1vhypAkNSKgMdciJeTyIQAHZaEeRAxUjs/p1El5jgzYmwG5u871Zj3dQ==}
 
-  pg-env@1.15.0:
-    resolution: {integrity: sha512-1bs3pcNOOrA0om3TNJGwbZu7JXKc/tenyVW4KX6ljARxvKtRSUcGl6sbpKVCXJo+Y98W0nRvPgfa/SlqlumRsg==}
+  pg-env@1.34.1:
+    resolution: {integrity: sha512-jLSSIRZHlRbUCJWRslg0SGdjgGrY1nhjz5Yuroy/cIG3p5POrdw3Jgv409uqossx2wq/Ly5OUYrZ3GHM/Oxg7g==}
 
   pg-int8@1.0.1:
     resolution: {integrity: sha512-WCtabS6t3c8SkpDBUlb1kjOs7l66xsGdKpIPZsg4wR+B3+u9UAum2odSsF9tnvxg80h4ZxLWMy4pRjOsFIqQpw==}
     engines: {node: '>=4.0.0'}
 
-  pg-introspection@1.0.1:
-    resolution: {integrity: sha512-HwxpCEWygpRPfvFf7IVtEPchtjl1Fw0TxzCYXJIQdTEFio/AcGnp2XI5x+LpowbyEa3XgB9L5gvw2D0Jqji4eA==}
+  pg-introspection@2.0.0:
+    resolution: {integrity: sha512-RaAL00yyO8X+LO4FdnHO1wmTVkm2e4wkvRoBGHkSdePq52aSSTNcTC/lHszmvnIQOjw98hIvC55JoQ7XumI6nA==}
     engines: {node: '>=22'}
 
   pg-pool@3.14.0:
@@ -2054,14 +2179,14 @@ packages:
   pg-protocol@1.14.0:
     resolution: {integrity: sha512-n5taZ1kO3s9ngDTVxsEznOqCyToTgz0FLuPq0B33COy5pPpuWJpY3/2oRBVETuOgzdqRXfWpM9HIhp2LBBT1BA==}
 
-  pg-query-context@2.16.0:
-    resolution: {integrity: sha512-yrbhNNKsS62I2bhPhwjvWASBGyNEqtcb6lCXyENvTLMoc8zGdFYky608zkPCNJg48JWA5ta1p1pBIeEESbliLA==}
+  pg-query-context@2.34.1:
+    resolution: {integrity: sha512-WOCLxD5Ns6TRqApguCi5i/qJVyhmKBsuXvGqwPhSuKZuAmnmFfggcnW7NEkfNM4rvCcXVEHh214VGVZ1Qzw0Bw==}
 
-  pg-seed@0.14.1:
-    resolution: {integrity: sha512-8kA2WgpzhSyw+omIbdDi4mHKei1JxQx+k3c9DeYzO1wdt4Z+XMcP+U0ouKKR315cB8aE48bc8befibiJ0yZkWg==}
+  pg-seed@0.31.1:
+    resolution: {integrity: sha512-OmIDN0WwoQK+QjbyRk57mim9A9UX+7O8nHj+9bTV+1n0BytusIKJjgL9JXkMLi0AgaWGNO22mHjf9LwqzTyxdw==}
 
-  pg-sql2@5.0.1:
-    resolution: {integrity: sha512-DdOZNUBhuBuGcq3UgUNsYE9FPdPzw9YA1K/WQxutNhC17DA/CImapyamv6lliVvdAVNZ+CWB1z+p7SmSJmkezw==}
+  pg-sql2@5.0.2:
+    resolution: {integrity: sha512-wbJDMnqnnSM4l1dviXS9oit5wyenRZhHCRKLgjmg2dltoPxKaoomqQKJB6wlTkd1d75VZsovtB1T5VigiHY8uA==}
     engines: {node: '>=22'}
 
   pg-types@2.2.0:
@@ -2080,43 +2205,49 @@ packages:
   pgpass@1.0.5:
     resolution: {integrity: sha512-FdW9r/jQZhSeohs1Z3sI1yxFQNFvMcnmfuj4WBMUTxOrAyLMaTcE1aAMBiTlbMNaXvBCQuVi0R7hd8udDSP7ug==}
 
-  pgsql-client@3.15.1:
-    resolution: {integrity: sha512-PpSPe+eIlCblHT46He1aqcT5Cj0lzpqLG9vOOU2sEMREjT6TSkO4i0llG+m9SnhkP00+M8jmjTgvUPQJau8FZw==}
+  pgsql-client@4.20.2:
+    resolution: {integrity: sha512-Bm23TET0okH4A0C2HhI9FPRqi51h1IEXkB/g90O850N99nAOOL6dAshYy03t6EFvojzO/94+IDxiOUrWgA4KhQ==}
 
-  pgsql-deparser@17.18.3:
-    resolution: {integrity: sha512-lD8kPWgw9KAbUbKbQKgzDGzVdtEmp25N+7qZl62I7v8Uu9Wqy7+M0EOeU96++OgPD9S1pyp9MKNGzZzPJF2C4Q==}
+  pgsql-deparser@18.5.11:
+    resolution: {integrity: sha512-OJ0gICyCqv/FLtdBsJf9vxUt8ntaRMaJDJ8MMquRfIlsa6e/ULQ0ureAPLVQnjFLyrfc6HKfVForfymEY67Y3Q==}
 
-  pgsql-parser@17.9.15:
-    resolution: {integrity: sha512-6+k0EtTn0CEQTR5v2APARu9En4vm46TpmpdMSfKDHkZwWZuEc08B7SeVg32VxNQ2HD5xk+dQ9TD0k9m+S+vFgg==}
+  pgsql-parser@18.4.11:
+    resolution: {integrity: sha512-UfuAIL86Yja/CXWVshvf9OladBLC5qUYAF9EfawSJVJQl+lOlvUnFnvFeAjemXa3B5LPHSI54HaLYJ4q502Piw==}
 
-  pgsql-seed@2.15.1:
-    resolution: {integrity: sha512-DYMgdgFOCxR10MwmT/1WZ1a8l2LjSFMoD/meL8w8WMDj45aVTr9IxfNdbKW0CAtTFq9KA4lL8o0nX9WWLFszQA==}
+  pgsql-seed@3.19.2:
+    resolution: {integrity: sha512-qBcEB79kVEUVNtGiXDpB6yM99W3ZZFp4VaVmHtyxJIQMNNZCOJSKCknNZ7gpBpJcyuk+k/WBc0qKsI9fQ1QFVw==}
 
   picomatch-browser@2.2.6:
     resolution: {integrity: sha512-0ypsOQt9D4e3hziV8O4elD9uN0z/jtUEfxVRtNaAAtXIyUx9m/SzlO020i8YNL2aL/E6blOvvHQcin6HZlFy/w==}
     engines: {node: '>=8.6'}
 
+  plpgsql-deparser@18.3.17:
+    resolution: {integrity: sha512-bK/o0FliTKyFE7pmQIB7BEMtEn8nrTzkmIunGMn6LfgEZuhA41YqlnY/WPXAPzyIGHh8StaPUjfLBdQG/534tA==}
+
+  plpgsql-parser@18.6.18:
+    resolution: {integrity: sha512-kS4IfT0wtPfrfbee0tG+AVVq6N82nDuarzuoQYjQSRMxl+ed/0UTYk6HnVe9IwAZ6Zavs/2+lypGdkPpg6P+5g==}
+
   pluralize@7.0.0:
     resolution: {integrity: sha512-ARhBOdzS3e41FbkW/XWrTEtukqqLoK5+Z/4UeDaLuSW+39JPeFgs4gCGqsrJHVZX0fUrx//4OF0K1CUGwlIFow==}
     engines: {node: '>=4'}
 
-  postgraphile@5.0.3:
-    resolution: {integrity: sha512-gO8xOusrIykV65V1rmkqnUz3ZjDU+1y09uWruUshP+t811JFsEZsE7d3UJNjAxgrBcndU0CzgmEWCbvbD3kehA==}
+  postgraphile@5.3.0:
+    resolution: {integrity: sha512-m3ACtUBvwjsx0HoWG0oO7eGvZU/p8jiMVZ2q9STgWROpJgb3D2aMUl1jSQLS+9+qZRFzmdOjUixQFa+mxOkjww==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
-      '@dataplan/json': ^1.0.0
-      '@dataplan/pg': ^1.0.3
+      '@dataplan/json': ^1.0.2
+      '@dataplan/pg': ^1.3.0
       '@envelop/core': ^5.0.0
-      grafast: ^1.0.2
-      grafserv: ^1.0.0
-      graphile-build: ^5.0.2
-      graphile-build-pg: ^5.0.2
-      graphile-config: ^1.0.1
+      grafast: ^1.3.0
+      grafserv: ^1.0.4
+      graphile-build: ^5.2.2
+      graphile-build-pg: ^5.3.0
+      graphile-config: ^1.1.3
       graphql: ^16.9.0
       pg: ^8.7.1
-      pg-sql2: ^5.0.1
-      tamedevil: ^0.1.1
+      pg-sql2: ^5.0.2
+      tamedevil: ^0.1.2
     peerDependenciesMeta:
       '@envelop/core':
         optional: true
@@ -2163,6 +2294,9 @@ packages:
   qs@6.15.2:
     resolution: {integrity: sha512-Rzq0KEyX/w/tEybncDgdkZrJgVUsUMk3xjh3t5bv3S1HTAtg+uOYt72+ZfwiQwKdysThkTBdL/rTi6HDmX9Ddw==}
     engines: {node: '>=0.6'}
+
+  query-spec@0.15.1:
+    resolution: {integrity: sha512-KYZq5dhn82qKes9lS8ew319CCm8dT3IoHdvsNhOoe2tqk1rztFuT5syK4m/pYKE78prYEjhLvvjDAyAhudF0xw==}
 
   range-parser@1.2.1:
     resolution: {integrity: sha512-Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==}
@@ -2237,9 +2371,6 @@ packages:
     resolution: {integrity: sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==}
     engines: {node: '>= 6'}
 
-  request-ip@3.3.0:
-    resolution: {integrity: sha512-cA6Xh6e0fDBBBwH77SLJaJPBmD3nWVAcF9/XAcsrIHdjhFzFiB5aNQFytdjCGPezU3ROwrR11IddKAM08vohxA==}
-
   require-directory@2.1.1:
     resolution: {integrity: sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==}
     engines: {node: '>=0.10.0'}
@@ -2259,8 +2390,8 @@ packages:
     resolution: {integrity: sha512-nLTrUKm2UyiL7rlhapu/Zl45FwNgkZGaCpZbIHajDYgwlJCOzLSk+cIPAnsEqV955GjILJnKbdQC1nVPz+gAYQ==}
     engines: {node: '>= 18'}
 
-  ruru-types@2.0.0:
-    resolution: {integrity: sha512-7dBZHeU8Pnj0V+tLiPzr8RhpdsNuAwu5yhZqcolu6pzpItLG/LKKzN+gKAiCp17z6Lfpdu7bXs+9JS39PO+VxA==}
+  ruru-types@2.0.1:
+    resolution: {integrity: sha512-Mi3FcKQfS029D8BJ8CFpYZWOZXIGtLLisFaY8EMMoj4yQqL1BVzeob6It88a/OaBMkBhr45unyTRRA/iX8F5oQ==}
     engines: {node: '>=22'}
     peerDependencies:
       graphql: ^16.9.0
@@ -2272,8 +2403,8 @@ packages:
       react-dom:
         optional: true
 
-  ruru@2.0.0:
-    resolution: {integrity: sha512-I8N4Jw0jsgFqgUnsLMR9BHnWyVX0xj7GfDYIjsvjt538zIVs/PiggdepsYjH6K2ul9bjHoS15p7XL2SnywSdCw==}
+  ruru@2.0.4:
+    resolution: {integrity: sha512-LfGOd4mHJLn64ncHWIASjjztXwR3co18pOe9VQ7C9X4xUvDEz2YnDqFYDdQmHD0a8kHzMYVzhfy2zNNBMIuPQQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -2301,6 +2432,11 @@ packages:
 
   semver@7.8.1:
     resolution: {integrity: sha512-rkVq3IXh+4FDGch+KwzX3aV9W3kO54GyEgpvBzSyctDA6Xtd7RJQV1xmXbeQp5v7+VzLOfVqiutSE6GICgPFvg==}
+    engines: {node: '>=10'}
+    hasBin: true
+
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -2393,8 +2529,8 @@ packages:
   tabbable@6.4.0:
     resolution: {integrity: sha512-05PUHKSNE8ou2dwIxTngl4EzcnsCDZGJ/iCLtDflR/SHB/ny14rXc+qU5P4mG9JkusiV7EivzY9Mhm55AzAvCg==}
 
-  tamedevil@0.1.1:
-    resolution: {integrity: sha512-YH5/T/FXUYrsfFSsCdLqJwUGAlbTBrK2V78dftXnOIgnOnM9aYBi3C+uUg9pevezjE2ENPyOxHqnXJrTG9WPFQ==}
+  tamedevil@0.1.2:
+    resolution: {integrity: sha512-joKUBEHa9USsF+L20Mkwsu3r5EHkmEb/pp8FxPhTRKsHgX/9lC8ESo20TkhL6bBmuw8HgQChnMGrQBa8efb/Rw==}
     engines: {node: '>=22'}
 
   through2@2.0.5:
@@ -2476,9 +2612,6 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  uuid-hash@2.16.0:
-    resolution: {integrity: sha512-I/ijW8LtE3AnMszkR5GZbnTW5QpzYMIH92WPpOMZPtZHowKU7GrMUJ8zjbUfxTiUxdDfUW5/PDyGminfUoNSMA==}
-
   vary@1.1.2:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
@@ -2502,8 +2635,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2526,8 +2659,13 @@ packages:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
     engines: {node: '>=10'}
 
-  yanse@0.2.1:
-    resolution: {integrity: sha512-SMi3ZO1IqsvPLLXuy8LBCP1orqcjOT8VygiuyAlplaGeH2g+n4ZSSyWlA/BZjuUuN58TyOcz89mVkflSqIPxxQ==}
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
+
+  yanse@0.2.4:
+    resolution: {integrity: sha512-ZXb6OpKfgRqemmFcw6iSOEFubFOhIr3VCq0awSq5/DkxKQuqT8QIRzmrcGjWfu+mJPy+nNHQhH5xiKsRRC0cYw==}
 
   yargs-parser@20.2.9:
     resolution: {integrity: sha512-y11nGElTIV+CT3Zv9t7VKl+Q3hTQoT9a1Qzezhhl6Rp21gJ/IVTW7Z3y9EWXhuUBC2Shnf+DX0antecpAwSP8w==}
@@ -2565,13 +2703,20 @@ packages:
 
 snapshots:
 
-  '@0no-co/graphql.web@1.2.0(graphql@16.13.0)':
-    optionalDependencies:
-      graphql: 16.13.0
+  12factor-env@1.35.1:
+    dependencies:
+      '@constructive-io/coerce': 0.7.1
+      envalid: 8.2.0
 
   '@0no-co/graphql.web@1.2.0(graphql@16.14.0)':
     optionalDependencies:
       graphql: 16.14.0
+
+  '@0no-co/graphql.web@1.3.4(graphql@16.13.0)':
+    optionalDependencies:
+      graphql: 16.13.0
+
+  '@agentic-kit/metering@0.7.1': {}
 
   '@aws-crypto/crc32@5.2.0':
     dependencies:
@@ -2878,48 +3023,48 @@ snapshots:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
 
-  '@constructive-io/bucket-provisioner@0.11.1':
+  '@constructive-io/bucket-provisioner@0.34.2':
     dependencies:
       '@aws-sdk/client-s3': 3.1053.0
-      '@constructive-io/s3-utils': 2.17.1
+      '@constructive-io/s3-utils': 2.36.1
 
-  '@constructive-io/content-type-stream@2.17.0':
+  '@constructive-io/coerce@0.7.1': {}
+
+  '@constructive-io/errors@0.32.1': {}
+
+  '@constructive-io/fetch@1.2.3': {}
+
+  '@constructive-io/graphql-codegen@5.34.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(@types/node@22.19.19)(grafserv@1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(pg-sql2@5.0.2)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.2)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)':
     dependencies:
-      etag-hash: 2.17.0
-      mime-bytes: 0.17.0
-      uuid-hash: 2.16.0
-
-  '@constructive-io/fetch@1.1.1': {}
-
-  '@constructive-io/graphql-codegen@4.45.1(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(grafserv@1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(pg-sql2@5.0.1)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.1)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)':
-    dependencies:
-      '@0no-co/graphql.web': 1.2.0(graphql@16.13.0)
+      '@0no-co/graphql.web': 1.3.4(graphql@16.13.0)
       '@babel/generator': 7.29.1
       '@babel/types': 7.29.0
-      '@constructive-io/graphql-query': 3.26.1(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(@types/node@22.19.19)(grafserv@1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(pg-sql2@5.0.1)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.1)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
-      '@constructive-io/graphql-types': 3.11.0
-      '@inquirerer/utils': 3.3.7
-      '@pgpmjs/core': 6.20.1
+      '@constructive-io/graphql-query': 4.30.1(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(@types/node@22.19.19)(grafserv@1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(pg-sql2@5.0.2)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.2)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
+      '@constructive-io/graphql-types': 3.41.2
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      '@inquirerer/utils': 3.4.3
+      '@pgpmjs/core': 7.38.2
       ajv: 8.20.0
       deepmerge: 4.3.1
       find-and-require-package-json: 0.9.1
-      gql-ast: 3.10.0
-      graphile-schema: 1.21.1(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
+      gql-ast: 3.27.1
+      grafast: 1.3.0(graphql@16.13.0)
+      graphile-schema: 2.24.3(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(@types/node@22.19.19)(pg-sql2@5.0.2)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
       graphql: 16.13.0
-      inflekt: 0.7.1
-      inquirerer: 4.8.1
+      inflekt: 0.8.3
+      inquirerer: 4.10.1
       jiti: 2.7.0
       oxfmt: 0.51.0
-      pg-cache: 3.11.0
-      pg-env: 1.15.0
-      pgsql-client: 3.15.1
-      pgsql-seed: 2.15.1
+      pg-cache: 3.33.1
+      pg-env: 1.34.1
+      pgsql-client: 4.20.2
+      pgsql-seed: 3.19.2
+      query-spec: 0.15.1
       undici: 8.3.0
     optionalDependencies:
       react: 19.2.6
     transitivePeerDependencies:
       - '@dataplan/json'
-      - '@dataplan/pg'
       - '@envelop/core'
       - '@fastify/websocket'
       - '@types/node'
@@ -2928,9 +3073,9 @@ snapshots:
       - '@whatwg-node/server'
       - bufferutil
       - crossws
-      - grafast
       - grafserv
       - graphile-build
+      - graphile-config
       - h3
       - hono
       - immer
@@ -2945,30 +3090,32 @@ snapshots:
       - utf-8-validate
       - ws
 
-  '@constructive-io/graphql-env@3.12.0':
+  '@constructive-io/graphql-env@3.42.2':
     dependencies:
-      '@constructive-io/graphql-types': 3.11.0
-      '@pgpmjs/env': 2.24.0
+      12factor-env: 1.35.1
+      '@constructive-io/graphql-types': 3.41.2
+      '@pgpmjs/env': 2.50.1
       deepmerge: 4.3.1
     transitivePeerDependencies:
       - supports-color
 
-  '@constructive-io/graphql-query@3.26.1(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(@types/node@22.19.19)(grafserv@1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(pg-sql2@5.0.1)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.1)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)':
+  '@constructive-io/graphql-query@4.30.1(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(@types/node@22.19.19)(grafserv@1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(pg-sql2@5.0.2)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tamedevil@0.1.2)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)':
     dependencies:
-      '@0no-co/graphql.web': 1.2.0(graphql@16.13.0)
-      '@constructive-io/fetch': 1.1.1
-      '@constructive-io/graphql-types': 3.11.0
+      '@0no-co/graphql.web': 1.3.4(graphql@16.13.0)
+      '@constructive-io/errors': 0.32.1
+      '@constructive-io/fetch': 1.2.3
+      '@constructive-io/graphql-types': 3.41.2
       ajv: 8.20.0
-      gql-ast: 3.10.0
-      grafast: 1.0.2(graphql@16.13.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphile-settings: 5.3.1(@types/node@22.19.19)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
+      gql-ast: 3.27.1
+      grafast: 1.3.0(graphql@16.13.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-settings: 6.36.3(@types/node@22.19.19)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
       graphql: 16.13.0
       inflection: 3.0.2
-      inflekt: 0.7.1
+      inflekt: 0.8.3
       lru-cache: 11.5.0
-      postgraphile: 5.0.3(7641a387edb81eed0afdd59c11cd7f08)
+      postgraphile: 5.3.0(70405357283c1ca38054fcd3ee4eba4e)
     transitivePeerDependencies:
       - '@dataplan/json'
       - '@dataplan/pg'
@@ -2996,49 +3143,43 @@ snapshots:
       - utf-8-validate
       - ws
 
-  '@constructive-io/graphql-types@3.11.0':
+  '@constructive-io/graphql-types@3.41.2':
     dependencies:
-      '@pgpmjs/types': 2.28.0
+      '@pgpmjs/types': 2.60.1
       deepmerge: 4.3.1
-      graphile-config: 1.0.1
-      pg-env: 1.15.0
+      graphile-config: 1.1.3
+      pg-env: 1.34.1
     transitivePeerDependencies:
       - supports-color
 
-  '@constructive-io/s3-streamer@2.25.0':
-    dependencies:
-      '@aws-sdk/client-s3': 3.1053.0
-      '@aws-sdk/lib-storage': 3.1053.0(@aws-sdk/client-s3@3.1053.0)
-      '@constructive-io/content-type-stream': 2.17.0
-      '@constructive-io/s3-utils': 2.17.1
-      '@pgpmjs/types': 2.28.0
+  '@constructive-io/llm-env@0.19.2': {}
 
-  '@constructive-io/s3-utils@2.17.1':
+  '@constructive-io/s3-utils@2.36.1':
     dependencies:
       '@aws-sdk/client-s3': 3.1053.0
       '@aws-sdk/lib-storage': 3.1053.0(@aws-sdk/client-s3@3.1053.0)
       '@aws-sdk/s3-request-presigner': 3.1053.0
 
-  '@constructive-io/upload-names@2.16.0': {}
+  '@constructive-io/upload-names@2.33.1': {}
 
-  '@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0))':
+  '@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0))':
     dependencies:
       chalk: 4.1.2
-      grafast: 1.0.2(graphql@16.14.0)
+      grafast: 1.3.0(graphql@16.14.0)
       tslib: 2.8.1
 
-  '@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(pg@8.21.0)':
+  '@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(pg@8.21.0)':
     dependencies:
-      '@dataplan/json': 1.0.0(grafast@1.0.2(graphql@16.14.0))
-      '@graphile/lru': 5.0.0
+      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@16.14.0))
+      '@graphile/lru': 5.0.2
       '@types/node': 22.19.19
       chalk: 4.1.2
       debug: 4.4.3
       eventemitter3: 5.0.4
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.13.0
-      pg-sql2: 5.0.1
+      pg-sql2: 5.0.2
       postgres-array: 3.0.4
       postgres-range: 1.1.4
       tslib: 2.8.1
@@ -3047,18 +3188,18 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)':
+  '@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)':
     dependencies:
-      '@dataplan/json': 1.0.0(grafast@1.0.2(graphql@16.14.0))
-      '@graphile/lru': 5.0.0
+      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@16.14.0))
+      '@graphile/lru': 5.0.2
       '@types/node': 22.19.19
       chalk: 4.1.2
       debug: 4.4.3
       eventemitter3: 5.0.4
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.14.0
-      pg-sql2: 5.0.1
+      pg-sql2: 5.0.2
       postgres-array: 3.0.4
       postgres-range: 1.1.4
       tslib: 2.8.1
@@ -3178,13 +3319,13 @@ snapshots:
 
   '@graphile-contrib/pg-many-to-many@2.0.0-rc.2': {}
 
-  '@graphile/lru@5.0.0':
+  '@graphile/lru@5.0.2':
     dependencies:
       tslib: 2.8.1
 
-  '@graphiql/plugin-doc-explorer@0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
+  '@graphiql/plugin-doc-explorer@0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
     dependencies:
-      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       '@headlessui/react': 2.2.10(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       graphql: 16.13.0
       react: 19.2.6
@@ -3196,9 +3337,9 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/plugin-doc-explorer@0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
+  '@graphiql/plugin-doc-explorer@0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
     dependencies:
-      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       '@headlessui/react': 2.2.10(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       graphql: 16.14.0
       react: 19.2.6
@@ -3210,10 +3351,10 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/plugin-history@0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
+  '@graphiql/plugin-history@0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
     dependencies:
-      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
-      '@graphiql/toolkit': 0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)
+      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/toolkit': 0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)
       react: 19.2.6
       react-compiler-runtime: 19.1.0-rc.1(react@19.2.6)
       react-dom: 19.2.6(react@19.2.6)
@@ -3226,10 +3367,10 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/plugin-history@0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
+  '@graphiql/plugin-history@0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
     dependencies:
-      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
-      '@graphiql/toolkit': 0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)
+      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/toolkit': 0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)
       react: 19.2.6
       react-compiler-runtime: 19.1.0-rc.1(react@19.2.6)
       react-dom: 19.2.6(react@19.2.6)
@@ -3242,9 +3383,9 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
+  '@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
     dependencies:
-      '@graphiql/toolkit': 0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)
+      '@graphiql/toolkit': 0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)
       '@radix-ui/react-dialog': 1.1.15(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@radix-ui/react-dropdown-menu': 2.1.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@radix-ui/react-tooltip': 1.2.8(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -3273,9 +3414,9 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
+  '@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))':
     dependencies:
-      '@graphiql/toolkit': 0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)
+      '@graphiql/toolkit': 0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)
       '@radix-ui/react-dialog': 1.1.15(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@radix-ui/react-dropdown-menu': 2.1.16(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@radix-ui/react-tooltip': 1.2.8(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -3304,43 +3445,43 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/toolkit@0.11.3(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)':
+  '@graphiql/toolkit@0.11.3(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)':
     dependencies:
       '@n1ru4l/push-pull-async-iterable-iterator': 3.2.0
       graphql: 16.13.0
       meros: 1.3.2(@types/node@22.19.19)
     optionalDependencies:
-      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.21.0)
+      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.23.4)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphiql/toolkit@0.11.3(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)':
+  '@graphiql/toolkit@0.11.3(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)':
     dependencies:
       '@n1ru4l/push-pull-async-iterable-iterator': 3.2.0
       graphql: 16.14.0
       meros: 1.3.2(@types/node@22.19.19)
     optionalDependencies:
-      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.21.0)
+      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.23.4)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphiql/toolkit@0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)':
+  '@graphiql/toolkit@0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)':
     dependencies:
       '@n1ru4l/push-pull-async-iterable-iterator': 3.2.0
       graphql: 16.13.0
       meros: 1.3.2(@types/node@22.19.19)
     optionalDependencies:
-      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.21.0)
+      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.23.4)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphiql/toolkit@0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)':
+  '@graphiql/toolkit@0.12.0(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)':
     dependencies:
       '@n1ru4l/push-pull-async-iterable-iterator': 3.2.0
       graphql: 16.14.0
       meros: 1.3.2(@types/node@22.19.19)
     optionalDependencies:
-      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.21.0)
+      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.23.4)
     transitivePeerDependencies:
       - '@types/node'
 
@@ -3354,10 +3495,10 @@ snapshots:
       react-dom: 19.2.6(react@19.2.6)
       use-sync-external-store: 1.6.0(react@19.2.6)
 
-  '@inquirerer/utils@3.3.7':
+  '@inquirerer/utils@3.4.3':
     dependencies:
-      appstash: 0.7.0
-      inquirerer: 4.8.1
+      appstash: 0.11.0
+      inquirerer: 4.10.1
       semver: 7.8.1
 
   '@internationalized/date@3.12.1':
@@ -3456,58 +3597,129 @@ snapshots:
   '@oxfmt/binding-win32-x64-msvc@0.51.0':
     optional: true
 
-  '@pgpmjs/core@6.20.1':
+  '@pgpmjs/ast@0.18.2':
     dependencies:
-      '@pgpmjs/env': 2.24.0
-      '@pgpmjs/logger': 2.11.0
-      '@pgpmjs/server-utils': 3.12.0
-      '@pgpmjs/types': 2.28.0
-      csv-to-pg: 3.17.1
-      genomic: 5.4.0
+      '@pgpmjs/env': 2.50.1
+      '@pgpmjs/types': 2.60.1
+
+  '@pgpmjs/bundle@0.21.2':
+    dependencies:
+      '@pgpmjs/ast': 0.18.2
+      '@pgpmjs/traverse': 0.18.2
+
+  '@pgpmjs/core@7.38.2':
+    dependencies:
+      '@pgpmjs/ast': 0.18.2
+      '@pgpmjs/bundle': 0.21.2
+      '@pgpmjs/diff': 0.12.2
+      '@pgpmjs/env': 2.50.1
+      '@pgpmjs/logger': 2.28.1
+      '@pgpmjs/server-utils': 3.32.1
+      '@pgpmjs/slice': 0.23.2
+      '@pgpmjs/transform': 0.34.2
+      '@pgpmjs/types': 2.60.1
+      cross-spawn: 7.0.6
+      csv-to-pg: 4.18.1
+      genomic: 5.6.14
+      git-changed: 0.4.2
       glob: 13.0.6
-      minimatch: 10.2.5
       parse-package-name: 1.0.0
       pg: 8.21.0
-      pg-cache: 3.11.0
-      pg-env: 1.15.0
-      pgsql-deparser: 17.18.3
-      pgsql-parser: 17.9.15
-      yanse: 0.2.1
+      pg-cache: 3.33.1
+      pg-env: 1.34.1
+      pgsql-deparser: 18.5.11
+      pgsql-parser: 18.4.11
+      semver: 7.8.6
+      yaml: 2.9.1
+      yanse: 0.2.4
     transitivePeerDependencies:
       - pg-native
       - supports-color
 
-  '@pgpmjs/env@2.24.0':
+  '@pgpmjs/diff@0.12.2':
     dependencies:
-      '@pgpmjs/types': 2.28.0
+      '@pgpmjs/ast': 0.18.2
+      '@pgpmjs/naming-spec': 0.7.1
+      '@pgpmjs/transform': 0.34.2
+
+  '@pgpmjs/env@2.50.1':
+    dependencies:
+      12factor-env: 1.35.1
+      '@pgpmjs/types': 2.60.1
       deepmerge: 4.3.1
 
-  '@pgpmjs/logger@2.11.0':
+  '@pgpmjs/logger@2.28.1':
     dependencies:
-      yanse: 0.2.1
+      yanse: 0.2.4
 
-  '@pgpmjs/server-utils@3.12.0':
+  '@pgpmjs/naming-spec@0.7.1': {}
+
+  '@pgpmjs/server-utils@3.32.1':
     dependencies:
-      '@pgpmjs/logger': 2.11.0
-      '@pgpmjs/types': 2.28.0
+      '@pgpmjs/logger': 2.28.1
+      '@pgpmjs/types': 2.60.1
       cors: 2.8.6
       express: 5.2.1
       lru-cache: 11.5.0
     transitivePeerDependencies:
       - supports-color
 
-  '@pgpmjs/types@2.28.0':
+  '@pgpmjs/slice@0.23.2':
     dependencies:
-      pg-env: 1.15.0
+      '@pgpmjs/ast': 0.18.2
+      '@pgpmjs/transform': 0.34.2
+      minimatch: 10.2.6
+      plpgsql-parser: 18.6.18
 
-  '@pgsql/quotes@17.1.0': {}
-
-  '@pgsql/types@17.6.2': {}
-
-  '@pgsql/utils@17.8.17':
+  '@pgpmjs/transform@0.34.2':
     dependencies:
-      '@pgsql/types': 17.6.2
-      nested-obj: 0.2.2
+      '@pgpmjs/ast': 0.18.2
+      '@pgpmjs/naming-spec': 0.7.1
+      '@pgsql/scripts': 18.5.18
+      '@pgsql/semantics': 18.2.18
+      '@pgsql/transform': 18.18.18
+      plpgsql-parser: 18.6.18
+
+  '@pgpmjs/traverse@0.18.2':
+    dependencies:
+      '@pgpmjs/ast': 0.18.2
+
+  '@pgpmjs/types@2.60.1':
+    dependencies:
+      '@constructive-io/errors': 0.32.1
+      pg-env: 1.34.1
+
+  '@pgsql/quotes@18.2.7': {}
+
+  '@pgsql/scripts@18.5.18':
+    dependencies:
+      '@pgsql/quotes': 18.2.7
+      '@pgsql/transform': 18.18.18
+      plpgsql-parser: 18.6.18
+
+  '@pgsql/semantics@18.2.18':
+    dependencies:
+      '@pgsql/traverse': 18.8.18
+      plpgsql-parser: 18.6.18
+
+  '@pgsql/transform@18.18.18':
+    dependencies:
+      '@pgsql/quotes': 18.2.7
+      '@pgsql/semantics': 18.2.18
+      '@pgsql/traverse': 18.8.18
+      plpgsql-parser: 18.6.18
+
+  '@pgsql/traverse@18.8.18':
+    dependencies:
+      '@pgsql/types': 18.0.0
+      plpgsql-deparser: 18.3.17
+
+  '@pgsql/types@18.0.0': {}
+
+  '@pgsql/utils@18.3.18':
+    dependencies:
+      '@pgsql/types': 18.0.0
+      nested-obj: 0.2.3
 
   '@pkgjs/parseargs@0.11.0':
     optional: true
@@ -3845,6 +4057,8 @@ snapshots:
 
   '@types/semver@7.7.1': {}
 
+  accept-language-parser@1.5.0: {}
+
   accepts@2.0.0:
     dependencies:
       mime-types: 3.0.2
@@ -3867,7 +4081,7 @@ snapshots:
 
   ansi-styles@6.2.3: {}
 
-  appstash@0.7.0: {}
+  appstash@0.11.0: {}
 
   argparse@2.0.1: {}
 
@@ -3907,6 +4121,10 @@ snapshots:
       balanced-match: 1.0.2
 
   brace-expansion@5.0.6:
+    dependencies:
+      balanced-match: 4.0.4
+
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -3995,14 +4213,14 @@ snapshots:
 
   csv-parser@3.2.1: {}
 
-  csv-to-pg@3.17.1:
+  csv-to-pg@4.18.1:
     dependencies:
-      '@pgsql/types': 17.6.2
-      '@pgsql/utils': 17.8.17
+      '@pgsql/types': 18.0.0
+      '@pgsql/utils': 18.3.18
       csv-parser: 3.2.1
-      inquirerer: 4.8.1
+      inquirerer: 4.10.1
       js-yaml: 4.1.1
-      pgsql-deparser: 17.18.3
+      pgsql-deparser: 18.5.11
 
   debounce-promise@3.1.2: {}
 
@@ -4037,6 +4255,10 @@ snapshots:
   encodeurl@2.0.0: {}
 
   entities@4.5.0: {}
+
+  envalid@8.2.0:
+    dependencies:
+      tslib: 2.8.1
 
   es-define-property@1.0.1: {}
 
@@ -4078,8 +4300,6 @@ snapshots:
   escalade@3.2.0: {}
 
   escape-html@1.0.3: {}
-
-  etag-hash@2.17.0: {}
 
   etag@1.8.1: {}
 
@@ -4151,6 +4371,8 @@ snapshots:
 
   find-and-require-package-json@0.9.1: {}
 
+  find-and-require-package-json@0.9.3: {}
+
   follow-redirects@1.16.0(debug@4.4.3):
     optionalDependencies:
       debug: 4.4.3
@@ -4181,10 +4403,10 @@ snapshots:
 
   function-bind@1.1.2: {}
 
-  genomic@5.4.0:
+  genomic@5.6.14:
     dependencies:
-      appstash: 0.7.0
-      inquirerer: 4.8.1
+      appstash: 0.11.0
+      inquirerer: 4.10.1
 
   get-caller-file@2.0.5: {}
 
@@ -4211,6 +4433,8 @@ snapshots:
   get-value@3.0.1:
     dependencies:
       isobject: 3.0.1
+
+  git-changed@0.4.2: {}
 
   glob@10.5.0:
     dependencies:
@@ -4242,45 +4466,49 @@ snapshots:
     dependencies:
       graphql: 16.13.0
 
-  grafast@1.0.2(graphql@16.13.0):
+  gql-ast@3.27.1:
     dependencies:
-      '@graphile/lru': 5.0.0
+      graphql: 16.13.0
+
+  grafast@1.3.0(graphql@16.13.0):
+    dependencies:
+      '@graphile/lru': 5.0.2
       chalk: 4.1.2
       debug: 4.4.3
       eventemitter3: 5.0.4
-      graphile-config: 1.0.1
+      graphile-config: 1.1.3
       graphql: 16.13.0
       iterall: 1.3.0
       tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
-  grafast@1.0.2(graphql@16.14.0):
+  grafast@1.3.0(graphql@16.14.0):
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.2
       chalk: 4.1.2
       debug: 4.4.3
       eventemitter3: 5.0.4
-      graphile-config: 1.0.1
+      graphile-config: 1.1.3
       graphql: 16.14.0
       iterall: 1.3.0
       tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
-  grafserv@1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0):
+  grafserv@1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4):
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.2
       debug: 4.4.3
       eventemitter3: 5.0.4
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.13.0
-      graphql-ws: 6.0.8(graphql@16.13.0)(ws@8.21.0)
-      ruru: 2.0.0(@types/node@22.19.19)(debug@4.4.3)(graphile-config@1.0.1)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      graphql-ws: 6.0.8(graphql@16.13.0)(ws@8.23.4)
+      ruru: 2.0.4(@types/node@22.19.19)(debug@4.4.3)(graphile-config@1.1.3)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       tslib: 2.8.1
     optionalDependencies:
-      ws: 8.21.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@fastify/websocket'
       - '@types/node'
@@ -4293,19 +4521,19 @@ snapshots:
       - supports-color
       - use-sync-external-store
 
-  grafserv@1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0):
+  grafserv@1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4):
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.2
       debug: 4.4.3
       eventemitter3: 5.0.4
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.14.0
-      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.21.0)
-      ruru: 2.0.0(@types/node@22.19.19)(debug@4.4.3)(graphile-config@1.0.1)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      graphql-ws: 6.0.8(graphql@16.14.0)(ws@8.23.4)
+      ruru: 2.0.4(@types/node@22.19.19)(debug@4.4.3)(graphile-config@1.1.3)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       tslib: 2.8.1
     optionalDependencies:
-      ws: 8.21.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@fastify/websocket'
       - '@types/node'
@@ -4318,107 +4546,108 @@ snapshots:
       - supports-color
       - use-sync-external-store
 
-  graphile-bucket-provisioner-plugin@0.11.1(09b7aeb22c6acf23f0a945ccc90c1436):
+  graphile-bucket-provisioner-plugin@1.21.2(b93914eee0c98becc48b7a247d67afae):
     dependencies:
-      '@constructive-io/bucket-provisioner': 0.11.1
-      '@pgpmjs/logger': 2.11.0
-      '@pgsql/quotes': 17.1.0
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(tamedevil@0.1.1)
+      '@constructive-io/bucket-provisioner': 0.34.2
+      '@pgpmjs/logger': 2.28.1
+      '@pgsql/quotes': 18.2.7
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-storage-registry: 0.6.1
+      graphile-utils: 5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(tamedevil@0.1.2)
       graphql: 16.13.0
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
 
-  graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1):
+  graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
       '@types/node': 22.19.19
       debug: 4.4.3
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.13.0
       jsonwebtoken: 9.0.3
-      pg-introspection: 1.0.1
-      pg-sql2: 5.0.1
-      tamedevil: 0.1.1
+      pg-introspection: 2.0.0
+      pg-sql2: 5.0.2
+      tamedevil: 0.1.2
       tslib: 2.8.1
     optionalDependencies:
       pg: 8.21.0
     transitivePeerDependencies:
       - supports-color
 
-  graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1):
+  graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
       '@types/node': 22.19.19
       debug: 4.4.3
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.14.0
       jsonwebtoken: 9.0.3
-      pg-introspection: 1.0.1
-      pg-sql2: 5.0.1
-      tamedevil: 0.1.1
+      pg-introspection: 2.0.0
+      pg-sql2: 5.0.2
+      tamedevil: 0.1.2
       tslib: 2.8.1
     optionalDependencies:
       pg: 8.21.0
     transitivePeerDependencies:
       - supports-color
 
-  graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0):
+  graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0):
     dependencies:
       '@types/node': 22.19.19
       '@types/pluralize': 0.0.33
       '@types/semver': 7.7.1
       chalk: 4.1.2
       debug: 4.4.3
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.13.0
       lodash: 4.18.1
       pluralize: 7.0.0
       semver: 7.8.1
-      tamedevil: 0.1.1
+      tamedevil: 0.1.2
       transliteration: 2.6.1
       tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
-  graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0):
+  graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0):
     dependencies:
       '@types/node': 22.19.19
       '@types/pluralize': 0.0.33
       '@types/semver': 7.7.1
       chalk: 4.1.2
       debug: 4.4.3
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.14.0
       lodash: 4.18.1
       pluralize: 7.0.0
       semver: 7.8.1
-      tamedevil: 0.1.1
+      tamedevil: 0.1.2
       transliteration: 2.6.1
       tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
-  graphile-bulk-mutations@0.4.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970)):
+  graphile-bulk-mutations@1.22.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
       graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
 
-  graphile-config@1.0.1:
+  graphile-config@1.1.3:
     dependencies:
       chalk: 4.1.2
       debug: 4.4.3
@@ -4429,101 +4658,184 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  graphile-connection-filter@1.11.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970)):
+  graphile-connection-filter@2.22.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-plugin-utils: 1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
       graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
 
-  graphile-connection-filter@1.11.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970)):
+  graphile-connection-filter@2.22.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-plugin-utils: 1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
       graphql: 16.14.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
 
-  graphile-ltree@1.8.1(95798bd42f2ffc00da3031ac38ba7814):
+  graphile-history@1.14.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
       graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+
+  graphile-i18n@2.23.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
+    dependencies:
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      accept-language-parser: 1.5.0
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-plugin-utils: 1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphql: 16.13.0
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+
+  graphile-llm@1.31.3(f9569b42762f111670b9d34cc0abfb9c):
+    dependencies:
+      '@agentic-kit/metering': 0.7.1
+      '@constructive-io/llm-env': 0.19.2
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphql: 16.13.0
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
     optionalDependencies:
-      graphile-connection-filter: 1.11.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970))
+      graphile-search: 2.24.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-utils: 5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(tamedevil@0.1.2)
 
-  graphile-pg-aggregates@1.4.1(95798bd42f2ffc00da3031ac38ba7814):
+  graphile-ltree@2.22.3(ffb71b16ddad19f86d17d430c598d84b):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphile-connection-filter: 1.11.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970))
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
       graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
-
-  graphile-postgis@2.17.1(95798bd42f2ffc00da3031ac38ba7814):
-    dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
     optionalDependencies:
-      graphile-connection-filter: 1.11.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970))
+      graphile-connection-filter: 2.22.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
 
-  graphile-presigned-url-plugin@0.19.1(09b7aeb22c6acf23f0a945ccc90c1436):
+  graphile-meta@1.19.0(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
+    dependencies:
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-storage-registry: 0.6.1
+      graphql: 16.13.0
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+
+  graphile-pg-aggregates@2.22.3(ffb71b16ddad19f86d17d430c598d84b):
+    dependencies:
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-connection-filter: 2.22.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-plugin-utils: 1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphql: 16.13.0
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+
+  graphile-plugin-utils@1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
+    dependencies:
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphql: 16.13.0
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+
+  graphile-plugin-utils@1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
+    dependencies:
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphql: 16.14.0
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+
+  graphile-postgis@3.23.3(ffb71b16ddad19f86d17d430c598d84b):
+    dependencies:
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphql: 16.13.0
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+    optionalDependencies:
+      graphile-connection-filter: 2.22.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+
+  graphile-presigned-url-plugin@1.34.1(e2b7be38fbfce791877248bdb3ad4e13):
     dependencies:
       '@aws-sdk/client-s3': 3.1053.0
       '@aws-sdk/s3-request-presigner': 3.1053.0
-      '@pgpmjs/logger': 2.11.0
-      '@pgsql/quotes': 17.1.0
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(tamedevil@0.1.1)
+      '@constructive-io/errors': 0.32.1
+      '@constructive-io/s3-utils': 2.36.1
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      '@pgpmjs/logger': 2.28.1
+      '@pgsql/quotes': 18.2.7
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-plugin-utils: 1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-storage-registry: 0.6.1
+      graphile-utils: 5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(tamedevil@0.1.2)
       graphql: 16.13.0
       lru-cache: 11.5.0
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
-
-  graphile-realtime-subscriptions@0.7.1(09b7aeb22c6acf23f0a945ccc90c1436):
-    dependencies:
-      '@pgpmjs/logger': 2.11.0
-      '@pgsql/quotes': 17.1.0
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(tamedevil@0.1.1)
-      graphql: 16.13.0
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
-
-  graphile-schema@1.21.1(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0):
-    dependencies:
-      deepmerge: 4.3.1
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)
-      graphile-config: 1.0.1
-      graphile-settings: 5.3.1(@types/node@22.19.19)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
-      graphql: 16.13.0
-      pg-cache: 3.11.0
-      pg-env: 1.15.0
+      mime-bytes: 0.35.1
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
     transitivePeerDependencies:
+      - pg-sql2
+
+  graphile-realtime-subscriptions@1.15.2(b93914eee0c98becc48b7a247d67afae):
+    dependencies:
+      '@pgpmjs/logger': 2.28.1
+      '@pgsql/quotes': 18.2.7
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-utils: 5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(tamedevil@0.1.2)
+      graphql: 16.13.0
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+
+  graphile-schema@2.24.3(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(@types/node@22.19.19)(pg-sql2@5.0.2)(pg@8.21.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4):
+    dependencies:
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      deepmerge: 4.3.1
+      grafast: 1.3.0(graphql@16.13.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)
+      graphile-config: 1.1.3
+      graphile-settings: 6.36.3(@types/node@22.19.19)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
+      graphql: 16.13.0
+      pg-cache: 3.33.1
+      pg-env: 1.34.1
+    transitivePeerDependencies:
+      - '@dataplan/json'
       - '@envelop/core'
       - '@fastify/websocket'
       - '@types/node'
@@ -4532,11 +4844,12 @@ snapshots:
       - '@whatwg-node/server'
       - bufferutil
       - crossws
-      - grafast
       - h3
       - hono
       - immer
+      - pg
       - pg-native
+      - pg-sql2
       - react
       - react-dom
       - supports-color
@@ -4544,59 +4857,71 @@ snapshots:
       - utf-8-validate
       - ws
 
-  graphile-search@1.14.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970)):
+  graphile-search@2.24.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-plugin-utils: 1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
       graphql: 16.13.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
 
-  graphile-settings@5.3.1(@types/node@22.19.19)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0):
+  graphile-search@2.24.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)):
+    dependencies:
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-plugin-utils: 1.16.1(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphql: 16.14.0
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63)
+    optional: true
+
+  graphile-settings@6.36.3(@types/node@22.19.19)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4):
     dependencies:
       '@aws-sdk/client-s3': 3.1053.0
-      '@constructive-io/bucket-provisioner': 0.11.1
-      '@constructive-io/graphql-env': 3.12.0
-      '@constructive-io/graphql-types': 3.11.0
-      '@constructive-io/s3-streamer': 2.25.0
-      '@constructive-io/s3-utils': 2.17.1
-      '@constructive-io/upload-names': 2.16.0
-      '@dataplan/json': 1.0.0(grafast@1.0.2(graphql@16.14.0))
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(pg@8.21.0)
+      '@constructive-io/bucket-provisioner': 0.34.2
+      '@constructive-io/graphql-env': 3.42.2
+      '@constructive-io/graphql-types': 3.41.2
+      '@constructive-io/upload-names': 2.33.1
+      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@16.14.0))
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(pg@8.21.0)
       '@graphile-contrib/pg-many-to-many': 2.0.0-rc.2
-      '@pgpmjs/logger': 2.11.0
-      '@pgpmjs/types': 2.28.0
-      '@pgsql/quotes': 17.1.0
+      '@pgpmjs/logger': 2.28.1
+      '@pgpmjs/types': 2.60.1
+      '@pgsql/quotes': 18.2.7
       cors: 2.8.6
       express: 5.2.1
-      grafast: 1.0.2(graphql@16.13.0)
-      grafserv: 1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
-      graphile-bucket-provisioner-plugin: 0.11.1(09b7aeb22c6acf23f0a945ccc90c1436)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-bulk-mutations: 0.4.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970))
-      graphile-config: 1.0.1
-      graphile-connection-filter: 1.11.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970))
-      graphile-ltree: 1.8.1(95798bd42f2ffc00da3031ac38ba7814)
-      graphile-pg-aggregates: 1.4.1(95798bd42f2ffc00da3031ac38ba7814)
-      graphile-postgis: 2.17.1(95798bd42f2ffc00da3031ac38ba7814)
-      graphile-presigned-url-plugin: 0.19.1(09b7aeb22c6acf23f0a945ccc90c1436)
-      graphile-realtime-subscriptions: 0.7.1(09b7aeb22c6acf23f0a945ccc90c1436)
-      graphile-search: 1.14.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970))
-      graphile-sql-expression-validator: 2.13.1(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)
-      graphile-upload-plugin: 2.11.1(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970))
-      graphile-utils: 5.0.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(tamedevil@0.1.1)
+      grafast: 1.3.0(graphql@16.13.0)
+      grafserv: 1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
+      graphile-bucket-provisioner-plugin: 1.21.2(b93914eee0c98becc48b7a247d67afae)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-bulk-mutations: 1.22.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-config: 1.1.3
+      graphile-connection-filter: 2.22.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-history: 1.14.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-i18n: 2.23.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-llm: 1.31.3(f9569b42762f111670b9d34cc0abfb9c)
+      graphile-ltree: 2.22.3(ffb71b16ddad19f86d17d430c598d84b)
+      graphile-meta: 1.19.0(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-pg-aggregates: 2.22.3(ffb71b16ddad19f86d17d430c598d84b)
+      graphile-postgis: 3.23.3(ffb71b16ddad19f86d17d430c598d84b)
+      graphile-presigned-url-plugin: 1.34.1(e2b7be38fbfce791877248bdb3ad4e13)
+      graphile-realtime-subscriptions: 1.15.2(b93914eee0c98becc48b7a247d67afae)
+      graphile-search: 2.24.3(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(pg-sql2@5.0.2)(postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63))
+      graphile-utils: 5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(tamedevil@0.1.2)
       graphql: 16.13.0
-      inflekt: 0.7.1
+      inflekt: 0.8.3
       lru-cache: 11.5.0
       pg: 8.21.0
-      pg-query-context: 2.16.0
-      pg-sql2: 5.0.1
-      postgraphile: 5.0.3(7641a387edb81eed0afdd59c11cd7f08)
-      request-ip: 3.3.0
-      tamedevil: 0.1.1
+      pg-query-context: 2.34.1
+      pg-sql2: 5.0.2
+      postgraphile: 5.3.0(70405357283c1ca38054fcd3ee4eba4e)
+      tamedevil: 0.1.2
     transitivePeerDependencies:
       - '@envelop/core'
       - '@fastify/websocket'
@@ -4617,61 +4942,45 @@ snapshots:
       - utf-8-validate
       - ws
 
-  graphile-sql-expression-validator@2.13.1(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0):
-    dependencies:
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphql: 16.13.0
-      pgsql-deparser: 17.18.3
-      pgsql-parser: 17.9.15
+  graphile-storage-registry@0.6.1: {}
 
-  graphile-upload-plugin@2.11.1(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970)):
+  graphile-utils@5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(tamedevil@0.1.2):
     dependencies:
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphql: 16.13.0
-      postgraphile: 5.0.3(c4109dd10f540d4570a088e5b5d32970)
-
-  graphile-utils@5.0.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(tamedevil@0.1.1):
-    dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
       debug: 4.4.3
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.13.0
       json5: 2.2.3
-      tamedevil: 0.1.1
+      tamedevil: 0.1.2
       tslib: 2.8.1
     optionalDependencies:
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
     transitivePeerDependencies:
       - supports-color
 
-  graphile-utils@5.0.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(tamedevil@0.1.1):
+  graphile-utils@5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(tamedevil@0.1.2):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
       debug: 4.4.3
-      grafast: 1.0.2(graphql@16.14.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-config: 1.0.1
+      grafast: 1.3.0(graphql@16.14.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-config: 1.1.3
       graphql: 16.14.0
       json5: 2.2.3
-      tamedevil: 0.1.1
+      tamedevil: 0.1.2
       tslib: 2.8.1
     optionalDependencies:
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
     transitivePeerDependencies:
       - supports-color
 
-  graphiql@5.2.3(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
+  graphiql@5.2.3(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
     dependencies:
-      '@graphiql/plugin-doc-explorer': 0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
-      '@graphiql/plugin-history': 0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
-      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/plugin-doc-explorer': 0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/plugin-history': 0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       graphql: 16.13.0
       react: 19.2.6
       react-compiler-runtime: 19.1.0-rc.1(react@19.2.6)
@@ -4685,11 +4994,11 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  graphiql@5.2.3(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
+  graphiql@5.2.3(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
     dependencies:
-      '@graphiql/plugin-doc-explorer': 0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
-      '@graphiql/plugin-history': 0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
-      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/plugin-doc-explorer': 0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/plugin-history': 0.4.2(@graphiql/react@0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)))(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/react': 0.37.5(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       graphql: 16.14.0
       react: 19.2.6
       react-compiler-runtime: 19.1.0-rc.1(react@19.2.6)
@@ -4717,17 +5026,17 @@ snapshots:
       nullthrows: 1.1.1
       vscode-languageserver-types: 3.17.5
 
-  graphql-ws@6.0.8(graphql@16.13.0)(ws@8.21.0):
+  graphql-ws@6.0.8(graphql@16.13.0)(ws@8.23.4):
     dependencies:
       graphql: 16.13.0
     optionalDependencies:
-      ws: 8.21.0
+      ws: 8.23.4
 
-  graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0):
+  graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4):
     dependencies:
       graphql: 16.14.0
     optionalDependencies:
-      ws: 8.21.0
+      ws: 8.23.4
 
   graphql@16.13.0: {}
 
@@ -4765,10 +5074,10 @@ snapshots:
 
   inflection@3.0.2: {}
 
-  inflekt@0.7.1:
+  inflekt@0.8.3:
     dependencies:
       inflection: 3.0.2
-      komoji: 0.9.0
+      komoji: 0.9.3
 
   inflight@1.0.6:
     dependencies:
@@ -4777,12 +5086,13 @@ snapshots:
 
   inherits@2.0.4: {}
 
-  inquirerer@4.8.1:
+  inquirerer@4.10.1:
     dependencies:
       deepmerge: 4.3.1
-      find-and-require-package-json: 0.9.1
+      find-and-require-package-json: 0.9.3
       minimist: 1.2.8
-      yanse: 0.2.1
+      string-width: 4.2.3
+      yanse: 0.2.4
 
   interpret@3.1.1: {}
 
@@ -4852,11 +5162,11 @@ snapshots:
       jwa: 2.0.1
       safe-buffer: 5.2.1
 
-  komoji@0.9.0: {}
+  komoji@0.9.3: {}
 
-  libpg-query@17.7.3:
+  libpg-query@18.3.0:
     dependencies:
-      '@pgsql/types': 17.6.2
+      '@pgsql/types': 18.0.0
 
   linkify-it@5.0.1:
     dependencies:
@@ -4903,7 +5213,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 22.19.19
 
-  mime-bytes@0.17.0: {}
+  mime-bytes@0.35.1: {}
 
   mime-db@1.54.0: {}
 
@@ -4914,6 +5224,10 @@ snapshots:
   minimatch@10.2.5:
     dependencies:
       brace-expansion: 5.0.6
+
+  minimatch@10.2.6:
+    dependencies:
+      brace-expansion: 5.1.6
 
   minimatch@3.1.5:
     dependencies:
@@ -4957,7 +5271,7 @@ snapshots:
 
   negotiator@1.0.0: {}
 
-  nested-obj@0.2.2: {}
+  nested-obj@0.2.3: {}
 
   noms@0.0.0:
     dependencies:
@@ -5026,13 +5340,14 @@ snapshots:
 
   path-to-regexp@8.4.2: {}
 
-  pg-cache@3.11.0:
+  pg-cache@3.33.1:
     dependencies:
-      '@pgpmjs/logger': 2.11.0
-      '@pgpmjs/types': 2.28.0
+      12factor-env: 1.35.1
+      '@pgpmjs/logger': 2.28.1
+      '@pgpmjs/types': 2.60.1
       lru-cache: 11.5.0
       pg: 8.21.0
-      pg-env: 1.15.0
+      pg-env: 1.34.1
     transitivePeerDependencies:
       - pg-native
 
@@ -5043,11 +5358,13 @@ snapshots:
 
   pg-copy-streams@7.0.0: {}
 
-  pg-env@1.15.0: {}
+  pg-env@1.34.1:
+    dependencies:
+      12factor-env: 1.35.1
 
   pg-int8@1.0.1: {}
 
-  pg-introspection@1.0.1:
+  pg-introspection@2.0.0:
     dependencies:
       tslib: 2.8.1
 
@@ -5057,13 +5374,13 @@ snapshots:
 
   pg-protocol@1.14.0: {}
 
-  pg-query-context@2.16.0:
+  pg-query-context@2.34.1:
     dependencies:
       pg: 8.21.0
     transitivePeerDependencies:
       - pg-native
 
-  pg-seed@0.14.1:
+  pg-seed@0.31.1:
     dependencies:
       csv-parse: 6.2.1
       pg: 8.21.0
@@ -5071,9 +5388,9 @@ snapshots:
     transitivePeerDependencies:
       - pg-native
 
-  pg-sql2@5.0.1:
+  pg-sql2@5.0.2:
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.2
       tslib: 2.8.1
 
   pg-types@2.2.0:
@@ -5098,92 +5415,106 @@ snapshots:
     dependencies:
       split2: 4.2.0
 
-  pgsql-client@3.15.1:
+  pgsql-client@4.20.2:
     dependencies:
-      '@pgpmjs/core': 6.20.1
-      '@pgpmjs/logger': 2.11.0
-      '@pgpmjs/types': 2.28.0
+      '@pgpmjs/core': 7.38.2
+      '@pgpmjs/logger': 2.28.1
+      '@pgpmjs/types': 2.60.1
       pg: 8.21.0
-      pg-env: 1.15.0
+      pg-env: 1.34.1
     transitivePeerDependencies:
       - pg-native
       - supports-color
 
-  pgsql-deparser@17.18.3:
+  pgsql-deparser@18.5.11:
     dependencies:
-      '@pgsql/quotes': 17.1.0
-      '@pgsql/types': 17.6.2
+      '@pgsql/quotes': 18.2.7
+      '@pgsql/types': 18.0.0
 
-  pgsql-parser@17.9.15:
+  pgsql-parser@18.4.11:
     dependencies:
-      '@pgsql/types': 17.6.2
-      libpg-query: 17.7.3
-      pgsql-deparser: 17.18.3
+      '@pgsql/types': 18.0.0
+      libpg-query: 18.3.0
+      pgsql-deparser: 18.5.11
 
-  pgsql-seed@2.15.1:
+  pgsql-seed@3.19.2:
     dependencies:
-      '@pgpmjs/core': 6.20.1
-      '@pgpmjs/env': 2.24.0
+      '@pgpmjs/core': 7.38.2
+      '@pgpmjs/env': 2.50.1
       pg: 8.21.0
-      pg-env: 1.15.0
-      pg-seed: 0.14.1
+      pg-env: 1.34.1
+      pg-seed: 0.31.1
     transitivePeerDependencies:
       - pg-native
       - supports-color
 
   picomatch-browser@2.2.6: {}
 
+  plpgsql-deparser@18.3.17:
+    dependencies:
+      '@pgsql/types': 18.0.0
+      libpg-query: 18.3.0
+      pgsql-deparser: 18.5.11
+
+  plpgsql-parser@18.6.18:
+    dependencies:
+      '@pgsql/traverse': 18.8.18
+      '@pgsql/types': 18.0.0
+      libpg-query: 18.3.0
+      pgsql-deparser: 18.5.11
+      plpgsql-deparser: 18.3.17
+
   pluralize@7.0.0: {}
 
-  postgraphile@5.0.3(7641a387edb81eed0afdd59c11cd7f08):
+  postgraphile@5.3.0(1af9c0f9537cf3ba3e56cba89f2a9e63):
     dependencies:
-      '@dataplan/json': 1.0.0(grafast@1.0.2(graphql@16.14.0))
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      '@graphile/lru': 5.0.0
+      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@16.14.0))
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      '@graphile/lru': 5.0.2
       '@types/node': 22.19.19
       '@types/pg': 8.20.0
       debug: 4.4.3
-      grafast: 1.0.2(graphql@16.14.0)
-      grafserv: 1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.13.0)(tamedevil@0.1.1)
-      graphql: 16.13.0
+      grafast: 1.3.0(graphql@16.14.0)
+      grafserv: 1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-utils: 5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(tamedevil@0.1.2)
+      graphql: 16.14.0
       iterall: 1.3.0
       jsonwebtoken: 9.0.3
       pg: 8.21.0
-      pg-sql2: 5.0.1
-      tamedevil: 0.1.1
+      pg-sql2: 5.0.2
+      tamedevil: 0.1.2
       tslib: 2.8.1
-      ws: 8.21.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - supports-color
       - utf-8-validate
 
-  postgraphile@5.0.3(c4109dd10f540d4570a088e5b5d32970):
+  postgraphile@5.3.0(70405357283c1ca38054fcd3ee4eba4e):
     dependencies:
-      '@dataplan/json': 1.0.0(grafast@1.0.2(graphql@16.14.0))
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)
-      '@graphile/lru': 5.0.0
+      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@16.14.0))
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)
+      '@graphile/lru': 5.0.2
       '@types/node': 22.19.19
       '@types/pg': 8.20.0
       debug: 4.4.3
-      grafast: 1.0.2(graphql@16.14.0)
-      grafserv: 1.0.0(@types/node@22.19.19)(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.21.0)
-      graphile-build: 5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.1(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.14.0)))(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0))(grafast@1.0.2(graphql@16.14.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(pg-sql2@5.0.1)(pg@8.21.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0))(graphile-config@1.0.1)(graphql@16.14.0)(tamedevil@0.1.1)
-      graphql: 16.14.0
+      grafast: 1.3.0(graphql@16.14.0)
+      grafserv: 1.0.4(@types/node@22.19.19)(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))(ws@8.23.4)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-utils: 5.2.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.14.0)))(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0))(grafast@1.3.0(graphql@16.14.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0)(pg-sql2@5.0.2)(pg@8.21.0)(tamedevil@0.1.2))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.14.0))(graphile-config@1.1.3)(graphql@16.13.0)(tamedevil@0.1.2)
+      graphql: 16.13.0
       iterall: 1.3.0
       jsonwebtoken: 9.0.3
       pg: 8.21.0
-      pg-sql2: 5.0.1
-      tamedevil: 0.1.1
+      pg-sql2: 5.0.2
+      tamedevil: 0.1.2
       tslib: 2.8.1
-      ws: 8.21.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -5217,6 +5548,8 @@ snapshots:
   qs@6.15.2:
     dependencies:
       side-channel: 1.1.0
+
+  query-spec@0.15.1: {}
 
   range-parser@1.2.1: {}
 
@@ -5306,8 +5639,6 @@ snapshots:
       string_decoder: 1.3.0
       util-deprecate: 1.0.2
 
-  request-ip@3.3.0: {}
-
   require-directory@2.1.1: {}
 
   require-from-string@2.0.2: {}
@@ -5328,10 +5659,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ruru-types@2.0.0(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
+  ruru-types@2.0.1(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
     dependencies:
-      '@graphiql/toolkit': 0.11.3(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)
-      graphiql: 5.2.3(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/toolkit': 0.11.3(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)
+      graphiql: 5.2.3(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       graphql: 16.13.0
     optionalDependencies:
       react: 19.2.6
@@ -5345,10 +5676,10 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  ruru-types@2.0.0(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
+  ruru-types@2.0.1(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
     dependencies:
-      '@graphiql/toolkit': 0.11.3(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)
-      graphiql: 5.2.3(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      '@graphiql/toolkit': 0.11.3(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)
+      graphiql: 5.2.3(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       graphql: 16.14.0
     optionalDependencies:
       react: 19.2.6
@@ -5362,13 +5693,13 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  ruru@2.0.0(@types/node@22.19.19)(debug@4.4.3)(graphile-config@1.0.1)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
+  ruru@2.0.4(@types/node@22.19.19)(debug@4.4.3)(graphile-config@1.1.3)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
     dependencies:
       '@emotion/is-prop-valid': 1.4.0
-      graphile-config: 1.0.1
+      graphile-config: 1.1.3
       graphql: 16.13.0
       http-proxy: 1.18.1(debug@4.4.3)
-      ruru-types: 2.0.0(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      ruru-types: 2.0.1(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.13.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       tslib: 2.8.1
       yargs: 17.7.2
     optionalDependencies:
@@ -5383,13 +5714,13 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  ruru@2.0.0(@types/node@22.19.19)(debug@4.4.3)(graphile-config@1.0.1)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
+  ruru@2.0.4(@types/node@22.19.19)(debug@4.4.3)(graphile-config@1.1.3)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6)):
     dependencies:
       '@emotion/is-prop-valid': 1.4.0
-      graphile-config: 1.0.1
+      graphile-config: 1.1.3
       graphql: 16.14.0
       http-proxy: 1.18.1(debug@4.4.3)
-      ruru-types: 2.0.0(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.21.0))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
+      ruru-types: 2.0.1(@emotion/is-prop-valid@1.4.0)(@types/node@22.19.19)(graphql-ws@6.0.8(graphql@16.14.0)(ws@8.23.4))(graphql@16.14.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.6.0(react@19.2.6))
       tslib: 2.8.1
       yargs: 17.7.2
     optionalDependencies:
@@ -5413,6 +5744,8 @@ snapshots:
   scheduler@0.27.0: {}
 
   semver@7.8.1: {}
+
+  semver@7.8.6: {}
 
   send@1.2.1:
     dependencies:
@@ -5529,9 +5862,9 @@ snapshots:
 
   tabbable@6.4.0: {}
 
-  tamedevil@0.1.1:
+  tamedevil@0.1.2:
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.2
       tslib: 2.8.1
 
   through2@2.0.5:
@@ -5588,8 +5921,6 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  uuid-hash@2.16.0: {}
-
   vary@1.1.2: {}
 
   vscode-languageserver-types@3.17.5: {}
@@ -5612,7 +5943,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.21.0: {}
+  ws@8.23.4: {}
 
   xml-naming@0.1.0: {}
 
@@ -5620,7 +5951,9 @@ snapshots:
 
   y18n@5.0.8: {}
 
-  yanse@0.2.1: {}
+  yaml@2.9.1: {}
+
+  yanse@0.2.4: {}
 
   yargs-parser@20.2.9: {}
 
