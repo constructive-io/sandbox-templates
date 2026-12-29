@@ -45,6 +45,7 @@ import {
 	pendingAttachments,
 	readLocalAttachmentText,
 	readyAttachments,
+	resolveAttachmentSources,
 	type AttachmentContext,
 	type ChatAttachment,
 } from '@/lib/chat/attachments';
@@ -126,6 +127,7 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 	const nextId = React.useRef(0);
 	const dragDepth = React.useRef(0);
 	const sendingRef = React.useRef(false);
+	const uploadControllers = React.useRef(new Map<string, AbortController>());
 	const makeId = () => {
 		nextId.current += 1;
 		return `chat-${nextId.current}`;
@@ -158,6 +160,7 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 				return;
 			}
 			const controller = new AbortController();
+			uploadControllers.current.set(attachment.id, controller);
 			try {
 				const uploaded = await upload(file, {
 					values: {},
@@ -176,6 +179,7 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 					),
 				);
 			} catch (error) {
+				if (controller.signal.aborted) return;
 				setAttachments((current) =>
 					current.map((item) =>
 						item.id === attachment.id
@@ -183,9 +187,21 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 							: item,
 					),
 				);
+			} finally {
+				if (uploadControllers.current.get(attachment.id) === controller) {
+					uploadControllers.current.delete(attachment.id);
+				}
 			}
 		},
 		[uploader],
+	);
+
+	React.useEffect(
+		() => () => {
+			for (const controller of uploadControllers.current.values()) controller.abort();
+			uploadControllers.current.clear();
+		},
+		[],
 	);
 
 	const addFiles = React.useCallback(
@@ -206,8 +222,11 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 		[uploadOne],
 	);
 
-	const removeAttachment = (id: string) =>
+	const removeAttachment = (id: string) => {
+		uploadControllers.current.get(id)?.abort();
+		uploadControllers.current.delete(id);
 		setAttachments((current) => current.filter((item) => item.id !== id));
+	};
 
 	const ask = useMutation({
 		mutationFn: async (input: {
@@ -242,7 +261,10 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 			if (!result.ok) throw new RequestFailure(result.errors ?? []);
 			const answer = (result.data as { ragQuery?: { answer?: string | null; sources?: RagSource[] | null } | null })
 				.ragQuery;
-			return { answer, attachmentSources: built.attachmentSources };
+			return {
+				answer,
+				attachmentSources: resolveAttachmentSources(built.attachmentSources, answer),
+			};
 		},
 	});
 
@@ -274,7 +296,7 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 			const contextMap = await loadStorageAttachmentContexts({
 				storageEndpoint: runtimeConfig.storageEndpoint,
 				fileIds: ready.map((attachment) => attachment.fileId ?? '').filter(Boolean),
-			}).catch(() => new Map());
+			});
 			const contexts = ready.map((attachment) =>
 				contextForAttachment(attachment, contextMap.get(attachment.fileId ?? '')),
 			);
@@ -294,10 +316,9 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 					attachmentSources,
 				},
 			]);
-			setDraft('');
+			setDraft((current) => (current === question ? '' : current));
 			setAttachments((current) => current.filter((item) => !sentIds.has(item.id)));
 		} catch (error) {
-			setDraft('');
 			setMessages((current) => [
 				...current,
 				{
@@ -493,7 +514,7 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 					value={draft}
 					onValueChange={setDraft}
 					onSubmit={() => void send()}
-					isLoading={busy}
+					isLoading={false}
 				>
 					<PromptInputBody>
 						<PromptInputTextarea

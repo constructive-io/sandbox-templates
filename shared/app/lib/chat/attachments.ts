@@ -119,10 +119,12 @@ export function formatAttachmentContext(
 	const sections: string[] = [];
 	let source: AttachmentContext['source'] = 'none';
 	let artifactId: string | undefined;
+	const includedArtifactIds = new Set<string>();
 	for (const artifact of artifacts) {
 		if (!artifact.content?.trim()) continue;
 		if (artifact.status && artifact.status !== 'READY') continue;
 		source = 'artifacts';
+		if (artifact.id) includedArtifactIds.add(artifact.id);
 		if (!artifactId && artifact.id) artifactId = artifact.id;
 		const label = [artifact.kind ?? 'artifact', artifact.name ? `name=${artifact.name}` : '', artifact.id ? `artifactId=${artifact.id}` : '']
 			.filter(Boolean)
@@ -132,6 +134,8 @@ export function formatAttachmentContext(
 	const chunkSections: string[] = [];
 	for (const chunk of chunks) {
 		if (!chunk.content?.trim()) continue;
+		// Chunks cut from an artifact already included above repeat its text.
+		if (chunk.artifactId && includedArtifactIds.has(chunk.artifactId)) continue;
 		const index = chunk.chunkIndex ?? '?';
 		const artifact = chunk.artifactId ? `, artifactId=${chunk.artifactId}` : '';
 		if (!artifactId && chunk.artifactId) artifactId = chunk.artifactId;
@@ -198,7 +202,7 @@ export function buildRagPrompt(
 ): {
 	prompt: string;
 	systemPrompt?: string;
-	attachmentSources: Array<{ name: string; fileId: string; artifactId?: string; used: boolean }>;
+	attachmentSources: Array<{ name: string; fileId: string; artifactId?: string; hasContext: boolean }>;
 } {
 	const ready = readyAttachments(attachments);
 	const byFileId = new Map(contexts.map((context) => [context.fileId, context]));
@@ -207,31 +211,42 @@ export function buildRagPrompt(
 		name: string;
 		fileId: string;
 		artifactId?: string;
-		used: boolean;
+		hasContext: boolean;
 	}> = [];
+	const perFileBudget = Math.max(
+		500,
+		Math.floor(MAX_ATTACHMENT_CONTEXT_CHARS / Math.max(1, ready.length)),
+	);
 	for (const attachment of ready) {
 		const fileId = attachment.fileId ?? '';
 		const context = byFileId.get(fileId);
-		const used = Boolean(context?.text.trim());
+		const rawText = context?.text.trim() ?? '';
+		const hasContext = rawText.length > 0;
+		const text = hasContext
+			? rawText.length > perFileBudget
+				? `${rawText.slice(0, perFileBudget)}\n...[truncated]`
+				: rawText
+			: '';
 		attachmentSources.push({
 			name: attachment.name,
 			fileId,
 			...(context?.artifactId ? { artifactId: context.artifactId } : {}),
-			used,
+			hasContext,
 		});
 		blocks.push(
 			`[Attached file: ${attachment.name} (${attachment.mimeType}, fileId: ${fileId})]`,
 		);
-		if (context?.text.trim()) {
+		if (hasContext) {
 			const sourceLabel =
-				context.source === 'artifacts'
+				context?.source === 'artifacts'
 					? 'extracted artifacts and chunks'
-					: context.source === 'chunks'
+					: context?.source === 'chunks'
 						? 'extracted chunks'
 						: 'local text';
 			blocks.push(
-				`--- context from ${attachment.name} (source: ${sourceLabel}${context.artifactId ? `, artifactId: ${context.artifactId}` : ''}) ---\n${context.text.trim()}\n--- end context from ${attachment.name} ---`,
+				`--- context from ${attachment.name} (source: ${sourceLabel}${context?.artifactId ? `, artifactId: ${context.artifactId}` : ''}) ---\n${text}\n--- end context from ${attachment.name} ---`,
 			);
+			if (context?.note) blocks.push(`(Note: ${context.note})`);
 		} else if (context?.note) {
 			blocks.push(`(Note: ${context.note})`);
 		}
@@ -258,9 +273,94 @@ export function buildRagPrompt(
 	};
 }
 
+export type RagResponseLike = {
+	answer?: string | null;
+	sources?: ReadonlyArray<{ artifactId?: string | null; content?: string | null }> | null;
+};
+
+/**
+ * Marks which attachment context the answer actually used. A ragQuery that
+ * returned no sources (including its "No relevant context found" short circuit)
+ * never used any attachment content, so those chips stay metadata-only.
+ */
+export function resolveAttachmentSources(
+	sources: ReadonlyArray<{ name: string; fileId: string; artifactId?: string; hasContext: boolean }>,
+	response: RagResponseLike | null | undefined,
+): Array<{ name: string; fileId: string; artifactId?: string; hasContext: boolean; used: boolean }> {
+	const answer = response?.answer?.trim() ?? '';
+	const ragSources = response?.sources ?? [];
+	const shortCircuited =
+		!answer ||
+		ragSources.length === 0 ||
+		/^No relevant context found/i.test(answer) ||
+		ragSources.some((source) => /^No relevant context found/i.test(source.content?.trim() ?? ''));
+	return sources.map((source) => ({
+		...source,
+		used: source.hasContext && !shortCircuited,
+	}));
+}
+
+export type AttachmentMetaField = { name?: string | null } | null;
+export type AttachmentMetaTable = {
+	name?: string | null;
+	query?: { all?: string | null } | null;
+	fields?: readonly (AttachmentMetaField | string)[] | null;
+};
+
+export type AttachmentTableRef = {
+	tableName: string;
+	queryAll: string | null;
+	fkField: string;
+	kind: 'artifact' | 'chunk';
+	platform: boolean;
+};
+
+function lowerFirst(value: string): string {
+	return value ? `${value[0]!.toLowerCase()}${value.slice(1)}` : value;
+}
+
+export function inferFilesFkField(tableName: string, fieldNames: readonly string[]): string {
+	const kind = tableName.endsWith('FilesArtifact') ? 'Artifact' : tableName.endsWith('FilesChunk') ? 'Chunk' : '';
+	const prefix = kind ? tableName.slice(0, -kind.length) : tableName;
+	const inferred = `${lowerFirst(prefix)}Id`;
+	if (fieldNames.length === 0 || fieldNames.includes(inferred)) return inferred;
+	return fieldNames.find((name) => /FilesId$/.test(name) || name === 'filesId' || name === 'fileId') ?? inferred;
+}
+
+/** Resolves *FilesArtifact / *FilesChunk tables (tenant and platform) from _meta. */
+export function classifyAttachmentTables(tables: readonly AttachmentMetaTable[]): AttachmentTableRef[] {
+	const refs: AttachmentTableRef[] = [];
+	for (const table of tables) {
+		const tableName = typeof table.name === 'string' ? table.name : '';
+		if (!tableName) continue;
+		const kind = tableName.endsWith('FilesArtifact')
+			? 'artifact'
+			: tableName.endsWith('FilesChunk')
+				? 'chunk'
+				: null;
+		if (!kind) continue;
+		const fields = (table.fields ?? [])
+			.map((field) => (typeof field === 'string' ? field : field?.name))
+			.filter((name): name is string => Boolean(name));
+		const fkField = inferFilesFkField(tableName, fields);
+		refs.push({
+			tableName,
+			queryAll: typeof table.query?.all === 'string' ? table.query.all : null,
+			fkField,
+			kind,
+			platform: /^Platform/.test(tableName) || fkField === 'platformFilesId',
+		});
+	}
+	return refs;
+}
+
 export type AttachmentStorageRows = {
 	artifacts: StoredArtifact[];
 	chunks: StoredChunk[];
+	/** Query failures kept for a visible note instead of being swallowed. */
+	errors?: string[];
+	/** True when a table stopped at its row limit. */
+	truncated?: boolean;
 };
 
 /** Typed storage queries supplied by the host (the generated app's storage SDK). */
@@ -292,21 +392,31 @@ export async function loadAttachmentContexts(
 	const uniqueIds = [...new Set(options.fileIds.filter(Boolean))];
 	for (const fileId of uniqueIds) {
 		let rows: AttachmentStorageRows = { artifacts: [], chunks: [] };
+		const errors: string[] = [];
+		let truncated = false;
 		try {
 			rows = await options.query.listTenant(fileId);
-		} catch {
+			if (rows.errors?.length) errors.push(...rows.errors);
+			truncated = Boolean(rows.truncated);
+		} catch (error) {
+			errors.push(`tenant: ${error instanceof Error ? error.message : String(error)}`);
 			rows = { artifacts: [], chunks: [] };
 		}
 		if (!hasContent(rows)) {
 			try {
 				const platform = await options.query.listPlatform(fileId);
+				if (platform.errors?.length) errors.push(...platform.errors);
 				if (hasContent(platform) || (platform.artifacts.length > 0 && rows.artifacts.length === 0)) {
 					rows = platform;
+					truncated = Boolean(platform.truncated);
 				} else if (rows.chunks.length === 0) {
 					rows = platform;
+					truncated = Boolean(platform.truncated);
+				} else {
+					truncated = truncated || Boolean(platform.truncated);
 				}
-			} catch {
-				// Keep the tenant result (empty or partial) and report the note below.
+			} catch (error) {
+				errors.push(`platform: ${error instanceof Error ? error.message : String(error)}`);
 			}
 		}
 		const formatted = formatAttachmentContext(
@@ -316,13 +426,15 @@ export async function loadAttachmentContexts(
 			options.maxChars ? { maxChars: options.maxChars } : {},
 		);
 		const { fileId: _fileId, name: _name, mimeType: _mimeType, ...context } = formatted;
+		const notes: string[] = [];
+		if (context.source === 'none') {
+			notes.push('No extracted artifacts or chunks are ready for this attachment; only its file metadata is available.');
+		}
+		if (errors.length) notes.push(`Some extracted-text queries failed (${errors.join('; ')}).`);
+		if (truncated) notes.push('Extracted attachment context was truncated at the table row limit.');
 		contexts.set(fileId, {
 			...context,
-			...(context.source === 'none'
-				? {
-						note: 'No extracted artifacts or chunks are ready for this attachment; only its file metadata is available.',
-					}
-				: {}),
+			...(notes.length ? { note: notes.join(' ') } : {}),
 		});
 	}
 	return contexts;

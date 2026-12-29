@@ -4,11 +4,13 @@ import { test } from 'node:test';
 import {
 	attachmentStatusLabel,
 	buildRagPrompt,
+	classifyAttachmentTables,
 	contextForAttachment,
 	createChatAttachment,
 	formatAttachmentContext,
 	loadAttachmentContexts,
 	readyAttachments,
+	resolveAttachmentSources,
 } from '../attachments.ts';
 
 const file = { name: 'report.pdf', type: 'application/pdf', size: 2048 };
@@ -48,7 +50,7 @@ test('formatAttachmentContext labels artifacts and chunks with artifact ids', ()
 	assert.equal(formatted.source, 'artifacts');
 	assert.equal(formatted.artifactId, 'artifact-1');
 	assert.match(formatted.text, /\[Extracted artifact: text, artifactId=artifact-1\]/);
-	assert.match(formatted.text, /\[Chunk #0, artifactId=artifact-1\]/);
+	assert.doesNotMatch(formatted.text, /\[Chunk #0/);
 
 	const pending = formatAttachmentContext({ fileId: 'file-2', name: 'scan.pdf', mimeType: 'application/pdf' }, [], []);
 	assert.equal(pending.source, 'none');
@@ -101,7 +103,7 @@ test('buildRagPrompt prepends attachment metadata and extracted context before t
 	assert.doesNotMatch(built.prompt, /failed local text must not be included/);
 	assert.match(built.systemPrompt ?? '', /attached file context/i);
 	assert.deepEqual(built.attachmentSources, [
-		{ name: 'report.pdf', fileId: 'file-1', artifactId: 'artifact-1', used: true },
+		{ name: 'report.pdf', fileId: 'file-1', artifactId: 'artifact-1', hasContext: true },
 	]);
 });
 
@@ -129,8 +131,105 @@ test('contextForAttachment prefers extracted text, else bounded local text, else
 		[{ ...createChatAttachment(file as File), status: 'ready', fileId: 'file-x' }],
 		[{ ...none, name: 'report.pdf', mimeType: 'application/pdf' }],
 	);
-	assert.equal(metadataOnly.attachmentSources[0]?.used, false);
+	assert.equal(metadataOnly.attachmentSources[0]?.hasContext, false);
 	assert.match(metadataOnly.prompt, /No extracted text is ready/);
+});
+
+test('buildRagPrompt keeps the total attachment context within the shared budget', () => {
+	const attachments = ['a.pdf', 'b.pdf'].map((name, index) => ({
+		...createChatAttachment({ name, type: 'application/pdf', size: 1 } as File),
+		id: `att-${index}`,
+		status: 'ready' as const,
+		fileId: `file-${index}`,
+	}));
+	const contexts = attachments.map((attachment, index) => ({
+		fileId: attachment.fileId,
+		name: attachment.name,
+		mimeType: attachment.mimeType,
+		text: `${String.fromCharCode(65 + index)}`.repeat(30_000),
+		source: 'chunks' as const,
+	}));
+	const built = buildRagPrompt('Compare them', attachments, contexts);
+	const body = built.prompt.split('\n\n').slice(1, -1).join('\n\n');
+	const markers = built.prompt.match(/\[truncated\]/g) ?? [];
+	assert.equal(markers.length, 2);
+	assert.ok(body.length <= 40_000 + 2_000);
+});
+
+test('resolveAttachmentSources marks attachments unused when ragQuery returns no sources or short-circuits', () => {
+	const sources = [
+		{ name: 'report.pdf', fileId: 'file-1', hasContext: true },
+		{ name: 'scan.pdf', fileId: 'file-2', hasContext: false },
+	];
+	const withSources = resolveAttachmentSources(sources, {
+		answer: 'Grounded answer',
+		sources: [{ content: 'Revenue grew', artifactId: 'artifact-1' }],
+	});
+	assert.deepEqual(
+		withSources.map((item) => item.used),
+		[true, false],
+	);
+	const noSources = resolveAttachmentSources(sources, {
+		answer: 'No relevant context found for your query. Try rephrasing.',
+		sources: [],
+	});
+	assert.deepEqual(
+		noSources.map((item) => item.used),
+		[false, false],
+	);
+	const emptySources = resolveAttachmentSources(sources, { answer: 'Model answer', sources: [] });
+	assert.deepEqual(
+		emptySources.map((item) => item.used),
+		[false, false],
+	);
+});
+
+test('classifyAttachmentTables maps dynamic *FilesArtifact / *FilesChunk table names and FK fields', () => {
+	const refs = classifyAttachmentTables([
+		{
+			name: 'DataRoomFilesArtifact',
+			query: { all: 'dataRoomFilesArtifacts' },
+			fields: [{ name: 'id' }, { name: 'dataRoomFilesId' }, { name: 'content' }],
+		},
+		{
+			name: 'DataRoomFilesChunk',
+			query: { all: 'dataRoomFilesChunks' },
+			fields: [{ name: 'id' }, { name: 'dataRoomFilesId' }, { name: 'chunkIndex' }],
+		},
+		{
+			name: 'PlatformFilesArtifact',
+			query: { all: 'platformFilesArtifacts' },
+			fields: [{ name: 'platformFilesId' }],
+		},
+		{
+			name: 'SomethingElse',
+			query: { all: 'somethingElse' },
+			fields: [{ name: 'id' }],
+		},
+	]);
+	assert.deepEqual(refs, [
+		{
+			tableName: 'DataRoomFilesArtifact',
+			queryAll: 'dataRoomFilesArtifacts',
+			fkField: 'dataRoomFilesId',
+			kind: 'artifact',
+			platform: false,
+		},
+		{
+			tableName: 'DataRoomFilesChunk',
+			queryAll: 'dataRoomFilesChunks',
+			fkField: 'dataRoomFilesId',
+			kind: 'chunk',
+			platform: false,
+		},
+		{
+			tableName: 'PlatformFilesArtifact',
+			queryAll: 'platformFilesArtifacts',
+			fkField: 'platformFilesId',
+			kind: 'artifact',
+			platform: true,
+		},
+	]);
 });
 
 test('loadAttachmentContexts reads tenant artifacts/chunks through typed storage queries', async () => {
@@ -208,4 +307,24 @@ test('loadAttachmentContexts falls back independently to platform rows when tena
 	});
 	assert.equal(none.get('file-z')?.source, 'none');
 	assert.match(none.get('file-z')?.note ?? '', /No extracted artifacts or chunks/);
+	assert.match(none.get('file-z')?.note ?? '', /Some extracted-text queries failed.*missing/);
+
+	const withNote = await loadAttachmentContexts({
+		fileIds: ['file-n'],
+		query: {
+			async listTenant() {
+				return {
+					artifacts: [{ id: 'a1', kind: 'text', status: 'READY', content: 'Body' }],
+					chunks: [],
+					errors: ['DataRoomFilesChunk: permission denied'],
+					truncated: true,
+				};
+			},
+			async listPlatform() {
+				return { artifacts: [], chunks: [] };
+			},
+		},
+	});
+	assert.match(withNote.get('file-n')?.note ?? '', /permission denied/);
+	assert.match(withNote.get('file-n')?.note ?? '', /truncated at the table row limit/);
 });
