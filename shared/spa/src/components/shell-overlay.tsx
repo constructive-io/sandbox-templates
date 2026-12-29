@@ -268,6 +268,7 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 
 	const send = async () => {
 		const question = draft.trim();
+		const submittedDraft = draft;
 		const ready = readyAttachments(attachments);
 		const pending = pendingAttachments(attachments);
 		if (sendingRef.current || ask.isPending || pending.length > 0) return;
@@ -314,7 +315,7 @@ function DocumentChatPopover({ onClose }: { onClose: () => void }) {
 					attachmentSources,
 				},
 			]);
-			setDraft((current) => (current === question ? '' : current));
+			setDraft((current) => (current === submittedDraft ? '' : current));
 			setAttachments((current) => current.filter((item) => !sentIds.has(item.id)));
 		} catch (error) {
 			setMessages((current) => [
