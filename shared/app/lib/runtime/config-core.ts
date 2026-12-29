@@ -23,3 +23,18 @@ export function runtimeConfigFromEndpoints(endpoints: RuntimeEndpoints): Runtime
 		agenticEndpoint: (explicitAgentic ?? appEndpoint.replace(/\/graphql\/?$/, '')).replace(/\/+$/, ''),
 	};
 }
+
+/**
+ * The database id the build writes beside the endpoint data (`metadata.databaseId` in the
+ * `@constructive/endpoints-data` cache). Returns null instead of throwing when the data has no
+ * usable metadata, so the app can omit the pointer rather than invent a database id.
+ */
+export function endpointDatabaseId(data: unknown): string | null {
+	if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+	const metadata = (data as { metadata?: unknown }).metadata;
+	if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) return null;
+	const databaseId = (metadata as { databaseId?: unknown }).databaseId;
+	if (typeof databaseId !== 'string') return null;
+	const trimmed = databaseId.trim();
+	return trimmed.length > 0 ? trimmed : null;
+}

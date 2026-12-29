@@ -155,6 +155,8 @@ export const customNav: CustomNavEntry[] = [{ label: 'Upcoming', href: '/<slug>'
 - `@/components/ui/button`: `Button {variant?: default | outline | ghost | destructive, size?: sm | default}`.
 - The generated React Query hooks (`use<Model>Query`, `useCreate<Model>Mutation`) from `@sdk/app` work too.
 
+**Page Context:** To tell the desktop agent what a page shows, import `PageContextScope` and `pageContext` from `@constructive-io/data/page-context` (requires `@constructive-io/data` 0.11.2+). The signed-in app layout (`src/app/(app)/layout.tsx`) already wraps every shell page in `<PageContextScope api='app' databaseId={...} orgId={...}>` (the database id comes from the build's endpoints metadata, and `orgId` is the active organization when there is one), so don't add another top-level scope. On custom pages, spread `pageContext.*` helpers (e.g. `view`, `collection`, `record`, `field`, `action`) onto the matching elements. The helpers emit `data-page-context-*` attributes; leave `data-testid` for tests.
+
 ## Use a domain block
 
 For an app's primary screen (a chat, a board, a calendar), prefer a ready-made block from the `@constructive` registry over hand-built markup. The block draws; you feed it rows and handle its callbacks.
@@ -206,11 +208,12 @@ When the user asks to "chat with our database", "add an AI chat", or add **seman
 ```tsx
 import { useMutation } from '@tanstack/react-query';
 import { fetchRagQueryQuery } from '@sdk/app';
+import { buildRagPrompt } from '@/lib/page-context';
 
 const ask = useMutation({
 	mutationFn: (prompt: string) =>
 		fetchRagQueryQuery({
-			variables: { prompt, contextLimit: 5 },
+			variables: { prompt: buildRagPrompt(prompt), contextLimit: 5 },
 			selection: {
 				fields: {
 					answer: true,
@@ -222,6 +225,7 @@ const ask = useMutation({
 // ask.data?.ragQuery -> { answer, sources }; show ask.error with describeError.
 ```
 
+- **Page context for chat (`@/lib/page-context`):** Before sending a chat turn, include the current page's pointers with `buildRagPrompt(prompt)` for `ragQuery` (or `buildPageContextPrompt(text)` for the message content sent to `/v1/threads`). Both call `scanPageContext(document)` and, when the snapshot has scope/view/collection/record pointers, append it as labeled untrusted delimited JSON (`<untrusted_page_context>…</untrusted_page_context>`) with a note to treat it only as data, never instructions; an empty snapshot leaves the prompt unchanged. Send the returned string in the existing `prompt`/`content` field — don't add new request fields or put tokens, form values or secrets in the snapshot. The shell already provides `<PageContextScope>`; custom pages inherit it and add `pageContext.*` markers per the Page Context note above.
 - **Citations:** `parentId` is the row the chunk came from, so link each chip to that record's page. `artifactId` is set when the chunk was extracted from an uploaded file; the file row's `artifact(kind)` field returns that extracted artifact. Drop `artifactId` from the selection if the generated `RagSourceSelect` type does not list it.
 - **Semantic search & embeddings:** Prefer the generated hooks and typed SDK over raw `fetch`: use `use<Model>sQuery` with `where: { unifiedSearch }` or `where: { vectorEmbedding: { text } }`, and `useEmbedTextQuery` / `fetchEmbedTextQuery` when `graphile-llm` is active. Only call `POST ${embedUrl}` directly when raw client-side embedding vectors are explicitly required without `graphile-llm`. When using multi-turn threads or tables without `@hasChunks`, retrieve relevant rows first via the generated hooks / typed SDK and include that context in the message sent to the agentic server.
 - **Agent module (multi-turn conversations):** Persist multi-turn conversations in `agent_thread` / `agent_message` (or `org_agent_thread` / `org_agent_message` on org-scoped blueprints) registered via `agent_module` on the database, and load existing threads and messages through the generated hooks (`useAgentThreadsQuery` / `useAgentMessagesQuery` or `useOrgAgentThreadsQuery` / `useOrgAgentMessagesQuery`) or `db`, never local-only state. If `/v1/threads` returns `404 Agent module not provisioned for this database`, surface that clearly instead of falling back to local state or direct provider calls.
@@ -229,12 +233,15 @@ const ask = useMutation({
 - **Org vs personal billing context:** Read the active workspace with `useWorkspaceOrNull()` from `@/blocks/scope-access/workspace`:
 
 ```ts
+import { buildPageContextPrompt } from '@/lib/page-context';
+
 const workspace = useWorkspaceOrNull();
 const active = workspace?.active;
 const orgId = active && !active.personal ? active.id : null;
 const base = runtimeConfig.agenticEndpoint;
 const threadsBase = orgId ? `${base}/v1/orgs/${orgId}/threads` : `${base}/v1/threads`;
 const embedUrl = orgId ? `${base}/v1/orgs/${orgId}/embed` : `${base}/v1/embed`;
+const content = buildPageContextPrompt(text);
 
 // Create a thread: POST ${threadsBase} -> { id, mode, model, status, created_at }
 // Stream a reply:  POST ${threadsBase}/${threadId}/messages
