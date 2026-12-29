@@ -4,7 +4,7 @@
 
 import data from '@constructive/endpoints-data';
 
-import { runtimeConfigFromEndpoints } from './config-core';
+import { endpointDatabaseId, runtimeConfigFromEndpoints } from './config-core';
 import { defineEndpoints } from './endpoints';
 
 const endpoints = defineEndpoints(data);
@@ -12,3 +12,6 @@ const endpoints = defineEndpoints(data);
 export type { RuntimeConfig } from './config-core';
 
 export const runtimeConfig = runtimeConfigFromEndpoints(endpoints);
+
+/** The database id the build wrote beside the endpoints; null when the cache carries no metadata. */
+export const runtimeDatabaseId = endpointDatabaseId(data);

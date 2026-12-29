@@ -1,8 +1,11 @@
 import * as React from 'react';
+import { PageContextScope } from '@constructive-io/data/page-context';
 
+import { useWorkspaceOrNull } from '@/blocks/scope-access/workspace';
 import { activeWorkspaceId, setWorkspaceUser } from '@/blocks/scope-access/workspace-store';
 import { useSession } from '@/lib/auth/session';
 import { AUTH_PATHS } from '@/lib/org-path';
+import { runtimeDatabaseId } from '@/lib/runtime/config';
 import { ResourceKitProvider } from '@/components/ui/resource-kit';
 import { AppShell } from '@/components/app-shell';
 import { ApprovalGate } from '@/components/approval-gate';
@@ -12,6 +15,18 @@ import { orgRouted, useAppNavigate, useAppOrgId, useAppPathname } from '@/compon
 import { ScopeFeaturesProvider } from '@/components/scope-features';
 import { scopeFeatures } from '@/config/scopes';
 import { resourceIcons, resources } from '@/resources';
+
+/** The active organization, when the app has a workspace switcher on one; null for personal/no workspace. */
+function PageContextBoundary({ children }: { children: React.ReactNode }) {
+	const workspace = useWorkspaceOrNull();
+	const active = workspace?.active;
+	const orgId = active && !active.personal ? active.id : null;
+	return (
+		<PageContextScope api='app' databaseId={runtimeDatabaseId ?? undefined} orgId={orgId ?? undefined}>
+			{children}
+		</PageContextScope>
+	);
+}
 
 /** Everything under the app layout needs a session; without one, go sign in and come back. */
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -47,11 +62,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<ApprovalGate>
 			<ScopeFeaturesProvider>
-				<ResourceKitProvider router={resourceRouter} resources={resources} icons={resourceIcons}>
-					<AppShell>
-						<AppErrorBoundary>{children}</AppErrorBoundary>
-					</AppShell>
-				</ResourceKitProvider>
+				<PageContextBoundary>
+					<ResourceKitProvider router={resourceRouter} resources={resources} icons={resourceIcons}>
+						<AppShell>
+							<AppErrorBoundary>{children}</AppErrorBoundary>
+						</AppShell>
+					</ResourceKitProvider>
+				</PageContextBoundary>
 			</ScopeFeaturesProvider>
 		</ApprovalGate>
 	);

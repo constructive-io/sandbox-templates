@@ -18,6 +18,11 @@ export interface EndpointContext<T extends string = string> {
 	/** The main endpoint of the environment. */
 	endpoint: string;
 	targets: Record<T, EndpointTarget>;
+	/** Binding metadata the build writes beside the endpoints cache (`endpoints-source.ts`); absent in CLI contexts. */
+	metadata?: {
+		databaseId: string;
+		network: string;
+	};
 }
 
 export interface NamedEndpoint extends EndpointTarget {

@@ -304,7 +304,10 @@ async function compose(out: string, finalOut: string, { template, manifest, regi
 	});
 
 	await timed(steps, install ? 'pnpm install' : 'pnpm lockfile', () =>
-		run('pnpm', ['install', ...(install ? ['--prefer-offline'] : ['--lockfile-only'])], out),
+		// shadcn add writes a lockfile from the blocks' dependency ranges before the
+		// template pins are restored above; let pnpm refresh it to those pins (CI
+		// defaults to frozen-lockfile and would otherwise fail on the mismatch).
+		run('pnpm', ['install', ...(install ? ['--prefer-offline', '--no-frozen-lockfile'] : ['--lockfile-only'])], out),
 	);
 
 	const marker: ComposeMarker = {
