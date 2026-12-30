@@ -29,7 +29,7 @@
     "@base-ui/react": "^1.5.0",
     "@constructive-io/graphql-query": "^4.30.1",
     "@constructive-io/graphql-types": "^3.41.2",
-    "@constructive-io/ui": "^0.20.0",
+    "@constructive-io/ui": "^0.27.0",
     "@lukemorales/query-key-factory": "^1.3.4",
     "@remixicon/react": "^4.9.0",
     "@tanstack/react-form": "^1.32.0",
