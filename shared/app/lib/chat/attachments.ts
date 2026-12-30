@@ -51,7 +51,7 @@ export const MAX_ATTACHMENT_CONTEXT_CHARS = 40_000;
 export const MAX_LOCAL_TEXT_BYTES = 256 * 1024;
 
 const TEXT_LIKE =
-	/^(?:text\/|application\/(?:json|jsonl|x-ndjson|xml|yaml|x-yaml|toml|sql|x-sql|javascript|x-javascript|typescript))/i;
+	/^(?:text\/|application\/(?:json|json-patch\+json|json-patch-query\+json|json-seq|json5|jsonl|jsonml\+json|jsonpath|x-ndjson|xml|xml-dtd|xml-external-parsed-entity|xml-patch\+xml|yaml|x-yaml|toml|sql|x-sql|javascript|x-javascript|typescript)\s*(?:;|$))/i;
 
 export function isTextLikeMime(mimeType: string | undefined | null): boolean {
 	return Boolean(mimeType && TEXT_LIKE.test(mimeType));
