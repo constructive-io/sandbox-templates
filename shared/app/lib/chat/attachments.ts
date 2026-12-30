@@ -51,7 +51,7 @@ export const MAX_ATTACHMENT_CONTEXT_CHARS = 40_000;
 export const MAX_LOCAL_TEXT_BYTES = 256 * 1024;
 
 const TEXT_LIKE =
-	/^(?:text\/|application\/(?:json|jsonl|x-ndjson|xml|yaml|x-yaml|sql|javascript|x-javascript|typescript))/i;
+	/^(?:text\/|application\/(?:json|jsonl|x-ndjson|xml|yaml|x-yaml|toml|sql|x-sql|javascript|x-javascript|typescript))/i;
 
 export function isTextLikeMime(mimeType: string | undefined | null): boolean {
 	return Boolean(mimeType && TEXT_LIKE.test(mimeType));
@@ -120,9 +120,30 @@ export function formatAttachmentContext(
 	let source: AttachmentContext['source'] = 'none';
 	let artifactId: string | undefined;
 	const includedArtifactIds = new Set<string>();
+	const cardArtifactIds = new Set(
+		artifacts
+			.filter((artifact) => artifact.kind === 'card' && artifact.id)
+			.map((artifact) => artifact.id as string),
+	);
+	const hasSubstantiveExtraction =
+		artifacts.some(
+			(artifact) =>
+				artifact.kind !== 'card' &&
+				Boolean(artifact.content?.trim()) &&
+				(!artifact.status || artifact.status === 'READY'),
+		) ||
+		chunks.some(
+			(chunk) =>
+				Boolean(chunk.content?.trim()) &&
+				!(chunk.artifactId && cardArtifactIds.has(chunk.artifactId)),
+		);
+	// A card artifact is file metadata, not extracted text; for text-like files
+	// with only a card, let the caller use the confirmed local text instead.
+	const cardOnlyTextLike = isTextLikeMime(file.mimeType) && !hasSubstantiveExtraction;
 	for (const artifact of artifacts) {
 		if (!artifact.content?.trim()) continue;
 		if (artifact.status && artifact.status !== 'READY') continue;
+		if (cardOnlyTextLike && artifact.kind === 'card') continue;
 		source = 'artifacts';
 		if (artifact.id) includedArtifactIds.add(artifact.id);
 		if (!artifactId && artifact.id) artifactId = artifact.id;
@@ -134,6 +155,7 @@ export function formatAttachmentContext(
 	const chunkSections: string[] = [];
 	for (const chunk of chunks) {
 		if (!chunk.content?.trim()) continue;
+		if (cardOnlyTextLike && chunk.artifactId && cardArtifactIds.has(chunk.artifactId)) continue;
 		// Chunks cut from an artifact already included above repeat its text.
 		if (chunk.artifactId && includedArtifactIds.has(chunk.artifactId)) continue;
 		const index = chunk.chunkIndex ?? '?';
