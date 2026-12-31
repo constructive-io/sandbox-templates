@@ -116,7 +116,8 @@ export type FieldIR = {
 	columnName?: string;
 	label: string;
 	input: FieldInput;
-	file?: FileBinding;
+	/** `versionsField`: the field that serves an image's rendered sizes, when the API has one. */
+	file?: FileBinding & { versionsField?: string };
 	format?: FieldFormat;
 	required: boolean;
 	readOnly: boolean;

@@ -108,6 +108,7 @@ function fieldConfig(field: FieldIR, ir: ResourceIR, relationLabels: ReadonlyMap
 					filesType: field.file.filesType ?? undefined,
 					bucketKey: field.file.bucketKey ?? undefined,
 					isPublic: field.file.isPublic ?? undefined,
+					versionsField: field.file.versionsField,
 					readOnly: field.readOnly || undefined,
 					ownerId: fileOwner(ir),
 				})})`,
@@ -134,12 +135,15 @@ export function relationLabelsOf(model: AppModel): Map<string, string> {
 
 export function resourceModule(ir: ResourceIR, relationLabels: ReadonlyMap<string, string>): EmittedFile {
 	const fields = ir.fields.filter((field) => field.selectable || field.relation?.many);
-	const select = Object.fromEntries(
+	const select: Record<string, unknown> = Object.fromEntries(
 		[ir.primaryKey, ...fields.filter((f) => f.selectable && f.name !== ir.primaryKey).map((f) => f.name)].map((name) => [
 			name,
 			true,
 		]),
 	);
+	for (const { file } of fields) {
+		if (file?.versionsField) select[file.versionsField] = { select: { width: true, height: true, url: true } };
+	}
 	const manyToMany = ir.manyToMany.length
 		? Object.fromEntries(
 				ir.manyToMany.map((link) => [

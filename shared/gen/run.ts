@@ -23,6 +23,7 @@ import {
 } from './emitter.ts';
 import { buildMetaModel, type MetaTable } from './meta-ir.ts';
 import { applyFilterFields, parseFilterFields } from './sdk-filters.ts';
+import { applyImageVersions } from './sdk-image-versions.ts';
 
 export const STATE_PATH = '.constructive/gen-state.json';
 
@@ -74,10 +75,15 @@ export function runGen(options: RunOptions): GenSummary {
 	const started = performance.now();
 	const { root, emitter, dryRun = false } = options;
 	const model = applySpec(buildMetaModel(options.tables), options.spec, { iconExists: options.iconExists });
-	// After codegen the SDK says exactly which fields each filter accepts; before it, the IR's rules stand.
+	// After codegen the SDK says exactly which fields each filter accepts and which images have rendered sizes;
+	// before it, the IR's rules stand.
 	const inputTypes = emitter.sdkInputTypes ? join(root, emitter.sdkInputTypes) : undefined;
 	const filtersFromSdk = Boolean(inputTypes && existsSync(inputTypes));
-	if (filtersFromSdk) applyFilterFields(model, parseFilterFields(readFileSync(inputTypes as string, 'utf8')));
+	if (filtersFromSdk) {
+		const sdk = readFileSync(inputTypes as string, 'utf8');
+		applyFilterFields(model, parseFilterFields(sdk));
+		applyImageVersions(model, sdk);
+	}
 
 	const files = emitter.emit(model);
 	const saved = readState(root);

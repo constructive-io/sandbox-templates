@@ -10,6 +10,8 @@ export type FileBinding = {
 	bucketKey?: string;
 	isPublic?: boolean;
 	readOnly?: boolean;
+	/** The row key that lists an image's rendered sizes, when the API serves them. */
+	versionsField?: string;
 	ownerId?: (context: Parameters<NonNullable<FileFieldStorage['upload']>>[1]) => unknown;
 };
 
@@ -196,6 +198,7 @@ function wait(ms: number, signal: AbortSignal): Promise<void> {
 
 export function createFileField(binding: FileBinding, environment: FileStorageEnvironment): FileFieldStorage {
 	return {
+		versionsField: binding.versionsField,
 		resolveUrl: async (file, { signal }) => downloadUrl(await findPlane(binding, environment, signal), file, signal),
 		upload: binding.readOnly ? undefined : async (file, context) => {
 			const { signal } = context;
