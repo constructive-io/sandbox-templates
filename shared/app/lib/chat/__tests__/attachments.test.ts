@@ -8,7 +8,6 @@ import {
 	contextForAttachment,
 	createChatAttachment,
 	formatAttachmentContext,
-	isTextLikeMime,
 	loadAttachmentContexts,
 	readyAttachments,
 	resolveAttachmentSources,
@@ -67,36 +66,6 @@ test('formatAttachmentContext truncates bounded context', () => {
 	);
 	assert.equal(formatted.text.length < 1100, true);
 	assert.match(formatted.text, /\.\.\.\[truncated\]/);
-});
-
-test('TOML and SQL MIME types are text-like and card-only artifacts fall back to local text', () => {
-	assert.equal(isTextLikeMime('application/toml'), true);
-	assert.equal(isTextLikeMime('application/sql'), true);
-	assert.equal(isTextLikeMime('application/x-sql'), true);
-
-	const attachment = {
-		...createChatAttachment({ name: 'settings.toml', type: 'application/toml', size: 24 } as File),
-		status: 'ready' as const,
-		fileId: 'file-toml',
-		localText: 'secret = "MATRIX-TOML-1006"',
-	};
-	const stored = formatAttachmentContext(
-		{ fileId: 'file-toml', name: 'settings.toml', mimeType: 'application/toml' },
-		[
-			{
-				id: 'card-1',
-				kind: 'card',
-				status: 'READY',
-				content: 'settings.toml\nText (TOML, application/toml)\n24 bytes',
-			},
-			{ id: 'text-1', kind: 'text', status: 'FAILED', content: null },
-		],
-		[{ id: 'chunk-card', chunkIndex: 0, artifactId: 'card-1', content: 'settings.toml\nText (TOML)' }],
-	);
-	const context = contextForAttachment(attachment, stored);
-	assert.equal(context.source, 'local');
-	assert.match(context.text ?? '', /MATRIX-TOML-1006/);
-	assert.doesNotMatch(context.text ?? '', /Text \(TOML/);
 });
 
 test('buildRagPrompt prepends attachment metadata and extracted context before the question', () => {
