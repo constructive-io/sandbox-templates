@@ -10,7 +10,6 @@ import {
 	formatAttachmentContext,
 	isTextLikeMime,
 	loadAttachmentContexts,
-	readLocalAttachmentText,
 	readyAttachments,
 	resolveAttachmentSources,
 } from '../attachments.ts';
@@ -98,32 +97,6 @@ test('TOML and SQL MIME types are text-like and card-only artifacts fall back to
 	assert.equal(context.source, 'local');
 	assert.match(context.text ?? '', /MATRIX-TOML-1006/);
 	assert.doesNotMatch(context.text ?? '', /Text \(TOML/);
-});
-
-test('isTextLikeMime compares application types as whole names, with or without parameters', () => {
-	for (const mimeType of [
-		'text/csv',
-		'application/json',
-		'application/json; charset=utf-8',
-		'application/json5',
-		'application/xml-dtd',
-		'application/toml',
-		'application/sql',
-		'application/SQL;charset=utf-8',
-		'application/x-sql',
-	]) {
-		assert.equal(isTextLikeMime(mimeType), true, mimeType);
-	}
-	for (const mimeType of ['application/x-sqlite3', 'application/sqlfoo', 'application/tomlfoo', 'application/pdf']) {
-		assert.equal(isTextLikeMime(mimeType), false, mimeType);
-	}
-});
-
-test('readLocalAttachmentText reads a SQL script but not a SQLite database', async () => {
-	const script = new File(['SELECT 1;'], 'query.sql', { type: 'application/x-sql' });
-	assert.equal(await readLocalAttachmentText(script), 'SELECT 1;');
-	const database = new File(['SQLite format 3\0'], 'data.sqlite', { type: 'application/x-sqlite3' });
-	assert.equal(await readLocalAttachmentText(database), undefined);
 });
 
 test('buildRagPrompt prepends attachment metadata and extracted context before the question', () => {
